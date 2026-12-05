@@ -1,62 +1,338 @@
+/* ==========================================================================
+   Design tokens
+   A warm paper page, dark ink, one green accent and one highlighter yellow.
+   ========================================================================== */
 :root {
-  /* Premium Dark Theme Palette */
-  --bg-primary: #0a0a0c;
-  --bg-secondary: #0f172a;
-  --accent-primary: #3b82f6; /* Electric Blue */
-  --accent-secondary: #8b5cf6; /* Purple */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  color-scheme: light;
+
+  /* Colour. Text pairs below are all above 4.5:1 on --paper. */
+  --paper: #f6f2e9;
+  --paper-2: #ece6d8; /* recessed areas: tiles, inputs */
+  --ink: #1b1a17; /* 15.7:1 */
+  --ink-2: #55514a; /* secondary text, 7.2:1 */
+  --rule: #d8d0bf; /* hairlines */
+  --accent: #1d5c46; /* links, labels, primary button, 7:1 */
+  --mark: #f2d85a; /* highlighter, used sparingly */
+  --error: #a32020;
+
+  /* Type */
+  --font-display: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-ethiopic: 'Noto Serif Ethiopic', 'Kefa', serif;
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.35rem, 1.05rem + 1.3vw, 1.85rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+  --fs-3xl: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  --fs-hero: clamp(2.4rem, 1.4rem + 3.7vw, 4.4rem);
+
+  /* Spacing */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+
+  /* Layout */
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --header-h: 4.25rem;
+  --radius: 2px; /* corners stay sharp on purpose */
 }
 
-* {
-  margin: 0;
-  padding: 0;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: 'Outfit', sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* Glassmorphism utility */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+p {
+  margin: 0;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+ul,
+ol {
+  list-style: none;
 }
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+
+img,
+video {
+  display: block;
+  max-width: 100%;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--bg-secondary);
-  border-radius: 10px;
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+
+::selection {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Links and buttons
+   ========================================================================== */
+a {
+  color: inherit;
+}
+
+/* Text link: underlined in green, highlighted like a marker on hover */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: background-color 0.15s ease;
+}
+.link:hover {
+  background: var(--mark);
+  text-decoration-color: var(--ink);
+}
+
+/* Link with a trailing arrow that nudges on hover */
+.link-arrow {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: baseline;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+}
+.link-arrow::after {
+  content: '→';
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+.link-arrow:hover {
+  background: var(--mark);
+  text-decoration-color: var(--ink);
+}
+.link-arrow:hover::after {
+  transform: translateX(3px);
+}
+.link-arrow--ext::after {
+  content: '↗';
+}
+.link-arrow--ext:hover::after {
+  transform: translate(2px, -2px);
+}
+.link-arrow--down::after {
+  content: '↓';
+}
+.link-arrow--down:hover::after {
+  transform: translateY(2px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Highlighter pen behind a phrase */
+.mark {
+  color: inherit;
+  background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 93%, transparent 93%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ==========================================================================
+   Layout helpers shared by every section
+   ========================================================================== */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: var(--fs-2xl);
+  text-wrap: balance;
+}
+
+/* Narrow label column on the left, content on the right */
+.split {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: var(--gutter);
+  z-index: 3000;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-250%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (min-width: 56rem) {
+  .section {
+    padding-block: var(--s-6);
+  }
+  .split {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+  .split__side {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+  }
+}
+
+/* ==========================================================================
+   Scroll reveal (see RevealDirective). Used on a few elements only.
+   ========================================================================== */
+.reveal:not(.reveal-in) {
+  opacity: 0;
+}
+.reveal-in {
+  animation: reveal-up 0.6s ease-out var(--reveal-delay, 0ms) backwards;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,72 +1,84 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PROFILE } from '../../../core/data/profile.data';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <footer class="footer glass">
-      <div class="footer-container">
-        <div class="footer-info">
-          <span class="logo gradient-text">PORTFOLIO</span>
-          <p>© 2026 Crafted with Passion by a Senior Developer</p>
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div>
+          <p class="name">{{ profile.name }}</p>
+          <p class="muted">{{ profile.title }}, {{ profile.location }}</p>
+          <p class="muted">© {{ year }}</p>
         </div>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/fasicaz/" target="_blank">LinkedIn</a>
-          <a href="https://github.com/Fasica37" target="_blank">GitHub</a>
-          <a href="https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168" target="_blank">Upwork</a>
-        </div>
+
+        <nav class="cols" aria-label="Footer">
+          <ul>
+            <li><a class="link" [href]="'mailto:' + profile.email">Email</a></li>
+            <li><a class="link" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">CV</a></li>
+          </ul>
+          <ul>
+            <li>
+              <a class="link" href="https://www.linkedin.com/in/fasicaz/" target="_blank" rel="noopener noreferrer"
+                >LinkedIn</a
+              >
+            </li>
+            <li>
+              <a class="link" href="https://github.com/Fasica37" target="_blank" rel="noopener noreferrer"
+                >GitHub</a
+              >
+            </li>
+            <li>
+              <a
+                class="link"
+                href="https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Upwork</a
+              >
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   `,
-  styles: [`
-    .footer {
-      margin-top: 4rem;
-      padding: 3rem 2rem;
-      border-radius: 0;
-      border-bottom: none;
-      border-left: none;
-      border-right: none;
-    }
-    .footer-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-    .footer-info p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-    }
-    .footer-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.3s ease;
-    }
-    .footer-links a:hover {
-      color: var(--accent-primary);
-    }
-    @media (max-width: 640px) {
-      .footer-container {
-        flex-direction: column;
-        text-align: center;
+  styles: [
+    `
+      .site-footer {
+        padding-block: var(--s-5);
+        border-top: 1px solid var(--ink);
       }
-    }
-  `]
+      .site-footer__inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--s-4);
+      }
+      .name {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin-bottom: 0.4rem;
+      }
+      .muted {
+        color: var(--ink-2);
+        font-size: 0.95rem;
+      }
+      .cols {
+        display: flex;
+        gap: var(--s-5);
+      }
+      .cols ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        font-size: 0.97rem;
+      }
+    `,
+  ],
 })
-export class FooterComponent { }
+export class FooterComponent {
+  readonly profile = PROFILE;
+  readonly year = new Date().getFullYear();
+}

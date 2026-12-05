@@ -1,0 +1,136 @@
+.contact__lead {
+  max-width: 34rem;
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-lg);
+}
+
+/* The email address is the main call to action, so it is the biggest thing here */
+.contact__email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: var(--s-3);
+}
+
+.contact__email {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.6rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: background-color 0.15s ease;
+}
+
+.contact__email:hover {
+  background: var(--mark);
+  text-decoration-color: var(--ink);
+}
+
+.copy {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-bottom: var(--s-5);
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+  font-size: 0.97rem;
+}
+
+.form-title {
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-xl);
+}
+
+.form {
+  max-width: 36rem;
+}
+
+.row {
+  margin-bottom: var(--s-3);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  background: #fff;
+}
+
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--error);
+}
+
+.form-error {
+  margin-bottom: var(--s-3);
+  padding: 0.9rem 1rem;
+  font-weight: 500;
+  color: var(--error);
+  border: 1.5px solid var(--error);
+}
+
+.success {
+  max-width: 36rem;
+  padding: var(--s-3);
+  border: 1.5px solid var(--accent);
+}
+
+.success__title {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--accent);
+}
+
+/* Honeypot field: off-screen, not display:none, so bots still see it */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

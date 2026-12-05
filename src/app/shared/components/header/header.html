@@ -1,28 +1,39 @@
-<nav class="navbar glass">
-  <div class="nav-container">
-    <a href="/" class="logo gradient-text">PORTFOLIO</a>
+<header class="site-header" (keydown.escape)="closeMenu()">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Fasica Zewdie, home">Fasica Zewdie</a>
 
-    <!-- Desktop Menu -->
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact" class="nav-cta">Hire Me</a>
-    </div>
-
-    <!-- Mobile Menu Toggle -->
-    <button class="mobile-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
-      <div class="bar" [class.open]="menuOpen()"></div>
-      <div class="bar" [class.open]="menuOpen()"></div>
-      <div class="bar" [class.open]="menuOpen()"></div>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="site-nav"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      {{ menuOpen() ? 'Close' : 'Menu' }}
     </button>
-  </div>
 
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu glass" *ngIf="menuOpen()">
-    <a href="#about" (click)="closeMenu()">About</a>
-    <a href="#projects" (click)="closeMenu()">Projects</a>
-    <a href="#experience" (click)="closeMenu()">Experience</a>
-    <a href="#contact" (click)="closeMenu()" class="nav-cta">Hire Me</a>
+    <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" aria-label="Main navigation">
+      <ul>
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              [href]="'#' + link.id"
+              [attr.aria-current]="active() === link.id ? 'true' : null"
+              (click)="closeMenu()"
+              >{{ link.label }}</a
+            >
+          </li>
+        }
+        <li>
+          <a
+            class="link-arrow link-arrow--down site-nav__cv"
+            [href]="profile.cvUrl"
+            [attr.download]="profile.cvFileName"
+            (click)="closeMenu()"
+            >CV</a
+          >
+        </li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>

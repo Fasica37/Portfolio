@@ -1,0 +1,215 @@
+/* Section header: title on the left, a short note on the right */
+.work__head {
+  display: grid;
+  gap: var(--s-2);
+  align-items: end;
+  margin-bottom: var(--s-4);
+}
+
+.work__intro {
+  max-width: 24rem;
+  color: var(--ink-2);
+}
+
+/* Featured projects */
+.work__list {
+  border-top: 1.5px solid var(--ink);
+}
+
+.work {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The image tile takes the colour of the image's own background, so a logo blends in
+   instead of sitting in a box. The colour comes from the project data (--tile). */
+.work__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--tile, var(--paper-2));
+  border: 1px solid var(--rule);
+}
+
+.work__logo {
+  height: 80%;
+  width: auto;
+  max-width: 80%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.work__media--cover .work__logo {
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Two phone screens, the second one dropped a little so they read as a pair */
+.work__shots {
+  position: absolute;
+  inset: 8% 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.work__shots img {
+  height: 100%;
+  width: auto;
+  border: 1px solid rgba(27, 26, 23, 0.25);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.work__shots img:nth-child(2) {
+  transform: translateY(1.75rem);
+}
+
+.work__body {
+  align-self: center;
+}
+
+.work__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* The app icon already has its own rounded shape, so it is shown as is */
+.work__icon {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+}
+
+.work__title {
+  font-size: var(--fs-2xl);
+}
+
+.work__metric {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.work__metric strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.work__metric span {
+  color: var(--ink-2);
+}
+
+.work__desc {
+  max-width: 32rem;
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  margin-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.work__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-3);
+}
+
+/* Smaller projects: a plain index, no images */
+.more {
+  margin-top: var(--s-5);
+}
+
+.more__title {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-xl);
+}
+
+.index {
+  border-top: 1.5px solid var(--ink);
+}
+
+.index__row {
+  display: grid;
+  gap: 0.6rem var(--s-3);
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.index__name {
+  font-size: 1.2rem;
+}
+
+.index__desc {
+  max-width: 34rem;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.index__stack {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .work__head {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+  .work__intro {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 56rem) {
+  .work {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 var(--s-4);
+    padding-block: var(--s-5);
+  }
+  .work__media {
+    grid-column: 1 / 7;
+  }
+  .work__body {
+    grid-column: 7 / 13;
+  }
+  /* Every second project flips sides */
+  .work:nth-child(even) .work__media {
+    grid-column: 7 / 13;
+    grid-row: 1;
+  }
+  .work:nth-child(even) .work__body {
+    grid-column: 1 / 7;
+    grid-row: 1;
+  }
+
+  .index__row {
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: baseline;
+  }
+  .index__links {
+    justify-self: end;
+  }
+}

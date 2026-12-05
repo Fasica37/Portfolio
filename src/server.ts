@@ -24,14 +24,40 @@ const angularApp = new AngularNodeAppEngine();
  * ```
  */
 
+app.disable('x-powered-by');
+
 /**
- * Serve static files from /browser
+ * Baseline security headers. A Content-Security-Policy is deliberately not set here:
+ * it needs to be tuned to the final hosting setup (EmailJS, Google Fonts, inline styles).
+ */
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+
+/** Build output files are fingerprinted, e.g. main-6EQZX5O4.js */
+const FINGERPRINTED = /-[A-Z0-9]{8}\.(js|css|woff2?)$/;
+
+/**
+ * Serve static files from /browser.
+ * Fingerprinted files never change, so they are cached for a year. Everything else
+ * (images, videos, robots.txt, ...) keeps its name when edited, so it must be revalidated daily.
  */
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
     index: false,
     redirect: false,
+    setHeaders: (res, filePath) => {
+      res.setHeader(
+        'Cache-Control',
+        FINGERPRINTED.test(filePath)
+          ? 'public, max-age=31536000, immutable'
+          : 'public, max-age=86400',
+      );
+    },
   }),
 );
 

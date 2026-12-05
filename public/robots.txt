@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fasica-zewdie-portfolio.vercel.app/sitemap.xml

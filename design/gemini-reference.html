@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fasica Zewdie — Senior Flutter &amp; .NET Engineer</title>
+  <meta name="description" content="Senior Flutter &amp; .NET Engineer with 5+ years of experience architecting, building, and shipping cross-platform mobile applications and production REST APIs." />
+  <meta name="theme-color" content="#F8F6F1" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fasica-zewdie-portfolio.vercel.app/" />
+  <meta property="og:title" content="Fasica Zewdie — Senior Flutter &amp; .NET Engineer" />
+  <meta property="og:description" content="Senior Flutter &amp; .NET Engineer with 5+ years of experience architecting, building, and shipping cross-platform mobile applications and production REST APIs." />
+  <meta property="og:image" content="https://fasica-zewdie-portfolio.vercel.app/assets/images/profile.webp" />
+
+  <!-- Google Fonts: Newsreader, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS (:root)
+       ========================================================================== */
+    :root {
+      /* Surface & Ink Palette */
+      --color-bg: #F8F6F1;              /* Warm archival paper primary canvas */
+      --color-surface: #EFECE4;         /* Recessed warm sand surface for tiles and inputs */
+      --color-surface-hover: #E7E2D7;   /* Subtle interactive hover tint */
+      --color-ink: #191816;             /* Deep charcoal primary ink (14.8:1 on --color-bg) */
+      --color-ink-muted: #57544E;       /* Muted slate secondary ink (6.8:1 on --color-bg) */
+      --color-accent: #B84A27;          /* Burnt terracotta primary accent */
+      --color-accent-ink: #FFFFFF;      /* High-contrast text on accent buttons */
+      --color-border: #DCD7CD;          /* Crisp 1px drafting rule border */
+      --color-border-strong: #191816;   /* High-contrast structural rule */
+      --color-error: #A62626;           /* Validation error ink */
+      --color-success: #1E6B43;         /* Validation success ink */
+
+      /* Font Families */
+      --font-serif: 'Newsreader', Georgia, serif;                  /* Editorial display & headings */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif; /* Body copy & controls */
+      --font-mono: 'JetBrains Mono', monospace;                    /* Dates, metadata & tags */
+
+      /* Fluid Type Scale */
+      --text-xs: 0.75rem;                                          /* 12px mono tags */
+      --text-sm: 0.875rem;                                         /* 14px secondary labels */
+      --text-base: 1rem;                                           /* 16px body prose */
+      --text-lg: 1.125rem;                                         /* 18px lead copy */
+      --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);          /* Subheadings & project titles */
+      --text-2xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.35rem);        /* Section headings */
+      --text-3xl: clamp(2.4rem, 1.9rem + 2.5vw, 3.85rem);          /* Hero display headline */
+
+      /* Spacing Scale */
+      --space-2xs: 0.25rem;  /* 4px */
+      --space-xs: 0.5rem;    /* 8px */
+      --space-sm: 0.75rem;   /* 12px */
+      --space-md: 1.25rem;   /* 20px */
+      --space-lg: 2rem;      /* 32px */
+      --space-xl: 3.25rem;   /* 52px */
+      --space-2xl: 5rem;     /* 80px */
+      --space-3xl: 7rem;     /* 112px */
+
+      /* Layout & Radii */
+      --container-max: 74rem; /* 1184px content grid max-width */
+      --gutter: clamp(1.25rem, 4vw, 2.5rem); /* Responsive viewport side padding */
+      --header-height: 4.25rem; /* Sticky header height for anchor offsets */
+      --radius-none: 0px;       /* Sharp editorial corners */
+      --radius-sm: 3px;         /* Subtle tactile edge on frames and buttons */
+
+      /* Motion */
+      --transition-fast: 160ms ease;
+      --transition-med: 280ms ease;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + var(--space-lg));
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--color-accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       UTILITIES & ACCESSIBILITY
+       ========================================================================== */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: var(--gutter);
+      z-index: 100;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--color-ink);
+      color: var(--color-bg);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: var(--space-sm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(248, 246, 241, 0.94);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--header-height);
+      gap: var(--space-md);
+    }
+
+    .site-header__brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+
+    .site-header__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: transparent;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--color-bg);
+      border-bottom: 1px solid var(--color-border-strong);
+      padding: var(--space-md) var(--gutter) var(--space-lg);
+    }
+
+    .site-nav.is-open {
+      display: block;
+    }
+
+    .site-nav__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .site-nav__link {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--color-ink-muted);
+    }
+
+    .site-nav__link:hover {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    .site-nav__cv {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--color-ink);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .site-nav__cv:hover {
+      background-color: var(--color-ink);
+      color: var(--color-bg);
+    }
+
+    @media (min-width: 48rem) {
+      .site-header__toggle {
+        display: none;
+      }
+
+      .site-nav {
+        display: block;
+        position: static;
+        border: 0;
+        padding: 0;
+        background: transparent;
+      }
+
+      .site-nav__list {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-lg);
+      }
+    }
+
+    /* ==========================================================================
+       BUTTONS & LINKS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: 0.7rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-bg);
+    }
+
+    .btn--secondary {
+      background-color: transparent;
+      color: var(--color-ink);
+    }
+
+    .btn--secondary:hover {
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-block: var(--space-xl) var(--space-2xl);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero__eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .hero__greeting {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
+    .hero__title {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-serif);
+      font-size: var(--text-3xl);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      animation: heroReveal 480ms ease-out both;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero__lead {
+      margin: 0 0 var(--space-lg);
+      font-size: var(--text-lg);
+      color: var(--color-ink-muted);
+      max-width: 54ch;
+    }
+
+    .hero__status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      margin: 0 0 var(--space-lg);
+      padding-block: var(--space-sm);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink);
+    }
+
+    .hero__status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero__portrait-frame {
+      margin: 0;
+      max-width: 21rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: var(--space-xs);
+    }
+
+    .hero__portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background-color: var(--color-surface-hover);
+    }
+
+    .hero__caption {
+      margin-top: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 56rem) {
+      .hero {
+        padding-block: var(--space-2xl) var(--space-3xl);
+      }
+
+      .hero__grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--space-lg);
+      }
+
+      .hero__content {
+        grid-column: 1 / 8;
+      }
+
+      .hero__media {
+        grid-column: 9 / 13;
+        justify-self: end;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION CHROME & LAYOUT
+       ========================================================================== */
+    .section {
+      padding-block: var(--space-2xl);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section__header {
+      margin-bottom: var(--space-xl);
+    }
+
+    .section__index {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+    }
+
+    .section__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .section__intro {
+      margin: var(--space-sm) 0 0;
+      color: var(--color-ink-muted);
+      max-width: 56ch;
+    }
+
+    @media (min-width: 56rem) {
+      .section {
+        padding-block: var(--space-3xl);
+      }
+
+      .section__grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--space-lg);
+      }
+
+      .section__sidebar {
+        grid-column: 1 / 5;
+      }
+
+      .section__body {
+        grid-column: 5 / 13;
+      }
+    }
+
+    /* ==========================================================================
+       01 ABOUT
+       ========================================================================== */
+    .about__prose {
+      margin: 0 0 var(--space-lg);
+      font-size: var(--text-lg);
+      max-width: 60ch;
+    }
+
+    .about__facts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .about__fact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-block: var(--space-sm);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .about__fact-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .about__fact-value {
+      font-weight: 500;
+    }
+
+    @media (min-width: 40rem) {
+      .about__fact {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+    }
+
+    /* ==========================================================================
+       02 EXPERIENCE
+       ========================================================================== */
+    .exp-list {
+      border-top: 1px solid var(--color-border-strong);
+    }
+
+    .exp-item {
+      padding-block: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .exp-item__meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .exp-item__period {
+      display: block;
+      color: var(--color-ink);
+      font-weight: 500;
+    }
+
+    .exp-item__role {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .exp-item__company {
+      margin: 0.2rem 0 var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-accent);
+    }
+
+    .exp-item__bullets {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--color-ink-muted);
+    }
+
+    .exp-item__bullets li {
+      margin-bottom: 0.45rem;
+    }
+
+    .exp-item__bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 56rem) {
+      .exp-item {
+        grid-template-columns: 13rem 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       03 FEATURED WORK & MORE WORK INDEX
+       ========================================================================== */
+    .featured-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+      margin-bottom: var(--space-3xl);
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-border-strong);
+      align-items: start;
+    }
+
+    /* Contained square icon/mark frame (for app logos on solid backgrounds) */
+    .work-item__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      overflow: hidden;
+    }
+
+    .work-item__img {
+      width: 62%;
+      max-width: 11.5rem;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-hover);
+      transition: opacity var(--transition-med);
+    }
+
+    /* Tall portrait image variant (e.g., CoHabit phone artwork) */
+    .work-item__img--tall {
+      width: auto;
+      height: 100%;
+      max-height: 15.5rem;
+      max-width: 100%;
+      aspect-ratio: 9 / 19;
+      object-fit: contain;
+    }
+
+    /* Video hover/focus preview overlay */
+    .work-item__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: var(--color-surface);
+      padding: var(--space-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-med);
+    }
+
+    .work-item__media.is-playing .work-item__video {
+      opacity: 1;
+    }
+
+    .work-item__media-badge {
+      position: absolute;
+      bottom: var(--space-xs);
+      right: var(--space-xs);
+      padding: 0.2rem 0.5rem;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--color-ink-muted);
+    }
+
+    /* Second media variant: 2 to 3 portrait phone screenshots in simple frames */
+    .work-item__media--screens {
+      aspect-ratio: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .work-item__media--screens img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-hover);
+    }
+
+    .work-item__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .work-item__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
+    }
+
+    .work-item__num {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .work-item__desc {
+      margin: 0 0 var(--space-md);
+      color: var(--color-ink-muted);
+      max-width: 56ch;
+    }
+
+    .work-item__stack {
+      list-style: none;
+      margin: 0 0 var(--space-md);
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink);
+    }
+
+    .work-item__stack li::after {
+      content: "/";
+      margin-left: 0.75rem;
+      color: var(--color-border);
+    }
+
+    .work-item__stack li:last-child::after {
+      content: "";
+      margin: 0;
+    }
+
+    .work-item__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .work-item__details-btn {
+      background: transparent;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .work-item__details-btn:hover {
+      background-color: var(--color-ink);
+      color: var(--color-bg);
+    }
+
+    .work-item__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    .work-item__link {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 56rem) {
+      .work-item {
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--space-xl);
+      }
+
+      .work-item__media {
+        grid-column: 1 / 6;
+      }
+
+      .work-item__body {
+        grid-column: 6 / 13;
+      }
+
+      /* Alternating layout for even featured blocks */
+      .work-item:nth-child(even) .work-item__media {
+        grid-column: 8 / 13;
+        order: 2;
+      }
+
+      .work-item:nth-child(even) .work-item__body {
+        grid-column: 1 / 8;
+        order: 1;
+      }
+    }
+
+    /* Dense Index List ("More work") */
+    .more-work__heading {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
+    }
+
+    .index-list {
+      border-top: 1px solid var(--color-border-strong);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs) var(--space-md);
+      padding-block: var(--space-md);
+      border-bottom: 1px solid var(--color-border);
+      transition: background-color var(--transition-fast);
+    }
+
+    .index-row:hover {
+      background-color: var(--color-surface);
+    }
+
+    .index-row__title {
+      margin: 0;
+      font-weight: 600;
+      font-size: var(--text-base);
+    }
+
+    .index-row__desc {
+      margin: 0.2rem 0 0;
+      font-size: var(--text-sm);
+      color: var(--color-ink-muted);
+    }
+
+    .index-row__tech {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .index-row__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    @media (min-width: 56rem) {
+      .index-row {
+        grid-template-columns: minmax(14rem, 2.2fr) minmax(9rem, 1fr) minmax(11rem, 1.1fr);
+        align-items: baseline;
+        padding-inline: var(--space-xs);
+      }
+
+      .index-row__links {
+        justify-content: flex-end;
+      }
+    }
+
+    /* ==========================================================================
+       PROJECT DETAILS DIALOG (<dialog>)
+       ========================================================================== */
+    .project-dialog {
+      width: min(42rem, calc(100vw - 2rem));
+      max-height: calc(100vh - 3rem);
+      padding: 0;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+    }
+
+    .project-dialog::backdrop {
+      background-color: rgba(25, 24, 22, 0.55);
+    }
+
+    .project-dialog__inner {
+      padding: var(--space-lg);
+    }
+
+    .project-dialog__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--space-md);
+    }
+
+    .project-dialog__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .project-dialog__close {
+      background: transparent;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .project-dialog__close:hover {
+      background-color: var(--color-ink);
+      color: var(--color-bg);
+    }
+
+    .project-dialog__tech {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-accent);
+    }
+
+    .project-dialog__body {
+      margin: 0 0 var(--space-lg);
+      white-space: pre-line;
+      font-size: var(--text-base);
+      color: var(--color-ink);
+    }
+
+    .project-dialog__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ==========================================================================
+       04 SKILLS & EDUCATION
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    .skill-group {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-border-strong);
+    }
+
+    .skill-group__title {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-accent);
+    }
+
+    .skill-group__items {
+      margin: 0;
+      font-size: var(--text-base);
+      color: var(--color-ink);
+    }
+
+    .edu-block {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-border-strong);
+    }
+
+    .edu-block__heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-accent);
+    }
+
+    .edu-block__degree {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
+    }
+
+    .edu-block__sub {
+      margin: 0 0 var(--space-md);
+      font-size: var(--text-sm);
+      color: var(--color-ink-muted);
+    }
+
+    .edu-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--color-ink);
+    }
+
+    .edu-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    @media (min-width: 56rem) {
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xl);
+      }
+
+      .skills-col {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
+    }
+
+    /* ==========================================================================
+       05 CONTACT & FORM
+       ========================================================================== */
+    .contact__lead {
+      margin: 0 0 var(--space-md);
+      font-size: var(--text-lg);
+      max-width: 50ch;
+    }
+
+    .contact__email {
+      display: inline-block;
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      color: var(--color-accent);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .contact__meta {
+      list-style: none;
+      margin: 0 0 var(--space-xl);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    .contact-form {
+      max-width: 36rem;
+    }
+
+    .contact-form__row {
+      margin-bottom: var(--space-md);
+    }
+
+    .contact-form__label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink);
+    }
+
+    .contact-form__input,
+    .contact-form__textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      color: var(--color-ink);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .contact-form__input:focus,
+    .contact-form__textarea:focus {
+      background-color: var(--color-bg);
+    }
+
+    .contact-form__input[aria-invalid="true"],
+    .contact-form__textarea[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+
+    .contact-form__error {
+      display: block;
+      min-height: 1.2em;
+      margin-top: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-error);
+    }
+
+    /* Off-screen honeypot field */
+    .contact-form__hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .contact-form__status {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--color-border-strong);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      display: none;
+    }
+
+    .contact-form__status.is-error {
+      display: block;
+      border-color: var(--color-error);
+      color: var(--color-error);
+      background-color: var(--color-surface);
+    }
+
+    .contact-form__status.is-success {
+      display: block;
+      border-color: var(--color-success);
+      color: var(--color-success);
+      background-color: var(--color-surface);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      padding-block: var(--space-xl);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .site-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SECTION: Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="#">Fasica Zewdie</a>
+
+      <button
+        class="site-header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#experience">Experience</a></li>
+          <li><a class="site-nav__link" href="#projects">Work</a></li>
+          <li><a class="site-nav__link" href="#contact">Contact</a></li>
+          <li>
+            <a
+              class="site-nav__cv"
+              href="assets/Fasica-Zewdie-CV.pdf"
+              download="Fasica-Zewdie-CV.pdf"
+            >Download CV</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SECTION: Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="hero__greeting" lang="am">ሰላም</span>
+            <span>/</span>
+            <span>Senior Flutter &amp; .NET Engineer</span>
+            <span>/</span>
+            <span>Upwork Top Rated</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-heading">
+            I build Flutter apps and the .NET APIs behind them.
+          </h1>
+
+          <p class="hero__lead">
+            Senior Flutter &amp; .NET Engineer with 5+ years of experience architecting, building, and shipping cross-platform mobile applications and production REST APIs.
+          </p>
+
+          <p class="hero__status">
+            <span><span class="hero__status-dot" aria-hidden="true"></span>Open to full-time senior roles and relocation</span>
+            <span>Addis Ababa, Ethiopia</span>
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Get in touch</a>
+            <a class="btn btn--secondary" href="#projects">View work</a>
+            <a class="btn btn--secondary" href="assets/Fasica-Zewdie-CV.pdf" download="Fasica-Zewdie-CV.pdf">Download CV</a>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <figure class="hero__portrait-frame">
+            <img
+              class="hero__portrait"
+              src="assets/images/profile.webp"
+              alt="Portrait of Fasica Zewdie"
+              width="420"
+              height="420"
+            />
+            <figcaption class="hero__caption">
+              <span>Fasica Zewdie</span>
+              <span>Addis Ababa, ET</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: About -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container section__grid">
+        <div class="section__sidebar section__header">
+          <span class="section__index">01 / About</span>
+          <h2 class="section__title" id="about-heading">End-to-end mobile &amp; backend delivery</h2>
+        </div>
+
+        <div class="section__body">
+          <p class="about__prose">
+            I specialize in Flutter, Dart, C#, and ASP.NET Core, taking products from database schema and REST API design through to dual-store deployment on Google Play and the Apple App Store. Over the past five years, I have shipped consumer marketplaces, Stripe payment integrations, live-chat platforms, and real-time GPS tracking tools for teams in Ethiopia and international clients.
+          </p>
+
+          <ul class="about__facts">
+            <li class="about__fact">
+              <span class="about__fact-label">Track record</span>
+              <span class="about__fact-value">5+ years shipping cross-platform mobile apps and .NET APIs</span>
+            </li>
+            <li class="about__fact">
+              <span class="about__fact-label">Client delivery</span>
+              <span class="about__fact-value">Upwork Top Rated — 100% Job Success Rate across 12+ completed contracts</span>
+            </li>
+            <li class="about__fact">
+              <span class="about__fact-label">Production scale</span>
+              <span class="about__fact-value">ZGulit (50,000+ downloads) &amp; Kine Tbeb (10,000+ downloads)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Experience -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container section__grid">
+        <div class="section__sidebar section__header">
+          <span class="section__index">02 / Experience</span>
+          <h2 class="section__title" id="experience-heading">Six roles across product teams and client contracts</h2>
+        </div>
+
+        <div class="section__body">
+          <div class="exp-list">
+            <!-- Job 1 -->
+            <article class="exp-item">
+              <div class="exp-item__meta">
+                <span class="exp-item__period">Jul 2021 – Present</span>
+                <span>Part-time</span>
+              </div>
+              <div>
+                <h3 class="exp-item__role">Lead Mobile &amp; Backend Engineer</h3>
+                <p class="exp-item__company">Ethio Clicks</p>
+                <ul class="exp-item__bullets">
+                  <li>Progressed from 3rd-year intern to Lead Mobile &amp; Backend Engineer; now focused on architecture advice, release oversight and production maintenance.</li>
+                  <li>Led Flutter front-end development and backend API integration for ZGulit, an Ethiopian e-commerce marketplace that scaled to 50,000+ downloads: paginated product feeds, image caching and optimized API payloads for low-bandwidth connections.</li>
+                  <li>Built the Zemekina automotive marketplace app in Flutter and deployed it to Google Play.</li>
+                  <li>Taught junior developers and interns C# object-oriented programming, ASP.NET MVC architecture and relational database integration.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Job 2 -->
+            <article class="exp-item">
+              <div class="exp-item__meta">
+                <span class="exp-item__period">Aug 2022 – Present</span>
+                <span>Freelance</span>
+              </div>
+              <div>
+                <h3 class="exp-item__role">Top-Rated Full-Stack Developer (Flutter &amp; .NET Core)</h3>
+                <p class="exp-item__company">Upwork</p>
+                <ul class="exp-item__bullets">
+                  <li>Achieved Top-Rated status and a 100% Job Success Rate across 12+ completed contracts for international clients.</li>
+                  <li>Architected and published Travel Tribe on a .NET Core backend and Flutter front end: deep REST API integration, secure storage, persistent state management, Stripe payments, live chat and push notifications.</li>
+                  <li>Built and published Shalom Melbourne, owning API design, database modeling and dual-store deployment.</li>
+                  <li>Delivered multiple production FlutterFlow apps to Google Play and the App Store, including Tasklandia and four client apps for Build an App Factory.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Job 3 -->
+            <article class="exp-item">
+              <div class="exp-item__meta">
+                <span class="exp-item__period">Sep 2023 – Aug 2024</span>
+                <span>Part-time</span>
+              </div>
+              <div>
+                <h3 class="exp-item__role">Mobile Application Developer</h3>
+                <p class="exp-item__company">BETE-SEMAY Creative Media</p>
+                <ul class="exp-item__bullets">
+                  <li>Engineered Moogter, a social debate app in Flutter: debate feeds, live comment threads and engagement features, shipped to Google Play.</li>
+                  <li>Integrated in-app payment and donation workflows to support creator monetization.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Job 4 -->
+            <article class="exp-item">
+              <div class="exp-item__meta">
+                <span class="exp-item__period">Aug 2023 – Nov 2023</span>
+                <span>Full-time</span>
+              </div>
+              <div>
+                <h3 class="exp-item__role">Senior Mobile Application Developer &amp; Tech Lead</h3>
+                <p class="exp-item__company">Prophecius Technologies</p>
+                <ul class="exp-item__bullets">
+                  <li>Led mobile engineering across multiple international client projects, turning stakeholder requirements into sprint deliverables.</li>
+                  <li>Mentored engineers, ran code reviews and delegated tasks by team strengths to keep releases on time.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Job 5 -->
+            <article class="exp-item">
+              <div class="exp-item__meta">
+                <span class="exp-item__period">Nov 2022 – Jul 2023</span>
+                <span>Full-time</span>
+              </div>
+              <div>
+                <h3 class="exp-item__role">Mobile Application Developer</h3>
+                <p class="exp-item__company">Awra Delivery</p>
+                <ul class="exp-item__bullets">
+                  <li>Built the Awra Delivery Driver app in Flutter for motorbike logistics and ride-hailing, implementing live driver GPS tracking and trip management ahead of the Google Play launch.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Job 6 -->
+            <article class="exp-item">
+              <div class="exp-item__meta">
+                <span class="exp-item__period">Sep 2022 – Dec 2022</span>
+                <span>Part-time</span>
+              </div>
+              <div>
+                <h3 class="exp-item__role">Mobile Application Developer</h3>
+                <p class="exp-item__company">Zeraf Tech</p>
+                <ul class="exp-item__bullets">
+                  <li>Built Z-Market, a multi-vendor e-commerce app for the UK market, using Flutter and Firebase, with vendor catalog management and commission-based sales.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Work -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__index">03 / Selected Work</span>
+          <h2 class="section__title" id="projects-heading">Shipped mobile products &amp; backends</h2>
+          <p class="section__intro">
+            Production apps built for marketplaces, social communities, and logistics teams. Open any case study for architecture notes.
+          </p>
+        </div>
+
+        <!-- Featured Projects -->
+        <div class="featured-list">
+          <!-- Featured 1: ZGulit -->
+          <article class="work-item" data-project-id="zgulit">
+            <div class="work-item__media">
+              <img
+                class="work-item__img"
+                src="assets/images/projects/zgulit.webp"
+                alt="ZGulit application mark"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Example for future portrait phone screenshots:
+            <div class="work-item__media work-item__media--screens">
+              <img src="assets/images/projects/zgulit-screen-1.webp" alt="ZGulit home feed screen" width="270" height="585" loading="lazy" />
+              <img src="assets/images/projects/zgulit-screen-2.webp" alt="ZGulit product detail screen" width="270" height="585" loading="lazy" />
+              <img src="assets/images/projects/zgulit-screen-3.webp" alt="ZGulit checkout screen" width="270" height="585" loading="lazy" />
+            </div>
+            -->
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">ZGulit</h3>
+                <span class="work-item__num">01 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                Lead Flutter developer for an Ethiopian e-commerce marketplace that scaled to 50,000+ downloads.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>Supabase</li>
+                <li>Firebase</li>
+                <li>Google Maps</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="zgulit">Details</button>
+                <div class="work-item__links">
+                  <a class="work-item__link" href="https://play.google.com/store/apps/details?id=com.ethioclicks.zegulit" target="_blank" rel="noopener noreferrer">Google Play</a>
+                  <a class="work-item__link" href="https://apps.apple.com/app/id6449540249" target="_blank" rel="noopener noreferrer">App Store</a>
+                </div>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">ZGulit is an Ethiopian e-commerce marketplace that has scaled to 50,000+ downloads across Google Play and the App Store. As Lead Mobile &amp; Backend Engineer at Ethio Clicks, I led the Flutter front end and the integration with the backend APIs.
+
+Key Highlights:
+- Scaled to 50,000+ downloads on Google Play and the App Store.
+- Paginated product feeds and image caching for smooth browsing.
+- Optimized API payloads so the app stays fast on low-bandwidth connections.</template>
+          </article>
+
+          <!-- Featured 2: Travel Tribe -->
+          <article class="work-item" data-project-id="travel-tribe">
+            <div class="work-item__media">
+              <img
+                class="work-item__img"
+                src="assets/images/projects/travel-tribe.webp"
+                alt="Travel Tribe application mark"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">Travel Tribe</h3>
+                <span class="work-item__num">02 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                Social travel app that connects travelers and locals through hangouts, groups, events and shared plans.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>.NET Core</li>
+                <li>REST API</li>
+                <li>PostgreSQL</li>
+                <li>Socket</li>
+                <li>Stripe</li>
+                <li>Google Maps</li>
+                <li>Firebase Analytics</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="travel-tribe">Details</button>
+                <div class="work-item__links">
+                  <a class="work-item__link" href="https://play.google.com/store/apps/details?id=com.LifeHacks.hangout.dev" target="_blank" rel="noopener noreferrer">Google Play</a>
+                  <a class="work-item__link" href="https://apps.apple.com/app/id6746623152" target="_blank" rel="noopener noreferrer">App Store</a>
+                </div>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">Built with a .NET Core backend and Flutter frontend. Travel Tribe is a full-stack solution for modern travelers. It handles complex social data, real-time updates, and cross-platform synchronization.
+
+Travel Tribe transforms solo travel into shared discovery by helping you meet people who share your passions—wherever you go. Whether you're exploring a new city or just passing through, Travel Tribe makes it easy to connect with fellow travelers and locals in real time.
+
+Key Features:
+Hangouts: Instantly join or start casual meetups nearby—grab coffee, explore the city, or just chat.
+
+Groups &amp; Events: Discover interest-based communities and attend local events like hikes, rooftop meetups, or language exchanges.
+
+Travel Buddies: Match with travelers who share your vibe, itinerary, and pace for seamless adventures together.
+
+Experiences &amp; Offers: Post your ideal travel plans and receive personalized offers from locals who want to join or guide you.
+
+Topics &amp; Advice: Ask questions, explore travel topics by city or interest, and subscribe to updates from real travelers.
+
+Engineering Highlights:
+- Architected and published to Google Play and the App Store.
+- Deep REST API integration, secure storage and persistent state management.
+- Stripe payments, live chat and push notifications.</template>
+          </article>
+
+          <!-- Featured 3: Shalom Melbourne -->
+          <article class="work-item" data-project-id="shalom-melbourne">
+            <div class="work-item__media">
+              <img
+                class="work-item__img"
+                src="assets/images/projects/shalom-melbourne.webp"
+                alt="Shalom Melbourne application mark"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">Shalom Melbourne</h3>
+                <span class="work-item__num">03 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                Community events app with a live calendar, push notifications and one-tap sync to the device calendar.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>.NET Core</li>
+                <li>REST API</li>
+                <li>PostgreSQL</li>
+                <li>Socket</li>
+                <li>Google Meets</li>
+                <li>Firebase Analytics</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="shalom-melbourne">Details</button>
+                <div class="work-item__links">
+                  <a class="work-item__link" href="https://play.google.com/store/apps/details?id=com.softwarebuilders.noticeboard" target="_blank" rel="noopener noreferrer">Google Play</a>
+                  <a class="work-item__link" href="https://apps.apple.com/app/id6757656284" target="_blank" rel="noopener noreferrer">App Store</a>
+                </div>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">Built with a .NET Core backend and Flutter frontend. This application features a visually engaging calendar for browsing upcoming events, integrated with a push notification system for instant updates. It allows for seamless synchronization by saving events directly to the device's native calendar and maintains real-time communication through live announcements and status alerts.
+
+My Role:
+I owned the project end to end: API design, database modeling and deployment to both Google Play and the App Store.</template>
+          </article>
+
+          <!-- Featured 4: Kine Tbeb (Art for Children) -->
+          <article class="work-item" data-project-id="kine-tbeb">
+            <div class="work-item__media">
+              <img
+                class="work-item__img"
+                src="assets/images/projects/kine-tbeb.webp"
+                alt="Kine Tbeb (Art for Children) application mark"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">Kine Tbeb (Art for Children)</h3>
+                <span class="work-item__num">04 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                10,000+ Downloads. Nurturing faith and creativity for the Ethiopian Orthodox Tewahedo Church.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>REST API</li>
+                <li>Provider</li>
+                <li>SQLite</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="kine-tbeb">Details</button>
+                <div class="work-item__links">
+                  <a class="work-item__link" href="https://play.google.com/store/apps/details?id=com.oriyares.kine_tbeb_lehtsanat" target="_blank" rel="noopener noreferrer">Google Play</a>
+                </div>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">Literary training (Yesine sihuf maseltegna) is a mobile application designed to nurture and educate children within the Ethiopian Orthodox Tewahedo Church tradition. The app provides a rich collection of spiritual, cultural, and educational content tailored to help children grow in their faith, understanding of their heritage, and creative abilities.
+
+Key Features:
+
+Spiritual Teachings
+Well-organized lessons that teach children Orthodox Christian faith, values, and traditions in an engaging and child-friendly format.
+
+Interactive Learning
+Fun and creative activities that promote learning about Ethiopia's culture, language, and art while strengthening spiritual growth.
+
+Rich Content Library
+Explore poems, Bible stories, hymns, riddles, and moral lessons—all thoughtfully curated for children.
+
+Educational Tools
+Learn about colors, reading, basic skills, and more. The app supports early learning and prepares children for school and life.
+
+Support for Orthodox Literature
+Connect children with the works of Orthodox Christian authors and teachers. Discover writings that are spiritually uplifting and culturally relevant.
+
+Additional Information:
+Developed by Oriyares in collaboration with the Addis Ababa Archdiocese of the Ethiopian Orthodox Tewahedo Church, this app reflects the values of Debre Mehret St. Michael Cathedral's Sunday School Children's Division. It aims to provide an immersive spiritual and cultural experience, inspiring children to embrace their faith and heritage.
+
+Empower your child with faith, culture, and creativity. Download Art for Children (Kine Tbeb Lehtsanat) today!
+
+My Role:
+I designed, developed and published the app end to end: UI/UX design, REST API consumption and the Play Store release. It has reached 10,000+ downloads.</template>
+          </article>
+
+          <!-- Featured 5: Zemekina -->
+          <article class="work-item" data-project-id="zemekina">
+            <div class="work-item__media">
+              <img
+                class="work-item__img"
+                src="assets/images/projects/zemekina.webp"
+                alt="Zemekina application mark"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">Zemekina</h3>
+                <span class="work-item__num">05 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                1,000+ Downloads. Flutter marketplace for buying and selling cars, built at Ethio Clicks.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>Firebase</li>
+                <li>Google Maps</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="zemekina">Details</button>
+                <div class="work-item__links">
+                  <a class="work-item__link" href="https://play.google.com/store/apps/details?id=com.zemekina.zemekina_mobile_app" target="_blank" rel="noopener noreferrer">Google Play</a>
+                </div>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">Zemekina is an online car buying and selling platform. Utilizing multi digital platform, to reach out car buyers, the app tends to sell listed cars as much as possible fast by empowering car buyers to make their best decision based on data.</template>
+          </article>
+
+          <!-- Featured 6: Awra Delivery Driver -->
+          <article class="work-item" data-project-id="awra-delivery">
+            <div class="work-item__media" data-video-preview tabindex="0">
+              <img
+                class="work-item__img"
+                src="assets/images/projects/awra-delivery.webp"
+                alt="Awra Delivery Driver application mark"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+              <video
+                class="work-item__video"
+                src="assets/videos/awra-delivery.mp4"
+                poster="assets/images/projects/awra-delivery.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <span class="work-item__media-badge">Hover for preview</span>
+            </div>
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">Awra Delivery Driver</h3>
+                <span class="work-item__num">06 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                Flutter driver app for a motorbike logistics and ride-hailing platform, with live GPS tracking.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>REST API</li>
+                <li>Bloc</li>
+                <li>SQLite</li>
+                <li>Socket</li>
+                <li>Google Maps</li>
+                <li>Firebase Analytics</li>
+                <li>Live tracking</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="awra-delivery">Details</button>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">Awra Delivery Driver is the driver application for Awra Delivery's motorbike logistics and ride-hailing platform. I built it in Flutter during my full-time role at Awra Delivery, implementing live driver GPS location tracking and trip management ahead of the Google Play Store launch.</template>
+          </article>
+
+          <!-- Featured 7: CoHabit -->
+          <article class="work-item" data-project-id="cohabit">
+            <div class="work-item__media" data-video-preview tabindex="0">
+              <img
+                class="work-item__img work-item__img--tall"
+                src="assets/images/projects/habit-share.webp"
+                alt="CoHabit mobile screen preview"
+                width="180"
+                height="380"
+                loading="lazy"
+              />
+              <video
+                class="work-item__video"
+                src="assets/videos/Habit-share.mp4"
+                poster="assets/images/projects/habit-share.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <span class="work-item__media-badge">Hover for preview</span>
+            </div>
+
+            <div class="work-item__body">
+              <div class="work-item__header">
+                <h3 class="work-item__title">CoHabit</h3>
+                <span class="work-item__num">07 / Featured</span>
+              </div>
+              <p class="work-item__desc">
+                Build habits with friends! Track, compete on leaderboards, and win.
+              </p>
+              <ul class="work-item__stack" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>Riverpod</li>
+                <li>Firebase</li>
+                <li>Supabase</li>
+                <li>Firebase Notification</li>
+              </ul>
+              <div class="work-item__actions">
+                <button class="work-item__details-btn" type="button" data-open-project="cohabit">Details</button>
+              </div>
+            </div>
+
+            <template class="project-dialog-data">Co-Habit Tracker transforms your personal goals into a shared journey of success by leveraging the proven power of social accountability. Tired of quitting your habits alone? Our platform allows you to create private groups where friends, family, or colleagues can track their progress together in real-time, ensuring that everyone stays motivated and consistent. Whether you are working on shared group goals or maintaining private accountability for your own unique habits, the app provides a dynamic environment with a weekly leaderboard that builds excitement toward the Sunday Finale. Every habit you complete counts toward your rank, and crowning the weekly winner creates a fun, competitive spirit that makes building consistency addictive. With a sleek glassmorphic interface, rolling seven-day calendars for a quick overview of your streaks, and historical archives to track your growth over months or years, Co-Habit Tracker provides all the professional tools you need in a high-energy social package. Stop dreaming about your goals and start achieving them with a community that cheers you on every step of the way to claiming your crown.</template>
+          </article>
+        </div>
+
+        <!-- More Work Index List -->
+        <div class="more-work">
+          <h3 class="more-work__heading">More work</h3>
+          <div class="index-list">
+            <!-- Index 1: NF Store -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">NF Store (NF Market)</h4>
+                <p class="index-row__desc">Founded and launched a fashion dropshipping platform with buyer-seller chat, quoting and order management. Live and supporting a women's clothing business.</p>
+              </div>
+              <div class="index-row__tech">Flutter, Cloudflare Pages</div>
+              <div class="index-row__links">
+                <a href="https://play.google.com/store/apps/details?id=com.milestone.nfstore" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://nf-store-app.pages.dev/" target="_blank" rel="noopener noreferrer">Live web app</a>
+              </div>
+            </div>
+
+            <!-- Index 2: Tasklandia -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">Tasklandia</h4>
+                <p class="index-row__desc">Production FlutterFlow app published on Google Play and the App Store.</p>
+              </div>
+              <div class="index-row__tech">FlutterFlow</div>
+              <div class="index-row__links">
+                <a href="https://play.google.com/store/apps/details?id=com.tasklandia.ambitiousdesignlab" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://apps.apple.com/app/id6751498085" target="_blank" rel="noopener noreferrer">App Store</a>
+              </div>
+            </div>
+
+            <!-- Index 3: BKA Conference App -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">BKA Conference App</h4>
+                <p class="index-row__desc">Client app for Build an App Factory, built in FlutterFlow. Live on Google Play, the App Store and the web.</p>
+              </div>
+              <div class="index-row__tech">FlutterFlow</div>
+              <div class="index-row__links">
+                <a href="https://play.google.com/store/apps/details?id=com.buildanappfactory.bkaApp" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://apps.apple.com/app/id6780755367" target="_blank" rel="noopener noreferrer">App Store</a>
+                <a href="https://bka-app-2f3bc.web.app/" target="_blank" rel="noopener noreferrer">Live web app</a>
+              </div>
+            </div>
+
+            <!-- Index 4: Ford Ent Magazine -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">Ford Ent Magazine</h4>
+                <p class="index-row__desc">Magazine app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.</p>
+              </div>
+              <div class="index-row__tech">FlutterFlow</div>
+              <div class="index-row__links">
+                <a href="https://play.google.com/store/apps/details?id=com.fordentmag.fordentmag" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://apps.apple.com/app/id6749602653" target="_blank" rel="noopener noreferrer">App Store</a>
+              </div>
+            </div>
+
+            <!-- Index 5: At Peace -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">At Peace</h4>
+                <p class="index-row__desc">Client app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.</p>
+              </div>
+              <div class="index-row__tech">FlutterFlow</div>
+              <div class="index-row__links">
+                <a href="https://play.google.com/store/apps/details?id=com.buildanappfactory.atpeaceapp" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://apps.apple.com/app/id6794065097" target="_blank" rel="noopener noreferrer">App Store</a>
+              </div>
+            </div>
+
+            <!-- Index 6: The Program Agency App -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">The Program Agency App</h4>
+                <p class="index-row__desc">Agency app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.</p>
+              </div>
+              <div class="index-row__tech">FlutterFlow</div>
+              <div class="index-row__links">
+                <a href="https://play.google.com/store/apps/details?id=com.buildanappfactory.theprogram" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://apps.apple.com/app/id6760728390" target="_blank" rel="noopener noreferrer">App Store</a>
+              </div>
+            </div>
+
+            <!-- Index 7: Moogter -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">Moogter</h4>
+                <p class="index-row__desc">Social debate app with live debate feeds and comment threads, plus in-app payments and donations for creator monetization.</p>
+              </div>
+              <div class="index-row__tech">Flutter</div>
+              <div class="index-row__links">
+                <span>Shipped to Google Play</span>
+              </div>
+            </div>
+
+            <!-- Index 8: Z-Market -->
+            <div class="index-row">
+              <div>
+                <h4 class="index-row__title">Z-Market</h4>
+                <p class="index-row__desc">Multi-vendor e-commerce app for the UK market with vendor catalog management and commission-based sales.</p>
+              </div>
+              <div class="index-row__tech">Flutter, Firebase</div>
+              <div class="index-row__links">
+                <span>UK Market Release</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Skills & Education -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container section__grid">
+        <div class="section__sidebar section__header">
+          <span class="section__index">04 / Capabilities &amp; Credentials</span>
+          <h2 class="section__title" id="skills-heading">Stack, degree &amp; recognition</h2>
+        </div>
+
+        <div class="section__body skills-grid">
+          <!-- Column 1: Technical Skills -->
+          <div class="skills-col">
+            <div class="skill-group">
+              <h3 class="skill-group__title">Mobile Development</h3>
+              <p class="skill-group__items">
+                Flutter, Dart, FlutterFlow, BLoC, Riverpod, Clean Architecture, Push Notifications, In-App Purchases (RevenueCat)
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group__title">Backend &amp; Databases</h3>
+              <p class="skill-group__items">
+                C#, .NET Core, ASP.NET Core Web API, Entity Framework Core, LINQ, SQL Server, Firebase, Supabase
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group__title">Integrations &amp; Tools</h3>
+              <p class="skill-group__items">
+                Stripe, RESTful APIs, WebSockets, Git, Cloudflare Pages
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group__title">Additional Languages</h3>
+              <p class="skill-group__items">
+                JavaScript, Python, Java, HTML/CSS
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2: Education, Achievements, Languages, Volunteering -->
+          <div class="skills-col">
+            <div class="edu-block">
+              <h3 class="edu-block__heading">Education</h3>
+              <p class="edu-block__degree">BSc in Software Engineering</p>
+              <p class="edu-block__sub">Addis Ababa Science and Technology University, graduated 2022, CGPA 3.67 / 4.00</p>
+
+              <h3 class="edu-block__heading">Achievements</h3>
+              <ul class="edu-list">
+                <li>Best Capstone Project Award: Synthetic Amharic Voice Engine using Tacotron 2 &amp; TensorFlow</li>
+                <li>2nd Place, GDG Hackathon 2023, a Google Developers Group competition sponsored by Ethio Telecom</li>
+                <li><a href="https://engageforchange.orange.com/en" target="_blank" rel="noopener noreferrer">Angular Framework Certification (Orange)</a></li>
+              </ul>
+            </div>
+
+            <div class="edu-block">
+              <h3 class="edu-block__heading">Languages</h3>
+              <p class="skill-group__items">Amharic (Native), English (Fluent), Afaan Oromo (Conversational)</p>
+            </div>
+
+            <div class="edu-block">
+              <h3 class="edu-block__heading">Volunteering</h3>
+              <p class="skill-group__items">Summer Course Instructor at Don Bosco School; Elderly Care Volunteer at Selam Bego Adragot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container section__grid">
+        <div class="section__sidebar section__header">
+          <span class="section__index">05 / Contact</span>
+          <h2 class="section__title" id="contact-heading">Reach out directly</h2>
+        </div>
+
+        <div class="section__body">
+          <p class="contact__lead">
+            I am open to full-time senior roles and relocation, as well as select Flutter and .NET engagements. Write directly by email or leave a note below.
+          </p>
+
+          <a class="contact__email" href="mailto:fasica.zewdie7@gmail.com">fasica.zewdie7@gmail.com</a>
+
+          <ul class="contact__meta">
+            <li>Based in Addis Ababa, Ethiopia</li>
+            <li><a href="https://www.linkedin.com/in/fasicaz/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/Fasica37" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168" target="_blank" rel="noopener noreferrer">Upwork</a></li>
+          </ul>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="contact-form__row">
+              <label class="contact-form__label" for="contact-name">Name</label>
+              <input
+                class="contact-form__input"
+                type="text"
+                id="contact-name"
+                name="name"
+                required
+                aria-describedby="error-name"
+              />
+              <span class="contact-form__error" id="error-name" role="alert"></span>
+            </div>
+
+            <div class="contact-form__row">
+              <label class="contact-form__label" for="contact-email">Email</label>
+              <input
+                class="contact-form__input"
+                type="email"
+                id="contact-email"
+                name="email"
+                required
+                aria-describedby="error-email"
+              />
+              <span class="contact-form__error" id="error-email" role="alert"></span>
+            </div>
+
+            <div class="contact-form__row">
+              <label class="contact-form__label" for="contact-message">Message</label>
+              <textarea
+                class="contact-form__textarea"
+                id="contact-message"
+                name="message"
+                rows="5"
+                required
+                aria-describedby="error-message"
+              ></textarea>
+              <span class="contact-form__error" id="error-message" role="alert"></span>
+            </div>
+
+            <!-- Honeypot field -->
+            <div class="contact-form__hp" aria-hidden="true">
+              <label for="contact-website">Website</label>
+              <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="btn btn--primary" type="submit">Send message</button>
+
+            <div class="contact-form__status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION: Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Fasica Zewdie — 2026</span>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Work</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/Fasica-Zewdie-CV.pdf" download="Fasica-Zewdie-CV.pdf">Download CV</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Project Details Dialog -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="project-dialog__inner">
+      <div class="project-dialog__top">
+        <h2 class="project-dialog__title" id="dialog-title">Project Title</h2>
+        <button class="project-dialog__close" type="button" id="dialog-close" aria-label="Close project details">Close</button>
+      </div>
+      <p class="project-dialog__tech" id="dialog-tech"></p>
+      <div class="project-dialog__body" id="dialog-body"></div>
+      <div class="project-dialog__links" id="dialog-links"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Mobile Navigation Toggle
+         ---------------------------------------------------------------------- */
+      function initMobileNav() {
+        var toggle = document.querySelector('.site-header__toggle');
+        var nav = document.getElementById('primary-nav');
+        if (!toggle || !nav) return;
+
+        function closeNav() {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('is-open', !expanded);
+        });
+
+        nav.addEventListener('click', function (event) {
+          if (event.target.tagName === 'A') {
+            closeNav();
+          }
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+            closeNav();
+            toggle.focus();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Project Details Dialog (<dialog>)
+         ---------------------------------------------------------------------- */
+      function initProjectDialog() {
+        var dialog = document.getElementById('project-dialog');
+        var closeBtn = document.getElementById('dialog-close');
+        var titleEl = document.getElementById('dialog-title');
+        var techEl = document.getElementById('dialog-tech');
+        var bodyEl = document.getElementById('dialog-body');
+        var linksEl = document.getElementById('dialog-links');
+        var lastTrigger = null;
+
+        if (!dialog || !closeBtn) return;
+
+        function openDialogForCard(card, trigger) {
+          lastTrigger = trigger;
+          var title = card.querySelector('.work-item__title');
+          var stackItems = card.querySelectorAll('.work-item__stack li');
+          var template = card.querySelector('.project-dialog-data');
+          var storeLinks = card.querySelectorAll('.work-item__links a');
+
+          titleEl.textContent = title ? title.textContent.trim() : '';
+          techEl.textContent = Array.prototype.map.call(stackItems, function (li) {
+            return li.textContent.trim();
+          }).join(' / ');
+          bodyEl.textContent = template ? template.textContent.trim() : '';
+
+          linksEl.innerHTML = '';
+          Array.prototype.forEach.call(storeLinks, function (link) {
+            var clone = document.createElement('a');
+            clone.href = link.href;
+            clone.target = '_blank';
+            clone.rel = 'noopener noreferrer';
+            clone.className = 'btn btn--secondary';
+            clone.textContent = link.textContent.trim();
+            linksEl.appendChild(clone);
+          });
+
+          dialog.showModal();
+          closeBtn.focus();
+        }
+
+        function closeDialog() {
+          if (dialog.open) {
+            dialog.close();
+          }
+        }
+
+        document.addEventListener('click', function (event) {
+          var trigger = event.target.closest('[data-open-project]');
+          if (!trigger) return;
+          var card = trigger.closest('.work-item');
+          if (card) {
+            openDialogForCard(card, trigger);
+          }
+        });
+
+        closeBtn.addEventListener('click', closeDialog);
+
+        dialog.addEventListener('click', function (event) {
+          if (event.target === dialog) {
+            closeDialog();
+          }
+        });
+
+        dialog.addEventListener('close', function () {
+          if (lastTrigger) {
+            lastTrigger.focus();
+            lastTrigger = null;
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Hover / Focus Video Previews (Desktop hover & reduced-motion safe)
+         ---------------------------------------------------------------------- */
+      function initVideoPreviews() {
+        var supportsHover = window.matchMedia('(hover: hover)').matches;
+        var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!supportsHover || prefersReducedMotion) return;
+
+        var containers = document.querySelectorAll('[data-video-preview]');
+        Array.prototype.forEach.call(containers, function (container) {
+          var video = container.querySelector('video');
+          if (!video) return;
+
+          function playPreview() {
+            container.classList.add('is-playing');
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(function () {
+                container.classList.remove('is-playing');
+              });
+            }
+          }
+
+          function stopPreview() {
+            container.classList.remove('is-playing');
+            video.pause();
+            video.currentTime = 0;
+          }
+
+          container.addEventListener('mouseenter', playPreview);
+          container.addEventListener('mouseleave', stopPreview);
+          container.addEventListener('focusin', playPreview);
+          container.addEventListener('focusout', stopPreview);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Contact Form Validation Demo
+         ---------------------------------------------------------------------- */
+      function initContactForm() {
+        var form = document.getElementById('contact-form');
+        var statusEl = document.getElementById('form-status');
+        if (!form || !statusEl) return;
+
+        var nameInput = document.getElementById('contact-name');
+        var emailInput = document.getElementById('contact-email');
+        var messageInput = document.getElementById('contact-message');
+        var hpInput = document.getElementById('contact-website');
+
+        var nameError = document.getElementById('error-name');
+        var emailError = document.getElementById('error-email');
+        var messageError = document.getElementById('error-message');
+
+        function setFieldError(input, errorEl, message) {
+          errorEl.textContent = message;
+          input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        }
+
+        function isValidEmail(value) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          // Silent discard if honeypot is filled
+          if (hpInput && hpInput.value.trim() !== '') {
+            return;
+          }
+
+          var isValid = true;
+          var nameVal = nameInput.value.trim();
+          var emailVal = emailInput.value.trim();
+          var messageVal = messageInput.value.trim();
+
+          if (!nameVal) {
+            setFieldError(nameInput, nameError, 'Please enter your name.');
+            isValid = false;
+          } else {
+            setFieldError(nameInput, nameError, '');
+          }
+
+          if (!emailVal) {
+            setFieldError(emailInput, emailError, 'Please enter your email address.');
+            isValid = false;
+          } else if (!isValidEmail(emailVal)) {
+            setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+            isValid = false;
+          } else {
+            setFieldError(emailInput, emailError, '');
+          }
+
+          if (messageVal.length < 10) {
+            setFieldError(messageInput, messageError, 'Please write a short message (at least 10 characters).');
+            isValid = false;
+          } else {
+            setFieldError(messageInput, messageError, '');
+          }
+
+          if (!isValid) {
+            statusEl.className = 'contact-form__status is-error';
+            statusEl.textContent = 'Please fix the highlighted fields above before sending.';
+            var firstInvalid = form.querySelector('[aria-invalid="true"]');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          // TODO: send via EmailJS
+          statusEl.className = 'contact-form__status is-success';
+          statusEl.textContent = 'Message validated. Demo mode: email delivery is not wired yet—please reach out at fasica.zewdie7@gmail.com.';
+          form.reset();
+        });
+      }
+
+      initMobileNav();
+      initProjectDialog();
+      initVideoPreviews();
+      initContactForm();
+    })();
+  </script>
+</body>
+</html>
