@@ -23,7 +23,7 @@ export const EXPERIENCE: readonly Experience[] = [
       'Achieved Top-Rated status and a 100% Job Success Rate across 12+ completed contracts for international clients.',
       'Architected and published Travel Tribe on a .NET Core backend and Flutter front end: deep REST API integration, secure storage, persistent state management, Stripe payments, live chat and push notifications.',
       'Built and published Shalom Melbourne, owning API design, database modeling and dual-store deployment.',
-      'Delivered multiple production FlutterFlow apps to Google Play and the App Store, including Tasklandia and four client apps for Build an App Factory.',
+      'Delivered cross-platform mobile apps to Google Play and the App Store, including Tasklandia (built with FlutterFlow) and four Flutter client apps for Build an App Factory.',
     ],
   },
   {

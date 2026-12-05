@@ -134,10 +134,10 @@ export const PROJECTS: readonly Project[] = [
       'Members app for a TikTok creator agency: a live leaderboard, a battles calendar, a member directory and a creator marketplace.',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.buildanappfactory.theprogram',
     appStoreUrl: 'https://apps.apple.com/app/id6760728390',
-    techStack: ['FlutterFlow'],
+    techStack: ['Flutter'],
     isFeatured: true,
     longDescription:
-      'My Role:\nI built the app in FlutterFlow as a client project for Build an App Factory and published it to Google Play and the App Store.\n\nAbout the app:\nThe Program is a members app for an elite TikTok agency. Creators track their standing on a live leaderboard, follow a battles calendar, browse the member directory and use the creator marketplace.',
+      'My Role:\nI built the app as a client project for Build an App Factory and published it to Google Play and the App Store.\n\nAbout the app:\nThe Program is a members app for an elite TikTok agency. Creators track their standing on a live leaderboard, follow a battles calendar, browse the member directory and use the creator marketplace.',
     icon: 'assets/images/projects/the-program/logo.webp',
     thumbnailUrl: 'assets/images/projects/the-program/welcome.webp',
     screenshots: [
@@ -187,31 +187,29 @@ export const PROJECTS: readonly Project[] = [
     id: 'bka-conference',
     title: 'BKA Conference App',
     description:
-      'Client app for Build an App Factory, built in FlutterFlow. Live on Google Play, the App Store and the web.',
+      'Client app for Build an App Factory. Live on Google Play, the App Store and the web.',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.buildanappfactory.bkaApp',
     appStoreUrl: 'https://apps.apple.com/app/id6780755367',
     webUrl: 'https://bka-app-2f3bc.web.app/',
-    techStack: ['FlutterFlow'],
+    techStack: ['Flutter'],
     isFeatured: false,
   },
   {
     id: 'ford-ent-magazine',
     title: 'Ford Ent Magazine',
-    description:
-      'Magazine app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.',
+    description: 'Magazine app for Build an App Factory. Live on Google Play and the App Store.',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.fordentmag.fordentmag',
     appStoreUrl: 'https://apps.apple.com/app/id6749602653',
-    techStack: ['FlutterFlow'],
+    techStack: ['Flutter'],
     isFeatured: false,
   },
   {
     id: 'at-peace',
     title: 'At Peace',
-    description:
-      'Client app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.',
+    description: 'Client app for Build an App Factory. Live on Google Play and the App Store.',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.buildanappfactory.atpeaceapp',
     appStoreUrl: 'https://apps.apple.com/app/id6794065097',
-    techStack: ['FlutterFlow'],
+    techStack: ['Flutter'],
     isFeatured: false,
   },
   {

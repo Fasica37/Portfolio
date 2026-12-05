@@ -111,7 +111,7 @@ Before answering, review your own output against the BANNED list and fix anythin
    - Achieved Top-Rated status and a 100% Job Success Rate across 12+ completed contracts for international clients.
    - Architected and published Travel Tribe on a .NET Core backend and Flutter front end: deep REST API integration, secure storage, persistent state management, Stripe payments, live chat and push notifications.
    - Built and published Shalom Melbourne, owning API design, database modeling and dual-store deployment.
-   - Delivered multiple production FlutterFlow apps to Google Play and the App Store, including Tasklandia and four client apps for Build an App Factory.
+   - Delivered production mobile apps to Google Play and the App Store, including Tasklandia (built in FlutterFlow) and four client apps for Build an App Factory.
 
 3. Mobile Application Developer | BETE-SEMAY Creative Media | Part-time | Sep 2023 – Aug 2024
    - Engineered Moogter, a social debate app in Flutter: debate feeds, live comment threads and engagement features, shipped to Google Play.
@@ -148,6 +148,12 @@ Before answering, review your own output against the BANNED list and fix anythin
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.LifeHacks.hangout.dev | App Store: https://apps.apple.com/app/id6746623152
 - Image: assets/images/projects/travel-tribe.webp
 - Long description (shown in the dialog, keep its line breaks):
+    Engineering Highlights:
+    - Architected and published to Google Play and the App Store.
+    - Deep REST API integration, secure storage and persistent state management.
+    - Stripe payments, live chat and push notifications.
+    
+    About the app:
     Built with a .NET Core backend and Flutter frontend. Travel Tribe is a full-stack solution for modern travelers. It handles complex social data, real-time updates, and cross-platform synchronization.
     
     Travel Tribe transforms solo travel into shared discovery by helping you meet people who share your passions—wherever you go. Whether you're exploring a new city or just passing through, Travel Tribe makes it easy to connect with fellow travelers and locals in real time.
@@ -162,11 +168,6 @@ Before answering, review your own output against the BANNED list and fix anythin
     Experiences & Offers: Post your ideal travel plans and receive personalized offers from locals who want to join or guide you.
     
     Topics & Advice: Ask questions, explore travel topics by city or interest, and subscribe to updates from real travelers.
-    
-    Engineering Highlights:
-    - Architected and published to Google Play and the App Store.
-    - Deep REST API integration, secure storage and persistent state management.
-    - Stripe payments, live chat and push notifications.
 
 ### Shalom Melbourne
 - Description: Community events app with a live calendar, push notifications and one-tap sync to the device calendar.
@@ -174,10 +175,11 @@ Before answering, review your own output against the BANNED list and fix anythin
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.softwarebuilders.noticeboard | App Store: https://apps.apple.com/app/id6757656284
 - Image: assets/images/projects/shalom-melbourne.webp
 - Long description (shown in the dialog, keep its line breaks):
-    Built with a .NET Core backend and Flutter frontend. This application features a visually engaging calendar for browsing upcoming events, integrated with a push notification system for instant updates. It allows for seamless synchronization by saving events directly to the device's native calendar and maintains real-time communication through live announcements and status alerts.
-    
     My Role:
     I owned the project end to end: API design, database modeling and deployment to both Google Play and the App Store.
+    
+    About the app:
+    Built with a .NET Core backend and Flutter frontend. This application features a visually engaging calendar for browsing upcoming events, integrated with a push notification system for instant updates. It allows for seamless synchronization by saving events directly to the device's native calendar and maintains real-time communication through live announcements and status alerts.
 
 ### Kine Tbeb (Art for Children)
 - Description: 10,000+ Downloads. Nurturing faith and creativity for the Ethiopian Orthodox Tewahedo Church.
@@ -185,32 +187,33 @@ Before answering, review your own output against the BANNED list and fix anythin
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.oriyares.kine_tbeb_lehtsanat
 - Image: assets/images/projects/kine-tbeb.webp
 - Long description (shown in the dialog, keep its line breaks):
+    My Role:
+    I designed, developed and published the app end to end: UI/UX design, REST API consumption and the Play Store release. It has reached 10,000+ downloads.
+    
+    About the app:
     Literary training (Yesine sihuf maseltegna) is a mobile application designed to nurture and educate children within the Ethiopian Orthodox Tewahedo Church tradition. The app provides a rich collection of spiritual, cultural, and educational content tailored to help children grow in their faith, understanding of their heritage, and creative abilities.
     
     Key Features:
     
-    🕊️ Spiritual Teachings
+    Spiritual Teachings
     Well-organized lessons that teach children Orthodox Christian faith, values, and traditions in an engaging and child-friendly format.
     
-    🎨 Interactive Learning
+    Interactive Learning
     Fun and creative activities that promote learning about Ethiopia's culture, language, and art while strengthening spiritual growth.
     
-    📚 Rich Content Library
+    Rich Content Library
     Explore poems, Bible stories, hymns, riddles, and moral lessons—all thoughtfully curated for children.
     
-    🧠 Educational Tools
+    Educational Tools
     Learn about colors, reading, basic skills, and more. The app supports early learning and prepares children for school and life.
     
-    📖 Support for Orthodox Literature
+    Support for Orthodox Literature
     Connect children with the works of Orthodox Christian authors and teachers. Discover writings that are spiritually uplifting and culturally relevant.
     
     Additional Information:
     Developed by Oriyares in collaboration with the Addis Ababa Archdiocese of the Ethiopian Orthodox Tewahedo Church, this app reflects the values of Debre Mehret St. Michael Cathedral's Sunday School Children's Division. It aims to provide an immersive spiritual and cultural experience, inspiring children to embrace their faith and heritage.
     
     Empower your child with faith, culture, and creativity. Download Art for Children (Kine Tbeb Lehtsanat) today!
-    
-    My Role:
-    I designed, developed and published the app end to end: UI/UX design, REST API consumption and the Play Store release. It has reached 10,000+ downloads.
 
 ### Zemekina
 - Description: 1,000+ Downloads. Flutter marketplace for buying and selling cars, built at Ethio Clicks.
@@ -224,16 +227,28 @@ Before answering, review your own output against the BANNED list and fix anythin
 - Description: Flutter driver app for a motorbike logistics and ride-hailing platform, with live GPS tracking.
 - Tech: Flutter, REST API, Bloc, SQLite, Socket, Google Maps, Firebase Analytics, Live tracking
 - Links: none
-- Image: assets/images/projects/awra-delivery.webp
+- Image: assets/images/projects/awra-home.webp
 - Hover preview video: assets/videos/awra-delivery.mp4
 - Long description (shown in the dialog, keep its line breaks):
     Awra Delivery Driver is the driver application for Awra Delivery's motorbike logistics and ride-hailing platform. I built it in Flutter during my full-time role at Awra Delivery, implementing live driver GPS location tracking and trip management ahead of the Google Play Store launch.
+
+### The Program Agency App
+- Description: Members app for a TikTok creator agency: a live leaderboard, a battles calendar, a member directory and a creator marketplace.
+- Tech: Flutter
+- Links: Google Play: https://play.google.com/store/apps/details?id=com.buildanappfactory.theprogram | App Store: https://apps.apple.com/app/id6760728390
+- Image: assets/images/projects/the-program/welcome.webp
+- Long description (shown in the dialog, keep its line breaks):
+    My Role:
+    I built the app as a client project for Build an App Factory and published it to Google Play and the App Store.
+    
+    About the app:
+    The Program is a members app for an elite TikTok agency. Creators track their standing on a live leaderboard, follow a battles calendar, browse the member directory and use the creator marketplace.
 
 ### CoHabit
 - Description: Build habits with friends! Track, compete on leaderboards, and win.
 - Tech: Flutter, Riverpod, Firebase, Supabase, Firebase Notification
 - Links: none
-- Image: assets/images/projects/habit-share.webp
+- Image: assets/images/projects/cohabit-groups.webp
 - Hover preview video: assets/videos/Habit-share.mp4
 - Long description (shown in the dialog, keep its line breaks):
     Co-Habit Tracker transforms your personal goals into a shared journey of success by leveraging the proven power of social accountability. Tired of quitting your habits alone? Our platform allows you to create private groups where friends, family, or colleagues can track their progress together in real-time, ensuring that everyone stays motivated and consistent. Whether you are working on shared group goals or maintaining private accountability for your own unique habits, the app provides a dynamic environment with a weekly leaderboard that builds excitement toward the Sunday Finale. Every habit you complete counts toward your rank, and crowning the weekly winner creates a fun, competitive spirit that makes building consistency addictive. With a sleek glassmorphic interface, rolling seven-day calendars for a quick overview of your streaks, and historical archives to track your growth over months or years, Co-Habit Tracker provides all the professional tools you need in a high-energy social package. Stop dreaming about your goals and start achieving them with a community that cheers you on every step of the way to claiming your crown.
@@ -251,24 +266,19 @@ Before answering, review your own output against the BANNED list and fix anythin
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.tasklandia.ambitiousdesignlab | App Store: https://apps.apple.com/app/id6751498085
 
 ### BKA Conference App
-- Description: Client app for Build an App Factory, built in FlutterFlow. Live on Google Play, the App Store and the web.
-- Tech: FlutterFlow
+- Description: Client app for Build an App Factory. Live on Google Play, the App Store and the web.
+- Tech: Flutter
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.buildanappfactory.bkaApp | App Store: https://apps.apple.com/app/id6780755367 | Live web app: https://bka-app-2f3bc.web.app/
 
 ### Ford Ent Magazine
-- Description: Magazine app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.
-- Tech: FlutterFlow
+- Description: Magazine app for Build an App Factory. Live on Google Play and the App Store.
+- Tech: Flutter
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.fordentmag.fordentmag | App Store: https://apps.apple.com/app/id6749602653
 
 ### At Peace
-- Description: Client app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.
-- Tech: FlutterFlow
+- Description: Client app for Build an App Factory. Live on Google Play and the App Store.
+- Tech: Flutter
 - Links: Google Play: https://play.google.com/store/apps/details?id=com.buildanappfactory.atpeaceapp | App Store: https://apps.apple.com/app/id6794065097
-
-### The Program Agency App
-- Description: Agency app for Build an App Factory, built in FlutterFlow. Live on Google Play and the App Store.
-- Tech: FlutterFlow
-- Links: Google Play: https://play.google.com/store/apps/details?id=com.buildanappfactory.theprogram | App Store: https://apps.apple.com/app/id6760728390
 
 ### Moogter
 - Description: Social debate app with live debate feeds and comment threads, plus in-app payments and donations for creator monetization.

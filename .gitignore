@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Original screenshots kept locally only (two show other members usernames)
+/design/the-program-originals/
