@@ -450,6 +450,12 @@ describe('API', () => {
     });
   });
 
+  it('answers a health check without needing to sign in', async () => {
+    const response = await call('GET', '/api/health');
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+  });
+
   it('answers 404 for unknown routes and 405 for wrong methods', async () => {
     expect((await call('GET', '/api/nothing')).status).toBe(404);
     expect((await call('GET', '/api/public/requests')).status).toBe(405);

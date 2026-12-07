@@ -203,6 +203,9 @@ export function createApi(deps: ApiDeps): (request: Request) => Promise<Response
 
   /* ---------- public ---------- */
 
+  // A harmless "is the API reachable" check. It reveals nothing about the configuration.
+  on('GET', '/health', false, async () => json({ ok: true }));
+
   on('GET', '/public/documents', false, async () => {
     const docs = (await repo.listDocuments()).filter((d) => d.requestable);
     return json({
