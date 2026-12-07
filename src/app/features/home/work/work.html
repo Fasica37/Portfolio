@@ -17,7 +17,10 @@
             [style.--tile]="project.tint"
           >
             @if (project.screenshots?.length) {
-              <div class="work__shots">
+              <div
+                class="work__shots"
+                [class.work__shots--collage]="project.screensLayout === 'desktop-phone'"
+              >
                 @for (shot of cardShots(project); track shot; let i = $index) {
                   <img
                     [src]="shot"

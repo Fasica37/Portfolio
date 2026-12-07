@@ -21,7 +21,8 @@ const { PROFILE } = load('profile');
 
 const refs = [{ from: 'profile', path: PROFILE.cvUrl }, { from: 'profile', path: 'assets/images/profile.webp' }];
 for (const p of PROJECTS) {
-  for (const path of [p.thumbnailUrl, p.icon, p.videoUrl, ...(p.screenshots ?? [])]) {
+  const videos = (p.videos ?? []).flatMap((v) => [v.url, v.poster]);
+  for (const path of [p.thumbnailUrl, p.icon, p.videoUrl, ...videos, ...(p.screenshots ?? [])]) {
     if (path) refs.push({ from: p.id, path });
   }
 }

@@ -1,4 +1,5 @@
 import { PROJECTS } from './projects.data';
+import { projectVideos } from '../models/project.helpers';
 
 describe('PROJECTS data', () => {
   it('has unique ids', () => {
@@ -14,7 +15,7 @@ describe('PROJECTS data', () => {
   it('uses asset paths without spaces', () => {
     for (const p of PROJECTS) {
       if (p.thumbnailUrl) expect(p.thumbnailUrl).not.toContain(' ');
-      if (p.videoUrl) expect(p.videoUrl).not.toContain(' ');
+      for (const v of projectVideos(p)) expect(v.url).not.toContain(' ');
     }
   });
 

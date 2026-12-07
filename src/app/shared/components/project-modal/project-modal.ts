@@ -3,14 +3,17 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   ElementRef,
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Project } from '../../../core/models/project.interface';
+import { projectVideos } from '../../../core/models/project.helpers';
 import { ProjectLinksComponent } from '../project-links/project-links';
 
 /**
@@ -48,30 +51,49 @@ import { ProjectLinksComponent } from '../project-links/project-links';
           </button>
         </div>
 
-        @if (project().videoUrl) {
+        @if (currentVideo(); as video) {
+          @if (videos().length > 1) {
+            <div class="modal__tabs" role="group" aria-label="Choose a demo video">
+              @for (v of videos(); track v.url; let i = $index) {
+                <button
+                  type="button"
+                  class="modal__tab"
+                  [attr.aria-pressed]="activeVideo() === i"
+                  (click)="activeVideo.set(i)"
+                >
+                  {{ v.label }}
+                </button>
+              }
+            </div>
+          }
           <div class="modal__media" [style.background]="project().tint">
-            <video
-              [src]="project().videoUrl"
-              [poster]="project().thumbnailUrl"
-              controls
-              autoplay
-              playsinline
-              preload="metadata"
-            ></video>
+            @for (v of [video]; track v.url) {
+              <video
+                [src]="v.url"
+                [poster]="v.poster ?? project().thumbnailUrl"
+                controls
+                autoplay
+                playsinline
+                preload="metadata"
+              ></video>
+            }
           </div>
-        } @else if (project().screenshots?.length) {
+        }
+        @if (showGallery()) {
           <div class="modal__media modal__media--shots" [style.background]="project().tint">
             <div class="modal__shots">
-              @for (shot of project().screenshots; track shot; let i = $index) {
+              @for (shot of galleryShots(); track shot; let i = $index) {
                 <img
                   [src]="shot"
                   [alt]="project().title + ' app screen ' + (i + 1)"
                   loading="lazy"
+                  (load)="markWide($event)"
                 />
               }
             </div>
           </div>
-        } @else if (project().thumbnailUrl) {
+        }
+        @if (showThumbnail()) {
           <div class="modal__media" [style.background]="project().tint">
             <img [src]="project().thumbnailUrl" alt="" />
           </div>
@@ -150,16 +172,42 @@ import { ProjectLinksComponent } from '../project-links/project-links';
       }
       .modal__shots {
         display: flex;
+        align-items: center;
         gap: 1rem;
         width: max-content;
         margin-inline: auto;
       }
       .modal__shots img {
+        flex-shrink: 0;
         height: min(46vh, 26rem);
         width: auto;
         border: 1px solid rgba(27, 26, 23, 0.25);
         border-radius: 14px;
         background: #fff;
+      }
+      /* Landscape screenshots (a website) are sized by width instead */
+      .modal__shots img.is-wide {
+        height: auto;
+        width: min(34rem, 72vw);
+        border-radius: 6px;
+      }
+      .modal__tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+      .modal__tab {
+        padding: 0.4rem 0.95rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        background: transparent;
+        border: 1.5px solid var(--ink);
+        border-radius: var(--radius);
+        cursor: pointer;
+      }
+      .modal__tab[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--paper);
       }
       .modal__media video {
         max-height: 58vh;
@@ -196,6 +244,36 @@ export class ProjectModalComponent {
   /** Emits once the dialog has closed (button, backdrop click or Escape). */
   readonly closed = output<void>();
 
+  protected readonly videos = computed(() => projectVideos(this.project()));
+
+  /** Index of the demo video being shown. */
+  protected readonly activeVideo = signal(0);
+
+  protected readonly currentVideo = computed(() => this.videos()[this.activeVideo()] ?? null);
+
+  /** The screens for the gallery. With videos, the images used as their posters are left out. */
+  protected readonly galleryShots = computed(() => {
+    const p = this.project();
+    const shots = p.screenshots ?? [];
+    const videos = this.videos();
+    if (!videos.length) return shots;
+    const posters = new Set([p.thumbnailUrl, ...videos.map((v) => v.poster)]);
+    return shots.filter((shot) => !posters.has(shot));
+  });
+
+  /** The gallery shows when there is no video, or when the screens add more than the card already shows. */
+  protected readonly showGallery = computed(() => {
+    const p = this.project();
+    const count = p.screenshots?.length ?? 0;
+    return this.galleryShots().length > 0 && (!this.videos().length || count > 2);
+  });
+
+  /** A single image is the fallback when there is neither a video nor screenshots. */
+  protected readonly showThumbnail = computed(() => {
+    const p = this.project();
+    return !this.videos().length && !p.screenshots?.length && !!p.thumbnailUrl;
+  });
+
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly document = inject(DOCUMENT);
   private restoreScroll: () => void = () => {};
@@ -212,9 +290,24 @@ export class ProjectModalComponent {
       const previousOverflow = body.style.overflow;
       body.style.overflow = 'hidden';
       this.restoreScroll = () => (body.style.overflow = previousOverflow);
+
+      // On a phone, start with the phone demo if there is one.
+      if (
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(max-width: 47.99rem)').matches
+      ) {
+        const phone = this.videos().findIndex((v) => /phone|mobile/i.test(v.label));
+        if (phone > 0) this.activeVideo.set(phone);
+      }
     });
 
     inject(DestroyRef).onDestroy(() => this.restoreScroll());
+  }
+
+  /** Marks landscape images so they are sized by width, not height. */
+  markWide(event: Event) {
+    const img = event.target as HTMLImageElement;
+    img.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight);
   }
 
   /** A click on the dialog element itself (not its content) is a click on the backdrop. */

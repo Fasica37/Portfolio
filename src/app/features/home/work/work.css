@@ -71,6 +71,31 @@
   transform: translateY(1.75rem);
 }
 
+/* A website screenshot with a phone screen overlapping its lower right corner */
+.work__shots--collage {
+  display: block;
+}
+
+.work__shots--collage img {
+  position: absolute;
+}
+
+.work__shots--collage img:first-child {
+  left: 6%;
+  top: 0;
+  width: 76%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.work__shots--collage img:nth-child(2) {
+  right: 7%;
+  bottom: 0;
+  height: 80%;
+  transform: none;
+  border-width: 1.5px;
+}
+
 .work__body {
   align-self: center;
 }

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project } from '../../../core/models/project.interface';
+import { projectVideos } from '../../../core/models/project.helpers';
 import { ProjectModalComponent } from '../../../shared/components/project-modal/project-modal';
 import { ProjectLinksComponent } from '../../../shared/components/project-links/project-links';
 import { RevealDirective } from '../../../shared/directives/reveal';
@@ -43,6 +44,6 @@ export class WorkComponent {
 
   /** Label for the button that opens the dialog. */
   detailsLabel(project: Project): string {
-    return project.videoUrl ? 'Watch the demo' : 'Read the details';
+    return projectVideos(project).length ? 'Watch the demo' : 'Read the details';
   }
 }

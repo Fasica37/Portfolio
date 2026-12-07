@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { WorkComponent } from './work';
 import { PROJECTS } from '../../../core/data/projects.data';
+import { projectVideos } from '../../../core/models/project.helpers';
 
 describe('WorkComponent', () => {
   async function setup() {
@@ -36,6 +37,14 @@ describe('WorkComponent', () => {
     }
   });
 
+  it('arranges a website and a phone as a collage for apps that also run on the web', async () => {
+    const { el } = await setup();
+    const collages = featured.filter((p) => p.screensLayout === 'desktop-phone').length;
+
+    expect(collages).toBeGreaterThan(0);
+    expect(el.querySelectorAll('.work__shots--collage').length).toBe(collages);
+  });
+
   it('shows the app icon beside the title only where a project has one', async () => {
     const { el } = await setup();
 
@@ -67,20 +76,20 @@ describe('WorkComponent', () => {
     const labels = Array.from(el.querySelectorAll('li.work .btn')).map((b) => b.textContent!.trim());
 
     expect(labels.filter((l) => l === 'Watch the demo').length).toBe(
-      featured.filter((p) => p.videoUrl).length,
+      featured.filter((p) => projectVideos(p).length).length,
     );
   });
 
-  it('links index projects to their stores and live web apps', async () => {
+  it('links featured projects to their stores and live web apps, and opens every external link safely', async () => {
     const { el } = await setup();
-    const row = Array.from(el.querySelectorAll('li.index__row')).find((r) =>
-      r.textContent?.includes('NF Store'),
+    const card = Array.from(el.querySelectorAll('li.work')).find((c) =>
+      c.textContent?.includes('BKA Conference'),
     )!;
-    const hrefs = Array.from(row.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    const hrefs = Array.from(card.querySelectorAll('a')).map((a) => a.getAttribute('href'));
 
-    expect(hrefs).toContain('https://nf-store-app.pages.dev/');
+    expect(hrefs).toContain('https://bka-app-2f3bc.web.app/');
     expect(hrefs.some((h) => h?.includes('play.google.com'))).toBe(true);
-    for (const a of Array.from(row.querySelectorAll('a'))) {
+    for (const a of Array.from(el.querySelectorAll('a[target="_blank"]'))) {
       expect(a.getAttribute('rel')).toContain('noopener');
     }
   });

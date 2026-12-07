@@ -72,10 +72,15 @@ Keep these in sync with the CV. Store links are copied from it.
      the phone status bar (`cwebp -crop 0 <top> <width> <height> in.png -o out.webp` is exact), and
      leave out screens that show other people's usernames or personal data. Optionally set `icon` to
      the app icon, which is shown small next to the title.
+     For an app that also runs as a website, put a wide desktop screenshot first, a phone screen
+     second, and set `screensLayout: 'desktop-phone'`. With a `videoUrl` and more than two screens,
+     the dialog shows the video first and the extra screens below it.
    - **No image yet:** leave `isFeatured: false` and it appears in the "Also built" index.
 3. `metric: { value: '50,000+', label: 'downloads' }` shows a big number. Only use figures you can
    back up.
-4. Optional demo video in `src/assets/videos/`, set as `videoUrl`. It only loads when someone clicks
+4. Optional demo video in `src/assets/videos/`, set as `videoUrl`. For several (say desktop and phone),
+   use `videos: [{ label, url, poster }]`: the dialog gets a switch, and small screens start with the
+   one labelled "Phone". It only loads when someone clicks
    "Watch the demo". **Keep videos under about 5 MB**: compress to 720p H.264 first, for example
    `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset slow -movflags +faststart -c:a aac -b:a 96k out.mp4`.
 5. Run `npm run check:assets`. It fails if a referenced file is missing and warns about heavy media.
