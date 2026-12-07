@@ -1,0 +1,16 @@
+// Vercel compiles this folder with its own settings. The Angular tsconfig uses "module": "preserve"
+// (ES module syntax), which Vercel would run as plain CommonJS and crash on start. Keep this file.
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": false,
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts", "../src/api/**/*.ts"],
+  "exclude": ["../src/api/**/*.spec.ts"]
+}
