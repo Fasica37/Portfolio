@@ -1,0 +1,485 @@
+<main class="admin" id="main">
+  <div class="wrap">
+    <header class="admin__head">
+      <div>
+        <p class="eyebrow">Admin</p>
+        <h1 class="admin__title">Private documents</h1>
+      </div>
+      @if (phase() === 'ready') {
+        <button type="button" class="btn" (click)="signOut()">Sign out</button>
+      }
+    </header>
+
+    @switch (phase()) {
+      @case ('loading') {
+        <p class="muted" role="status">Loading…</p>
+      }
+
+      @case ('unconfigured') {
+        <section class="card">
+          <h2 class="card__title">The admin area is not set up yet</h2>
+          <p>
+            Add <code>ADMIN_EMAIL</code>, <code>SESSION_SECRET</code> and the Google sign-in
+            settings (<code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code>) as
+            environment variables in Vercel (Settings, Environment Variables), redeploy, and come
+            back to this page. The README has the steps; <code>npm run admin:setup</code> prints the
+            values you need.
+          </p>
+        </section>
+      }
+
+      @case ('login') {
+        <section class="card card--narrow">
+          <h2 class="card__title">Sign in</h2>
+          @if (error()) {
+            <p class="alert alert--error" role="alert">{{ error() }}</p>
+          }
+          @if (methods().google) {
+            <a class="btn btn--primary btn--block" href="/api/admin/google/start"
+              >Sign in with Google</a
+            >
+            <p class="muted small">Only the owner's Google account is accepted.</p>
+          }
+          @if (methods().google && methods().password) {
+            <p class="or"><span>or use your password</span></p>
+          }
+          @if (methods().password) {
+            <form [formGroup]="loginForm" (ngSubmit)="signIn()" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" formControlName="email" autocomplete="username" />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  formControlName="password"
+                  autocomplete="current-password"
+                />
+              </div>
+              <div class="field">
+                <label for="code">One-time code</label>
+                <input
+                  id="code"
+                  type="text"
+                  inputmode="numeric"
+                  formControlName="code"
+                  autocomplete="one-time-code"
+                  maxlength="7"
+                  placeholder="6 digits from your authenticator app"
+                />
+              </div>
+              <button type="submit" class="btn btn--primary" [disabled]="busy()">
+                {{ busy() ? 'Checking…' : 'Sign in' }}
+              </button>
+            </form>
+          }
+        </section>
+      }
+
+      @case ('ready') {
+        <nav class="tabs" aria-label="Admin sections">
+          @for (
+            t of [
+              { id: 'requests', label: 'Requests' },
+              { id: 'links', label: 'Links' },
+              { id: 'documents', label: 'Documents' },
+              { id: 'assets', label: 'Site assets' },
+              { id: 'activity', label: 'Activity' },
+            ];
+            track t.id
+          ) {
+            <button
+              type="button"
+              class="tab"
+              [attr.aria-current]="tab() === t.id ? 'page' : null"
+              (click)="tab.set($any(t.id))"
+            >
+              {{ t.label }}
+              @if (t.id === 'requests' && pendingCount() > 0) {
+                <span class="badge">{{ pendingCount() }}</span>
+              }
+            </button>
+          }
+        </nav>
+
+        <div class="messages" aria-live="polite">
+          @if (error()) {
+            <p class="alert alert--error" role="alert">{{ error() }}</p>
+          }
+          @if (notice()) {
+            <p class="alert">{{ notice() }}</p>
+          }
+          @if (zipProgress(); as zp) {
+            <p class="alert" role="status">
+              Preparing the {{ zp.label }} zip: {{ zp.done }} of {{ zp.total }} files…
+            </p>
+          }
+        </div>
+
+        @if (freshLink(); as fresh) {
+          <section class="card card--accent">
+            <h2 class="card__title">Link for {{ fresh.name }}</h2>
+            <p class="muted">
+              Copy it now and send it to them. For safety it cannot be shown again. It works until
+              {{ fresh.expiresAt | date: 'd MMM y, HH:mm' }}.
+            </p>
+            <div class="linkbox">
+              <input
+                type="text"
+                readonly
+                [value]="fresh.link"
+                aria-label="Private link"
+                (focus)="$any($event.target).select()"
+              />
+              <button type="button" class="btn btn--primary" (click)="copy(fresh.link)">
+                Copy link
+              </button>
+              <button type="button" class="btn" (click)="freshLink.set(null)">Done</button>
+            </div>
+          </section>
+        }
+
+        @switch (tab()) {
+          @case ('requests') {
+            <section aria-labelledby="req-title">
+              <h2 class="section-h" id="req-title">Access requests</h2>
+              @if (requests().length === 0) {
+                <p class="muted">
+                  No requests yet. They appear here when someone asks for a document on your site.
+                </p>
+              }
+              <ul class="list">
+                @for (r of requests(); track r.id) {
+                  <li class="item">
+                    <div class="item__main">
+                      <p class="item__title">
+                        {{ r.name }}
+                        <span class="status status--{{ r.status }}">{{ r.status }}</span>
+                      </p>
+                      <p class="muted">
+                        <a [href]="'mailto:' + r.email">{{ r.email }}</a>
+                        @if (r.organisation) {
+                          · {{ r.organisation }}
+                        }
+                        · {{ r.createdAt | date: 'd MMM y, HH:mm' }}
+                      </p>
+                      <p class="docs">
+                        Asked for:
+                        @for (id of r.documentIds; track id; let last = $last) {
+                          <strong>{{ titles().get(id) ?? '(deleted)' }}</strong
+                          >{{ last ? '' : ', ' }}
+                        }
+                      </p>
+                      @if (r.message) {
+                        <blockquote>{{ r.message }}</blockquote>
+                      }
+                    </div>
+                    <div class="item__actions">
+                      @if (r.status === 'pending') {
+                        <label class="inline">
+                          Valid for
+                          <select #days>
+                            <option value="3">3 days</option>
+                            <option value="7">7 days</option>
+                            <option value="14" selected>14 days</option>
+                            <option value="30">30 days</option>
+                            <option value="90">90 days</option>
+                          </select>
+                        </label>
+                        <button
+                          type="button"
+                          class="btn btn--primary"
+                          [disabled]="busy()"
+                          (click)="approve(r, days.value)"
+                        >
+                          Approve and create link
+                        </button>
+                        <button type="button" class="btn" [disabled]="busy()" (click)="deny(r)">
+                          Deny
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="btn"
+                          [disabled]="busy()"
+                          (click)="removeRequest(r)"
+                        >
+                          Delete
+                        </button>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
+          @case ('links') {
+            <section aria-labelledby="links-title">
+              <h2 class="section-h" id="links-title">Private links</h2>
+              <ul class="list">
+                @for (g of grants(); track g.id) {
+                  <li class="item">
+                    <div class="item__main">
+                      <p class="item__title">
+                        {{ g.name }}
+                        <span
+                          class="status"
+                          [class.status--approved]="g.active"
+                          [class.status--denied]="!g.active"
+                        >
+                          {{ g.revokedAt ? 'revoked' : g.active ? 'active' : 'expired' }}
+                        </span>
+                      </p>
+                      <p class="muted">
+                        @if (g.email) {
+                          {{ g.email }} ·
+                        }
+                        expires {{ g.expiresAt | date: 'd MMM y' }} · opened {{ g.accessCount }}
+                        {{ g.accessCount === 1 ? 'time' : 'times' }}
+                        @if (g.lastAccessAt) {
+                          · last {{ g.lastAccessAt | date: 'd MMM y, HH:mm' }}
+                        }
+                      </p>
+                      <p class="docs">
+                        <strong>{{ g.documentTitles.join(', ') }}</strong>
+                      </p>
+                    </div>
+                    <div class="item__actions">
+                      @if (g.active) {
+                        <button type="button" class="btn" [disabled]="busy()" (click)="revoke(g)">
+                          Revoke
+                        </button>
+                      }
+                    </div>
+                  </li>
+                } @empty {
+                  <li class="muted">No links yet.</li>
+                }
+              </ul>
+
+              <div class="card">
+                <h3 class="card__title">Share without a request</h3>
+                @if (documents().length === 0) {
+                  <p class="muted">Upload a document first (Documents tab).</p>
+                } @else {
+                  <form [formGroup]="shareForm" (ngSubmit)="createLink()" novalidate>
+                    <div class="grid2">
+                      <div class="field">
+                        <label for="share-name">Who is it for?</label>
+                        <input id="share-name" type="text" formControlName="name" />
+                      </div>
+                      <div class="field">
+                        <label for="share-email">Their email (optional)</label>
+                        <input id="share-email" type="email" formControlName="email" />
+                      </div>
+                    </div>
+                    <fieldset class="field">
+                      <legend>Documents</legend>
+                      @for (d of documents(); track d.id) {
+                        <label class="check">
+                          <input
+                            type="checkbox"
+                            [checked]="shareDocs().has(d.id)"
+                            (change)="toggleShareDoc(d.id)"
+                          />
+                          {{ d.title }}
+                        </label>
+                      }
+                    </fieldset>
+                    <div class="field">
+                      <label for="share-days">Valid for</label>
+                      <select id="share-days" formControlName="days">
+                        <option [ngValue]="3">3 days</option>
+                        <option [ngValue]="7">7 days</option>
+                        <option [ngValue]="14">14 days</option>
+                        <option [ngValue]="30">30 days</option>
+                        <option [ngValue]="90">90 days</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary" [disabled]="busy()">
+                      Create link
+                    </button>
+                  </form>
+                }
+              </div>
+            </section>
+          }
+
+          @case ('documents') {
+            <section aria-labelledby="docs-title">
+              <div class="row">
+                <h2 class="section-h" id="docs-title">Documents</h2>
+                @if (documents().length > 1) {
+                  <button type="button" class="btn" [disabled]="busy()" (click)="zipDocuments()">
+                    Download all (zip)
+                  </button>
+                }
+              </div>
+              <ul class="list">
+                @for (d of documents(); track d.id) {
+                  <li class="item">
+                    <div class="item__main">
+                      <p class="item__title">{{ d.title }}</p>
+                      <p class="muted">{{ d.filename }} · {{ formatBytes(d.size) }}</p>
+                      @if (d.description) {
+                        <p>{{ d.description }}</p>
+                      }
+                    </div>
+                    <div class="item__actions">
+                      <label class="check">
+                        <input
+                          type="checkbox"
+                          [checked]="d.requestable"
+                          [disabled]="busy()"
+                          (change)="setRequestable(d, $any($event.target).checked)"
+                        />
+                        Listed on the site
+                      </label>
+                      @if (canPreview(d)) {
+                        <a class="btn" [href]="docUrl(d, true)" target="_blank" rel="noopener"
+                          >View</a
+                        >
+                      }
+                      <a class="btn" [href]="docUrl(d, false)" [attr.download]="d.filename"
+                        >Download</a
+                      >
+                      <button
+                        type="button"
+                        class="btn"
+                        [disabled]="busy()"
+                        (click)="removeDocument(d)"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </li>
+                } @empty {
+                  <li class="muted">No documents yet. Upload your first one below.</li>
+                }
+              </ul>
+
+              <div class="card">
+                <h3 class="card__title">Upload a document</h3>
+                <p class="muted">
+                  PDF, PNG, JPG, WebP or DOCX, up to 4 MB. Files are stored privately: they have no
+                  public address.
+                </p>
+                <form [formGroup]="uploadForm" (ngSubmit)="upload(fileInput)" novalidate>
+                  <div class="field">
+                    <label for="file">File</label>
+                    <input
+                      #fileInput
+                      id="file"
+                      type="file"
+                      accept=".pdf,.png,.jpg,.jpeg,.webp,.docx"
+                      (change)="pickFile($event)"
+                    />
+                  </div>
+                  <div class="grid2">
+                    <div class="field">
+                      <label for="doc-title">Title</label>
+                      <input
+                        id="doc-title"
+                        type="text"
+                        formControlName="title"
+                        placeholder="Angular certification"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="doc-desc">Short description</label>
+                      <input id="doc-desc" type="text" formControlName="description" />
+                    </div>
+                  </div>
+                  <label class="check">
+                    <input type="checkbox" formControlName="requestable" />
+                    List it on the site so visitors can request it
+                  </label>
+                  <button type="submit" class="btn btn--primary" [disabled]="busy()">
+                    {{ busy() ? 'Uploading…' : 'Upload' }}
+                  </button>
+                </form>
+              </div>
+            </section>
+          }
+
+          @case ('assets') {
+            <section aria-labelledby="assets-title">
+              <div class="row">
+                <h2 class="section-h" id="assets-title">Site assets</h2>
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  [disabled]="busy() || assets().length === 0"
+                  (click)="zipAssets()"
+                >
+                  Download everything (zip)
+                </button>
+              </div>
+              <p class="muted">
+                Every image, video and file the site serves. Already-public files only: your private
+                documents are in the Documents tab.
+              </p>
+              @for (group of assetGroups(); track group.kind) {
+                <details class="group">
+                  <summary>
+                    <strong>{{ group.kind }}s</strong>
+                    <span class="muted"
+                      >{{ group.files.length }} {{ group.files.length === 1 ? 'file' : 'files' }} ·
+                      {{ formatBytes(group.size) }}</span
+                    >
+                  </summary>
+                  <div class="group__actions">
+                    <button
+                      type="button"
+                      class="btn"
+                      [disabled]="busy()"
+                      (click)="zipAssets(group.kind)"
+                    >
+                      Download these as zip
+                    </button>
+                  </div>
+                  <ul class="files">
+                    @for (f of group.files; track f.path) {
+                      <li>
+                        <a [href]="'/' + f.path" [attr.download]="f.path.split('/').pop()">{{
+                          f.path.replace('assets/', '')
+                        }}</a>
+                        <span class="muted">{{ formatBytes(f.size) }}</span>
+                      </li>
+                    }
+                  </ul>
+                </details>
+              } @empty {
+                <p class="muted">The asset list could not be loaded.</p>
+              }
+            </section>
+          }
+
+          @case ('activity') {
+            <section aria-labelledby="act-title">
+              <h2 class="section-h" id="act-title">Recent activity</h2>
+              <ul class="list">
+                @for (l of log(); track l.at + l.name + (l.documentTitle ?? '')) {
+                  <li class="item item--compact">
+                    <p>
+                      <strong>{{ l.name }}</strong>
+                      {{
+                        l.event === 'view' ? 'opened their link' : 'downloaded ' + l.documentTitle
+                      }}
+                    </p>
+                    <p class="muted">{{ l.at | date: 'd MMM y, HH:mm' }}</p>
+                  </li>
+                } @empty {
+                  <li class="muted">Nothing yet.</li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      }
+    }
+  </div>
+</main>

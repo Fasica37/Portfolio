@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Project } from '../../../core/models/project.interface';
-import { projectVideos } from '../../../core/models/project.helpers';
+import { describe, projectVideos } from '../../../core/models/project.helpers';
 import { ProjectLinksComponent } from '../project-links/project-links';
 
 /**
@@ -66,7 +66,7 @@ import { ProjectLinksComponent } from '../project-links/project-links';
               }
             </div>
           }
-          <div class="modal__media" [style.background]="project().tint">
+          <div class="modal__media" [style.--tile]="project().tint">
             @for (v of [video]; track v.url) {
               <video
                 [src]="v.url"
@@ -80,7 +80,7 @@ import { ProjectLinksComponent } from '../project-links/project-links';
           </div>
         }
         @if (showGallery()) {
-          <div class="modal__media modal__media--shots" [style.background]="project().tint">
+          <div class="modal__media modal__media--shots" [style.--tile]="project().tint">
             <div class="modal__shots">
               @for (shot of galleryShots(); track shot; let i = $index) {
                 <img
@@ -94,7 +94,7 @@ import { ProjectLinksComponent } from '../project-links/project-links';
           </div>
         }
         @if (showThumbnail()) {
-          <div class="modal__media" [style.background]="project().tint">
+          <div class="modal__media" [style.--tile]="project().tint">
             <img [src]="project().thumbnailUrl" alt="" />
           </div>
         }
@@ -105,7 +105,21 @@ import { ProjectLinksComponent } from '../project-links/project-links';
           }
         </ul>
 
-        <p class="modal__text">{{ project().longDescription ?? project().description }}</p>
+        <div class="modal__text">
+          @for (block of blocks(); track $index) {
+            @if (block.kind === 'heading') {
+              <h3 class="modal__heading-label">{{ block.text }}</h3>
+            } @else if (block.kind === 'list') {
+              <ul class="modal__list">
+                @for (item of block.items; track $index) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            } @else {
+              <p>{{ block.text }}</p>
+            }
+          }
+        </div>
 
         <app-project-links [project]="project()" />
       </div>
@@ -128,6 +142,7 @@ import { ProjectLinksComponent } from '../project-links/project-links';
       }
       .modal__inner {
         max-height: calc(100vh - 3rem);
+        max-height: calc(100dvh - 3rem);
         padding: var(--s-4);
         overflow-y: auto;
       }
@@ -149,6 +164,9 @@ import { ProjectLinksComponent } from '../project-links/project-links';
         width: 3rem;
         height: 3rem;
         flex-shrink: 0;
+        border-radius: 10px;
+        outline: 1px solid var(--rule);
+        outline-offset: -1px;
       }
       .modal__title {
         font-size: var(--fs-2xl);
@@ -162,7 +180,11 @@ import { ProjectLinksComponent } from '../project-links/project-links';
         place-items: center;
         margin-bottom: var(--s-3);
         padding: var(--s-2);
-        background: var(--paper-2);
+        background: color-mix(
+          in srgb,
+          var(--tile, var(--paper-2)) var(--tile-strength),
+          var(--paper)
+        );
         border: 1px solid var(--rule);
       }
       /* Phone screens sit side by side and scroll sideways if they do not fit */
@@ -181,7 +203,7 @@ import { ProjectLinksComponent } from '../project-links/project-links';
         flex-shrink: 0;
         height: min(46vh, 26rem);
         width: auto;
-        border: 1px solid rgba(27, 26, 23, 0.25);
+        border: 1px solid var(--shot-border);
         border-radius: 14px;
         background: #fff;
       }
@@ -228,8 +250,40 @@ import { ProjectLinksComponent } from '../project-links/project-links';
       }
       .modal__text {
         margin-bottom: var(--s-3);
-        white-space: pre-line; /* descriptions use \\n for paragraphs and lists */
         max-width: 60ch;
+      }
+      .modal__text p {
+        margin-bottom: 0.9rem;
+        white-space: pre-line; /* keeps line breaks inside a paragraph */
+      }
+      .modal__heading-label {
+        margin: var(--s-3) 0 0.5rem;
+        font-family: var(--font-body);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .modal__heading-label:first-child {
+        margin-top: 0;
+      }
+      .modal__list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 0.9rem;
+      }
+      .modal__list li {
+        position: relative;
+        padding-left: 1.3rem;
+      }
+      .modal__list li::before {
+        content: '–';
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: 600;
       }
       @media (max-width: 40rem) {
         .modal__inner {
@@ -245,6 +299,12 @@ export class ProjectModalComponent {
   readonly closed = output<void>();
 
   protected readonly videos = computed(() => projectVideos(this.project()));
+
+  /** The long description split into headings, paragraphs and lists. */
+  protected readonly blocks = computed(() => {
+    const p = this.project();
+    return describe(p.longDescription ?? p.description);
+  });
 
   /** Index of the demo video being shown. */
   protected readonly activeVideo = signal(0);

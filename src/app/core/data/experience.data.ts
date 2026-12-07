@@ -5,6 +5,7 @@ export const EXPERIENCE: readonly Experience[] = [
   {
     role: 'Lead Mobile & Backend Engineer',
     company: 'Ethio Clicks',
+    logo: 'assets/images/companies/ethio-clicks.webp',
     type: 'Part-time',
     period: 'Jul 2021 – Present',
     highlights: [
@@ -17,6 +18,7 @@ export const EXPERIENCE: readonly Experience[] = [
   {
     role: 'Top-Rated Full-Stack Developer (Flutter & .NET Core)',
     company: 'Upwork',
+    logo: 'assets/images/companies/upwork-green.webp',
     type: 'Freelance',
     period: 'Aug 2022 – Present',
     highlights: [
@@ -25,6 +27,10 @@ export const EXPERIENCE: readonly Experience[] = [
       'Built and published Shalom Melbourne, owning API design, database modeling and dual-store deployment.',
       'Delivered cross-platform mobile apps to Google Play and the App Store, including Tasklandia (built with FlutterFlow) and four Flutter client apps for Build an App Factory.',
     ],
+    proof: {
+      label: 'My Upwork profile, with job history and client feedback',
+      url: 'https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168',
+    },
   },
   {
     role: 'Mobile Application Developer',
@@ -39,6 +45,7 @@ export const EXPERIENCE: readonly Experience[] = [
   {
     role: 'Senior Mobile Application Developer & Tech Lead',
     company: 'Prophecius Technologies',
+    logo: 'assets/images/companies/prophecius.webp',
     type: 'Full-time',
     period: 'Aug 2023 – Nov 2023',
     highlights: [
@@ -49,6 +56,7 @@ export const EXPERIENCE: readonly Experience[] = [
   {
     role: 'Mobile Application Developer',
     company: 'Awra Delivery',
+    logo: 'assets/images/companies/awra.webp',
     type: 'Full-time',
     period: 'Nov 2022 – Jul 2023',
     highlights: [
@@ -62,6 +70,7 @@ export const EXPERIENCE: readonly Experience[] = [
   {
     role: 'Mobile Application Developer',
     company: 'Zeraf Tech',
+    logo: 'assets/images/companies/zeraf.webp',
     type: 'Part-time',
     period: 'Sep 2022 – Dec 2022',
     highlights: [

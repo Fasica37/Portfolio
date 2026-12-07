@@ -17,6 +17,13 @@ describe('HomeComponent', () => {
     }
   });
 
+  it('shows the work as an index with a stage by default', async () => {
+    const { el } = await setup();
+
+    expect(el.querySelector('app-work-explorer')).toBeTruthy();
+    expect(el.querySelector('app-work')).toBeNull();
+  });
+
   it('has exactly one h1 that says what the site is about', async () => {
     const { el } = await setup();
     const headings = el.querySelectorAll('h1');

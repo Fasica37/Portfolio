@@ -21,8 +21,36 @@
   text-decoration: none;
 }
 
+.status {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.status:hover {
+  color: var(--ink);
+}
+
+.status__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
 .menu-toggle {
   display: none;
+  margin-left: auto;
   padding: 0.5rem 0.95rem;
   font-weight: 600;
   font-size: 0.9rem;
@@ -59,6 +87,31 @@
   font-size: 0.97rem;
 }
 
+.theme-toggle {
+  padding: 0.35rem 0;
+  font: inherit;
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: inherit;
+  background: none;
+  border: none;
+  border-top: 2px solid transparent; /* balances the bottom border so the text lines up with the links */
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-bottom-color: var(--mark);
+}
+
+/* Room for the availability note only on wide screens */
+@media (min-width: 72rem) {
+  .status {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .menu-toggle {
     display: inline-flex;
@@ -86,7 +139,8 @@
   }
 
   .site-nav a:not(.site-nav__cv),
-  .site-nav__cv {
+  .site-nav__cv,
+  .theme-toggle {
     font-size: 1.2rem;
   }
 }

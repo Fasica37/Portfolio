@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <title>Fasica Zewdie | Senior Flutter & .NET Engineer</title>
   <base href="/" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <!-- SEO Meta Tags -->
   <meta name="description"
@@ -42,6 +42,18 @@
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Apply the saved (or system) colour theme before the first paint, so the page never flashes light. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14130f');
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Fonts: Young Serif (headings), Instrument Sans (text), IBM Plex Mono (dates and stacks).
        Noto Serif Ethiopic is subset to the three letters of the "ሰላም" greeting. -->

@@ -23,7 +23,9 @@ describe('ProjectModalComponent', () => {
   });
 
   it('shows every screenshot in the dialog when a project has screens but no video', async () => {
-    const project = PROJECTS.find((p) => p.screenshots && p.screenshots.length > 2 && !projectVideos(p).length)!;
+    const project = PROJECTS.find(
+      (p) => p.screenshots && p.screenshots.length > 2 && !projectVideos(p).length,
+    )!;
     const { el } = await setup(project);
 
     expect(el.querySelectorAll('.modal__shots img').length).toBe(project.screenshots!.length);
@@ -31,7 +33,9 @@ describe('ProjectModalComponent', () => {
   });
 
   it('shows the video and then the extra screens when a project has both', async () => {
-    const project = PROJECTS.find((p) => projectVideos(p).length && (p.screenshots?.length ?? 0) > 2)!;
+    const project = PROJECTS.find(
+      (p) => projectVideos(p).length && (p.screenshots?.length ?? 0) > 2,
+    )!;
     const { el } = await setup(project);
 
     expect(el.querySelector('video')).toBeTruthy();
@@ -63,6 +67,15 @@ describe('ProjectModalComponent', () => {
 
     expect(tabs[1].getAttribute('aria-pressed')).toBe('true');
     expect(el.querySelector('video')!.getAttribute('src')).not.toBe(first);
+  });
+
+  it('shows "Label:" lines as headings and "- " lines as a real list', async () => {
+    const project = PROJECTS.find((p) => /\n- /.test(p.longDescription ?? ''))!;
+    const { el } = await setup(project);
+
+    expect(el.querySelectorAll('.modal__heading-label').length).toBeGreaterThan(0);
+    expect(el.querySelectorAll('.modal__list li').length).toBeGreaterThan(0);
+    expect(el.textContent).not.toContain('\n- ');
   });
 
   it('opens external store links safely', async () => {

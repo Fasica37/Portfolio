@@ -17,16 +17,26 @@ import { PROFILE } from '../../../core/data/profile.data';
         <nav class="cols" aria-label="Footer">
           <ul>
             <li><a class="link" [href]="'mailto:' + profile.email">Email</a></li>
-            <li><a class="link" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">CV</a></li>
+            <li>
+              <a class="link" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">CV</a>
+            </li>
           </ul>
           <ul>
             <li>
-              <a class="link" href="https://www.linkedin.com/in/fasicaz/" target="_blank" rel="noopener noreferrer"
+              <a
+                class="link"
+                href="https://www.linkedin.com/in/fasicaz/"
+                target="_blank"
+                rel="noopener noreferrer"
                 >LinkedIn</a
               >
             </li>
             <li>
-              <a class="link" href="https://github.com/Fasica37" target="_blank" rel="noopener noreferrer"
+              <a
+                class="link"
+                href="https://github.com/Fasica37"
+                target="_blank"
+                rel="noopener noreferrer"
                 >GitHub</a
               >
             </li>
@@ -47,7 +57,7 @@ import { PROFILE } from '../../../core/data/profile.data';
   styles: [
     `
       .site-footer {
-        padding-block: var(--s-5);
+        padding-block: var(--s-4);
         border-top: 1px solid var(--ink);
       }
       .site-footer__inner {
@@ -67,13 +77,18 @@ import { PROFILE } from '../../../core/data/profile.data';
       }
       .cols {
         display: flex;
-        gap: var(--s-5);
+        flex-wrap: wrap;
+        gap: 0 var(--s-3);
       }
       .cols ul {
         display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
+        flex-wrap: wrap;
+        gap: 0 var(--s-3);
         font-size: 0.97rem;
+      }
+      .cols a {
+        display: inline-block;
+        padding-block: 0.5rem;
       }
     `,
   ],

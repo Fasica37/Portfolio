@@ -57,11 +57,11 @@ import { PROFILE } from '../../../core/data/profile.data';
   styles: [
     `
       .hero {
-        padding-block: var(--s-4) var(--s-5);
+        padding-block: var(--s-3) var(--s-4);
       }
       .hero__grid {
         display: grid;
-        gap: var(--s-4);
+        gap: var(--s-3);
         align-items: center;
       }
       .hero__hello {
@@ -151,13 +151,20 @@ import { PROFILE } from '../../../core/data/profile.data';
         }
       }
 
+      /* The header already says this on wide screens */
+      @media (min-width: 72rem) {
+        .hero__status {
+          display: none;
+        }
+      }
+
       @media (min-width: 56rem) {
         .hero {
-          padding-block: var(--s-6);
+          padding-block: var(--s-5);
         }
         .hero__grid {
           grid-template-columns: minmax(0, 1fr) 19rem;
-          gap: var(--s-5);
+          gap: var(--s-4);
         }
         .portrait {
           order: 0;

@@ -54,7 +54,9 @@ describe('WorkComponent', () => {
   it('shows the headline number only for projects that have one', async () => {
     const { el } = await setup();
 
-    expect(el.querySelectorAll('.work__metric').length).toBe(featured.filter((p) => p.metric).length);
+    expect(el.querySelectorAll('.work__metric').length).toBe(
+      featured.filter((p) => p.metric).length,
+    );
     expect(el.querySelector('.work__metric')!.textContent).toContain('50,000+');
   });
 
@@ -73,7 +75,9 @@ describe('WorkComponent', () => {
 
   it('labels the button "Watch the demo" only for projects with a video', async () => {
     const { el } = await setup();
-    const labels = Array.from(el.querySelectorAll('li.work .btn')).map((b) => b.textContent!.trim());
+    const labels = Array.from(el.querySelectorAll('li.work .btn')).map((b) =>
+      b.textContent!.trim(),
+    );
 
     expect(labels.filter((l) => l === 'Watch the demo').length).toBe(
       featured.filter((p) => projectVideos(p).length).length,

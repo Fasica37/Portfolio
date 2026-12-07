@@ -17,22 +17,31 @@ function load(name) {
 
 const { PROJECTS } = load('projects');
 const { EXPERIENCE } = load('experience');
-const { PROFILE } = load('profile');
+const { PROFILE, EDUCATION, ACHIEVEMENTS } = load('profile');
 
-const refs = [{ from: 'profile', path: PROFILE.cvUrl }, { from: 'profile', path: 'assets/images/profile.webp' }];
+const refs = [
+  { from: 'profile', path: PROFILE.cvUrl },
+  { from: 'profile', path: 'assets/images/profile.webp' },
+];
 for (const p of PROJECTS) {
   const videos = (p.videos ?? []).flatMap((v) => [v.url, v.poster]);
   for (const path of [p.thumbnailUrl, p.icon, p.videoUrl, ...videos, ...(p.screenshots ?? [])]) {
     if (path) refs.push({ from: p.id, path });
   }
 }
+refs.push({ from: 'education', path: EDUCATION.logo });
+for (const item of ACHIEVEMENTS) {
+  for (const path of item.logos ?? []) refs.push({ from: 'recognition', path });
+}
 for (const job of EXPERIENCE) {
+  if (job.logo) refs.push({ from: job.company, path: job.logo });
   if (job.proof) refs.push({ from: job.company, path: job.proof.url });
 }
 
 const MB = 1024 * 1024;
 let missing = 0;
 for (const { from, path } of refs) {
+  if (/^https?:/.test(path)) continue; // web links are not local files
   const file = join('src', path);
   if (!existsSync(file)) {
     console.error(`MISSING  ${path}  (used by ${from})`);

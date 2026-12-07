@@ -48,3 +48,10 @@ Thumbs.db
 /design/at-peace-originals/
 /design/nf-store-originals/
 /design/zgulit-originals/
+
+# Local secrets and local admin data (never commit these)
+.env
+.env.*
+.data/
+/design/company-originals/
+/design/screens-before-cleanup/

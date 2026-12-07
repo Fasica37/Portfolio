@@ -117,6 +117,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'nf-store',
+    icon: 'assets/images/projects/nf-store/icon.webp',
     title: 'NF Store (NF Market)',
     description:
       "Founded and launched a fashion dropshipping platform with buyer-seller chat, quoting and order management. Live and supporting a women's clothing business.",
@@ -159,6 +160,7 @@ export const PROJECTS: readonly Project[] = [
     longDescription:
       "Awra Delivery Driver is the driver application for Awra Delivery's motorbike logistics and ride-hailing platform. I built it in Flutter during my full-time role at Awra Delivery, implementing live driver GPS location tracking and trip management ahead of the Google Play Store launch.",
     thumbnailUrl: 'assets/images/projects/awra-home.webp',
+    icon: 'assets/images/projects/awra-delivery/icon.webp',
     videoUrl: 'assets/videos/awra-delivery.mp4',
     techStack: [
       'Flutter',
@@ -236,8 +238,6 @@ export const PROJECTS: readonly Project[] = [
     screenshots: [
       'assets/images/projects/bka-conference/screen-1.webp',
       'assets/images/projects/bka-conference/screen-2.webp',
-      'assets/images/projects/bka-conference/screen-3.webp',
-      'assets/images/projects/bka-conference/screen-4.webp',
     ],
     tint: '#e6d9ee',
   },
@@ -275,23 +275,23 @@ export const PROJECTS: readonly Project[] = [
     longDescription:
       'My Role:\nI built the app in FlutterFlow and published it to Google Play and the App Store.\n\nAbout the app:\nTasklandia is a productivity game for solopreneurs. Every task earns points, keeping a streak levels you up, and you set your own real-world rewards. You can also connect with other business owners, build a team and cheer each other on.',
     icon: 'assets/images/projects/tasklandia/icon.webp',
-    thumbnailUrl: 'assets/images/projects/tasklandia/screen-1.webp',
+    thumbnailUrl: 'assets/images/projects/tasklandia/screen-4.webp',
     screenshots: [
-      'assets/images/projects/tasklandia/screen-1.webp',
-      'assets/images/projects/tasklandia/screen-2.webp',
-      'assets/images/projects/tasklandia/screen-3.webp',
       'assets/images/projects/tasklandia/screen-4.webp',
       'assets/images/projects/tasklandia/screen-5.webp',
+      'assets/images/projects/tasklandia/screen-3.webp',
       'assets/images/projects/tasklandia/screen-6.webp',
     ],
     tint: '#efe7d6',
   },
   {
     id: 'co-habit',
+    icon: 'assets/images/projects/co-habit/icon.webp',
     title: 'CoHabit',
-    description: 'Build habits with friends! Track, compete on leaderboards, and win.',
+    description:
+      'Habit tracker for friends and teams: shared groups, a weekly leaderboard and streak calendars.',
     longDescription:
-      'Co-Habit Tracker transforms your personal goals into a shared journey of success by leveraging the proven power of social accountability. Tired of quitting your habits alone? Our platform allows you to create private groups where friends, family, or colleagues can track their progress together in real-time, ensuring that everyone stays motivated and consistent. Whether you are working on shared group goals or maintaining private accountability for your own unique habits, the app provides a dynamic environment with a weekly leaderboard that builds excitement toward the Sunday Finale. Every habit you complete counts toward your rank, and crowning the weekly winner creates a fun, competitive spirit that makes building consistency addictive. With a sleek glassmorphic interface, rolling seven-day calendars for a quick overview of your streaks, and historical archives to track your growth over months or years, Co-Habit Tracker provides all the professional tools you need in a high-energy social package. Stop dreaming about your goals and start achieving them with a community that cheers you on every step of the way to claiming your crown.',
+      'About the app:\nCoHabit is a habit tracker built around social accountability. You create private groups with friends, family or colleagues and track progress together in real time, on shared group goals or on private habits of your own.\n\nWhat it does:\n- A weekly leaderboard that builds up to a Sunday finale and a weekly winner\n- Rolling seven-day calendars for a quick look at your streaks\n- Historical archives to look back over months or years',
     thumbnailUrl: 'assets/images/projects/cohabit-groups.webp',
     videoUrl: 'assets/videos/Habit-share.mp4',
     techStack: ['Flutter', 'Riverpod', 'Firebase', 'Supabase', 'Firebase Notification'],
@@ -308,8 +308,8 @@ export const PROJECTS: readonly Project[] = [
     description:
       '1,000+ Downloads. Flutter marketplace for buying and selling cars, built at Ethio Clicks.',
     longDescription:
-      'Zemekina is an online car buying and selling platform. Utilizing multi digital platform, to reach out car buyers, the app tends to sell listed cars as much as possible fast by empowering car buyers to make their best decision based on data.',
-    thumbnailUrl: 'assets/images/projects/zemekina/screen-1.webp',
+      'My Role:\nI built the Flutter app at Ethio Clicks and published it to Google Play.\n\nAbout the app:\nZemekina is an online platform for buying and selling cars in Ethiopia. Buyers browse listings, compare cars side by side and save favourites, and sellers register their cars through a guided form. The aim is to help buyers decide from data and help listed cars sell faster.',
+    thumbnailUrl: 'assets/images/projects/zemekina/screen-2.webp',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.zemekina.zemekina_mobile_app',
     techStack: ['Flutter', 'Firebase', 'Google Maps'],
     isFeatured: true,
@@ -320,9 +320,7 @@ export const PROJECTS: readonly Project[] = [
     },
     icon: 'assets/images/projects/zemekina/icon.webp',
     screenshots: [
-      'assets/images/projects/zemekina/screen-1.webp',
       'assets/images/projects/zemekina/screen-2.webp',
-      'assets/images/projects/zemekina/screen-3.webp',
       'assets/images/projects/zemekina/screen-4.webp',
     ],
   },

@@ -9,7 +9,17 @@ export const PROFILE = {
   /** The CV PDF lives in src/assets. Replace the file to update the download. */
   cvUrl: 'assets/Fasica-Zewdie-CV.pdf',
   cvFileName: 'Fasica-Zewdie-CV.pdf',
+  upworkUrl: 'https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168',
 } as const;
+
+/** What the CV says you specialize in. These are shown in bold in the skills section. */
+export const SPECIALTIES: readonly string[] = [
+  'Flutter',
+  'Dart',
+  'C#',
+  '.NET Core',
+  'ASP.NET Core Web API',
+];
 
 export interface SkillGroup {
   title: string;
@@ -58,19 +68,24 @@ export const EDUCATION = {
   school: 'Addis Ababa Science and Technology University',
   graduated: '2022',
   cgpa: '3.67 / 4.00',
+  logo: 'assets/images/companies/aastu.webp',
 } as const;
 
 export interface Achievement {
   text: string;
   url?: string;
+  /** Logos of the organisations behind it (WebP or SVG, square). */
+  logos?: readonly string[];
 }
 
 export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     text: 'Best Capstone Project Award: Synthetic Amharic Voice Engine using Tacotron 2 & TensorFlow',
+    logos: ['assets/images/companies/aastu.webp'],
   },
   {
     text: '2nd Place, GDG Hackathon 2023, a Google Developers Group competition sponsored by Ethio Telecom',
+    logos: ['assets/images/companies/gdg.svg', 'assets/images/companies/ethio-telecom.webp'],
   },
   {
     text: 'Angular Framework Certification (Orange)',

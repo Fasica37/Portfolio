@@ -5,19 +5,21 @@ Live at <https://fasica-zewdie-portfolio.vercel.app>.
 
 ## Commands
 
-| Command                                                | What it does                               |
-| ------------------------------------------------------ | ------------------------------------------ |
-| `npm start`                                            | Dev server at <http://localhost:4200>      |
-| `npm run build`                                        | Production build into `dist/`              |
-| `npm test`                                             | Unit tests (Vitest + jsdom)                |
-| `npm run serve:ssr:fasica-zewdie-portfolio`            | Run the built SSR server (port `4000`, or `$PORT`) |
-| `npm run check:assets`                                 | Fail if a referenced image, video or the CV is missing; warn about heavy media |
-| `npm run compress:videos`                              | Shrink the demo videos (needs `brew install ffmpeg`) |
+| Command                                     | What it does                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------------ |
+| `npm start`                                 | Dev server at <http://localhost:4200>                                          |
+| `npm run build`                             | Production build into `dist/`                                                  |
+| `npm test`                                  | Unit tests (Vitest + jsdom)                                                    |
+| `npm run serve:ssr:fasica-zewdie-portfolio` | Run the built SSR server (port `4000`, or `$PORT`)                             |
+| `npm run check:assets`                      | Fail if a referenced image, video or the CV is missing; warn about heavy media |
+| `npm run compress:videos`                   | Shrink the demo videos (needs `brew install ffmpeg`)                           |
 
 ## Project layout
 
 ```
 src/styles.css                 # design tokens (colours, type, spacing) + shared classes
+src/api/                       # private-documents API (admin login, requests, links, storage)
+api/[...path].ts               # Vercel entry for the API
 src/app/
   core/
     data/                      # projects, experience, profile: all the site's content
@@ -25,10 +27,10 @@ src/app/
     services/project.service.ts
   features/
     home/                      # one component per section:
-      hero/ about/ experience/ work/ skills-education/ contact/
+      hero/ about/ experience/ work-explorer/ work/ skills-education/ contact/
     not-found/                 # 404 page (served with a real HTTP 404)
   shared/
-    components/                # header, footer, project dialog, project links
+    components/                # header, footer, project dialog, project media tile, project links
     directives/reveal.ts       # scroll-reveal, used on the featured projects only
 src/server.ts                  # Express server: security headers + cache policy
 public/                        # robots.txt, sitemap.xml, favicon, Google verification
@@ -45,20 +47,47 @@ are inlined at build time, so the first build needs network access.
 
 - Change colours, fonts and spacing in the `:root` block of `src/styles.css`. Nothing else
   hard-codes them.
+- There is a dark theme: the `:root[data-theme='dark']` block just below it. It follows the visitor's
+  system setting, and the header toggle saves their choice. A small script in `index.html` applies it
+  before the first paint so there is no flash. Project tints are mixed into the page colour
+  (`--tile-strength`), so new projects need no dark-theme work.
 - Corners stay sharp (`--radius: 2px`) and there are no gradients, glass or drop shadows. Keep it
   that way when adding things.
 - Text colours are checked for 4.5:1 contrast on the paper colour.
 
+## Work section layouts
+
+`src/app/features/home/home.ts` has a one-line switch:
+
+```ts
+readonly workLayout: 'explorer' | 'stack' = 'explorer';
+```
+
+- `explorer` (default): an index of every project on the left and one project on a stage on the
+  right. On phones the index becomes a horizontal strip. Arrow keys, Home and End move through it.
+  All projects stay in the page (hidden ones are `[hidden]`), so nothing depends on JavaScript to be
+  indexed.
+- `stack`: the older layout with every featured project stacked, then an "Also built" list.
+
+Both use the shared `project-media` tile and the same project dialog.
+
 ## Where the content lives
 
-| What                          | File                                         |
-| ----------------------------- | -------------------------------------------- |
-| Projects                      | `src/app/core/data/projects.data.ts`         |
-| Work history                  | `src/app/core/data/experience.data.ts`       |
-| Skills, education, contact, CV link | `src/app/core/data/profile.data.ts`    |
-| CV download                   | `src/assets/Fasica-Zewdie-CV.pdf` (replace the file) |
+| What                                | File                                                 |
+| ----------------------------------- | ---------------------------------------------------- |
+| Projects                            | `src/app/core/data/projects.data.ts`                 |
+| Work history                        | `src/app/core/data/experience.data.ts`               |
+| Skills, education, contact, CV link | `src/app/core/data/profile.data.ts`                  |
+| CV download                         | `src/assets/Fasica-Zewdie-CV.pdf` (replace the file) |
+
+Company logos for the Experience section are square WebP files in `src/assets/images/companies/`,
+set as `logo` on a job. A job without one shows its initials.
 
 Keep these in sync with the CV. Store links are copied from it.
+
+In `profile.data.ts`, `SPECIALTIES` decides which skills are shown in bold. Project descriptions use
+plain text: a short line ending in `:` becomes a heading in the dialog and lines starting with `- `
+become a list.
 
 ## Adding a project
 
@@ -85,6 +114,57 @@ Keep these in sync with the CV. Store links are copied from it.
    `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset slow -movflags +faststart -c:a aac -b:a 96k out.mp4`.
 5. Run `npm run check:assets`. It fails if a referenced file is missing and warns about heavy media.
    For videos, run `npm run compress:videos` first.
+
+## Private documents and the admin area
+
+Certificates and other personal documents are **not** part of the public site. They live in a
+private Vercel Blob store (no public address), and a visitor gets a document only through a
+personal link that you approve.
+
+- **Visitors:** the "Certificates on request" section lists the documents you mark as listed.
+  They fill a short form; you get an email (via EmailJS) and the request appears in `/admin`.
+- **You:** `/admin` signs you in with **Google** (only the one address in `ADMIN_EMAIL` is accepted),
+  or optionally with a password plus an authenticator code. There you approve or deny requests
+  (each approval creates a link that expires in 3 to 90 days), share a link without a request,
+  revoke links, upload and download documents, see who opened what, and download every site
+  asset (images, videos, CV) as one zip.
+- **Code:** the API is `src/api/` (one `Request` in, `Response` out). Vercel runs it as a
+  function (`api/[...path].ts`); `src/server.ts` mounts the same code for local development.
+  Google sign-in is the standard server-side authorization-code flow with PKCE, state and nonce;
+  the ID token is fetched directly from Google and must name exactly the owner's verified email.
+  The optional password login uses an scrypt hash plus a TOTP code (replay-protected). Both end in
+  a signed HttpOnly session cookie (8 h). Login attempts are rate-limited and every write checks
+  the origin. Link tokens are 256-bit and only their hash is stored. Uploads are limited to PDF,
+  PNG, JPG, WebP and DOCX, 4 MB (the Vercel function limit).
+
+### One-time setup
+
+1. **Create the storage.** Vercel dashboard, your project, Storage, Create, **Blob**, choose
+   **Private**, connect it to the project (tick "Add a read-write token env var"). This adds
+   `BLOB_READ_WRITE_TOKEN`.
+2. **Create a Google sign-in client** (free, no card). In https://console.cloud.google.com create a
+   project, open **Google Auth Platform**, set up **Branding** (app name, your email), set
+   **Audience** to External and add **your own Google address as a test user**, then **Clients**,
+   **Create client**, type **Web application**. Under **Authorized redirect URIs** add
+   `https://<your site>/api/admin/google/callback` (and `http://localhost:4200/api/admin/google/callback`
+   for local work). Copy the **Client ID** and **Client secret** (the secret is shown once).
+3. **Generate the other values.** Run `npm run admin:setup`. It asks for your email and prints
+   `ADMIN_EMAIL` and `SESSION_SECRET`. (Answer "y" to the backup question only if you also want a
+   password + authenticator-code login.)
+4. **Add the variables** in Vercel, Settings, Environment Variables (Production):
+   `ADMIN_EMAIL`, `SESSION_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+   (plus `ADMIN_PASSWORD_HASH` and `ADMIN_TOTP_SECRET` if you chose the backup login). Redeploy.
+5. **Check it:** open `https://<your site>/api/admin/session`. It should answer
+   `{"configured":true,"signedIn":false,"methods":{"google":true,...}}`. Then open `/admin` and click
+   **Sign in with Google**.
+
+Turn on 2-Step Verification (a passkey is best) on that Google account: it is now what protects
+your documents. To sign every session out at once, add an env variable `SESSION_VERSION` and
+change its value. For local development run `npm run admin:setup -- --write` (saves `.env.local`,
+git-ignored); with no Blob token the data is kept in `.data/` (also git-ignored).
+
+`npm run build` also refreshes `src/assets/asset-manifest.json`, the file list behind the
+"Site assets" download. `npm run check:assets` fails if it is out of date.
 
 ## Social card and favicon
 

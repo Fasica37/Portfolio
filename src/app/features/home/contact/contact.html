@@ -6,116 +6,142 @@
     </header>
 
     <div class="contact__body">
-      <p class="contact__lead">
-        If you're hiring for a senior Flutter or .NET role, or you have an app that needs building,
-        email me. I'm open to full-time roles and relocation, and I take on select freelance work.
-      </p>
+      <div class="contact__intro">
+        <p class="contact__lead">
+          If you're hiring for a senior Flutter or .NET role, or you have an app that needs
+          building, email me. I'm open to full-time roles and relocation, and I take on select
+          freelance work.
+        </p>
 
-      <p class="contact__email-row">
-        <a class="contact__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-        <button type="button" class="copy" (click)="copyEmail()">
-          {{ copied() ? 'Copied' : 'Copy' }}
-        </button>
-        <span class="sr-only" aria-live="polite">{{ copied() ? 'Email address copied' : '' }}</span>
-      </p>
-
-      <ul class="contact__links">
-        <li>{{ profile.location }}</li>
-        <li>
-          <a class="link" href="https://www.linkedin.com/in/fasicaz/" target="_blank" rel="noopener noreferrer"
-            >LinkedIn</a
-          >
-        </li>
-        <li>
-          <a class="link" href="https://github.com/Fasica37" target="_blank" rel="noopener noreferrer"
-            >GitHub</a
-          >
-        </li>
-        <li>
-          <a
-            class="link"
-            href="https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Upwork</a
-          >
-        </li>
-      </ul>
-
-      <h3 class="form-title">Or leave a note here</h3>
-
-      @if (submitSuccess()) {
-        <div class="success" role="status">
-          <p class="success__title">Message sent.</p>
-          <p>Thank you. I'll reply to the email address you gave me.</p>
-        </div>
-      } @else {
-        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="form">
-          <div class="row">
-            <label for="name">Name</label>
-            <input
-              type="text"
-              id="name"
-              formControlName="name"
-              autocomplete="name"
-              maxlength="100"
-              aria-required="true"
-              [attr.aria-invalid]="errorMessage('name') ? 'true' : null"
-              [attr.aria-describedby]="errorMessage('name') ? 'name-error' : null"
-            />
-            @if (errorMessage('name'); as message) {
-              <p class="field-error" id="name-error">{{ message }}</p>
-            }
-          </div>
-
-          <div class="row">
-            <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              formControlName="email"
-              autocomplete="email"
-              maxlength="254"
-              aria-required="true"
-              [attr.aria-invalid]="errorMessage('email') ? 'true' : null"
-              [attr.aria-describedby]="errorMessage('email') ? 'email-error' : null"
-            />
-            @if (errorMessage('email'); as message) {
-              <p class="field-error" id="email-error">{{ message }}</p>
-            }
-          </div>
-
-          <div class="row">
-            <label for="message">Message</label>
-            <textarea
-              id="message"
-              formControlName="message"
-              rows="6"
-              maxlength="2000"
-              aria-required="true"
-              [attr.aria-invalid]="errorMessage('message') ? 'true' : null"
-              [attr.aria-describedby]="errorMessage('message') ? 'message-error' : null"
-            ></textarea>
-            @if (errorMessage('message'); as message) {
-              <p class="field-error" id="message-error">{{ message }}</p>
-            }
-          </div>
-
-          <!-- Honeypot: invisible to people, bots tend to fill it in -->
-          <div class="hp" aria-hidden="true">
-            <label for="website">Leave this field empty</label>
-            <input type="text" id="website" formControlName="website" tabindex="-1" autocomplete="off" />
-          </div>
-
-          @if (submitError(); as error) {
-            <p class="form-error" role="alert">{{ error }}</p>
-          }
-
-          <button type="submit" class="btn btn--primary" [disabled]="isSubmitting()" [attr.aria-busy]="isSubmitting()">
-            {{ isSubmitting() ? 'Sending…' : 'Send message' }}
+        <p class="contact__email-row">
+          <a class="contact__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+          <button type="button" class="copy" (click)="copyEmail()">
+            {{ copied() ? 'Copied' : 'Copy' }}
           </button>
-        </form>
-      }
+          <span class="sr-only" aria-live="polite">{{
+            copied() ? 'Email address copied' : ''
+          }}</span>
+        </p>
+
+        <ul class="contact__links">
+          <li>{{ profile.location }}</li>
+          <li>
+            <a
+              class="link"
+              href="https://www.linkedin.com/in/fasicaz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a
+              class="link"
+              href="https://github.com/Fasica37"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </li>
+          <li>
+            <a
+              class="link"
+              href="https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Upwork</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact__formwrap">
+        <h3 class="form-title">Or leave a note here</h3>
+
+        @if (submitSuccess()) {
+          <div class="success" role="status">
+            <p class="success__title">Message sent.</p>
+            <p>Thank you. I'll reply to the email address you gave me.</p>
+          </div>
+        } @else {
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="form">
+            <div class="row">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                formControlName="name"
+                autocomplete="name"
+                maxlength="100"
+                aria-required="true"
+                [attr.aria-invalid]="errorMessage('name') ? 'true' : null"
+                [attr.aria-describedby]="errorMessage('name') ? 'name-error' : null"
+              />
+              @if (errorMessage('name'); as message) {
+                <p class="field-error" id="name-error">{{ message }}</p>
+              }
+            </div>
+
+            <div class="row">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                formControlName="email"
+                autocomplete="email"
+                maxlength="254"
+                aria-required="true"
+                [attr.aria-invalid]="errorMessage('email') ? 'true' : null"
+                [attr.aria-describedby]="errorMessage('email') ? 'email-error' : null"
+              />
+              @if (errorMessage('email'); as message) {
+                <p class="field-error" id="email-error">{{ message }}</p>
+              }
+            </div>
+
+            <div class="row">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                formControlName="message"
+                rows="5"
+                maxlength="2000"
+                aria-required="true"
+                [attr.aria-invalid]="errorMessage('message') ? 'true' : null"
+                [attr.aria-describedby]="errorMessage('message') ? 'message-error' : null"
+              ></textarea>
+              @if (errorMessage('message'); as message) {
+                <p class="field-error" id="message-error">{{ message }}</p>
+              }
+            </div>
+
+            <!-- Honeypot: invisible to people, bots tend to fill it in -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input
+                type="text"
+                id="website"
+                formControlName="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            @if (submitError(); as error) {
+              <p class="form-error" role="alert">{{ error }}</p>
+            }
+
+            <button
+              type="submit"
+              class="btn btn--primary"
+              [disabled]="isSubmitting()"
+              [attr.aria-busy]="isSubmitting()"
+            >
+              {{ isSubmitting() ? 'Sending…' : 'Send message' }}
+            </button>
+          </form>
+        }
+      </div>
     </div>
   </div>
 </section>

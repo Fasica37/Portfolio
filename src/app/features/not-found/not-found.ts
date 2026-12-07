@@ -8,7 +8,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     <section class="wrap not-found">
       <p class="eyebrow">Error 404</p>
       <h1>This page doesn't exist.</h1>
-      <p class="lead">The link may be old, or mistyped. Everything I want you to see is on the home page.</p>
+      <p class="lead">
+        The link may be old, or mistyped. Everything I want you to see is on the home page.
+      </p>
       <a class="btn btn--primary" href="/">Back to the home page</a>
     </section>
   `,

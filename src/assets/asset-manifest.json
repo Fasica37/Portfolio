@@ -1,0 +1,414 @@
+{
+  "files": [
+    {
+      "path": "assets/Fasica-Zewdie-CV.pdf",
+      "size": 149201,
+      "kind": "document"
+    },
+    {
+      "path": "assets/images/awra-certificate.webp",
+      "size": 89638,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/aastu.webp",
+      "size": 7808,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/awra.webp",
+      "size": 3332,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/ethio-clicks.webp",
+      "size": 2822,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/ethio-telecom.webp",
+      "size": 3056,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/gdg.svg",
+      "size": 2946,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/prophecius.webp",
+      "size": 2306,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/upwork-green.webp",
+      "size": 3226,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/companies/zeraf.webp",
+      "size": 3258,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/og-image.jpg",
+      "size": 139793,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/profile.jpeg",
+      "size": 141496,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/profile.webp",
+      "size": 18702,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/admin.webp",
+      "size": 12268,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/cleaning.webp",
+      "size": 9652,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/companion.webp",
+      "size": 30382,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/employee.webp",
+      "size": 12588,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/homekeeping.webp",
+      "size": 29730,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/icon.webp",
+      "size": 11276,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/rides.webp",
+      "size": 11022,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/at-peace/welcome.webp",
+      "size": 16240,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/awra-delivery/icon.webp",
+      "size": 4900,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/awra-home.webp",
+      "size": 20706,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/awra-map.webp",
+      "size": 44386,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/bka-conference/icon.webp",
+      "size": 3786,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/bka-conference/screen-1.webp",
+      "size": 38586,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/bka-conference/screen-2.webp",
+      "size": 20590,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/co-habit/icon.webp",
+      "size": 2266,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/cohabit-groups.webp",
+      "size": 9298,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/cohabit-habits.webp",
+      "size": 13224,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/ford-ent-magazine/icon.webp",
+      "size": 12770,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/ford-ent-magazine/screen-1.webp",
+      "size": 44902,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/ford-ent-magazine/screen-2.webp",
+      "size": 41334,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/ford-ent-magazine/screen-3.webp",
+      "size": 62136,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/ford-ent-magazine/screen-4.webp",
+      "size": 30164,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/ford-ent-magazine/screen-5.webp",
+      "size": 45688,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/kine-tbeb/icon.webp",
+      "size": 9840,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/kine-tbeb/screen-1.webp",
+      "size": 31136,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/kine-tbeb/screen-2.webp",
+      "size": 14222,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/kine-tbeb/screen-3.webp",
+      "size": 17540,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/kine-tbeb/screen-4.webp",
+      "size": 19440,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/desktop-shop.webp",
+      "size": 49900,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/icon.webp",
+      "size": 5614,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/phone-amharic.webp",
+      "size": 12012,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/phone-dark.webp",
+      "size": 13364,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/phone-preorder.webp",
+      "size": 53182,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/phone-product.webp",
+      "size": 37198,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/phone-search.webp",
+      "size": 51636,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/nf-store/phone-shop.webp",
+      "size": 43322,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/shalom-melbourne/icon.webp",
+      "size": 3054,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/shalom-melbourne/screen-1.webp",
+      "size": 48978,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/shalom-melbourne/screen-2.webp",
+      "size": 44252,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/shalom-melbourne/screen-3.webp",
+      "size": 66160,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/tasklandia/icon.webp",
+      "size": 8194,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/tasklandia/screen-3.webp",
+      "size": 21300,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/tasklandia/screen-4.webp",
+      "size": 33844,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/tasklandia/screen-5.webp",
+      "size": 21650,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/tasklandia/screen-6.webp",
+      "size": 22326,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/the-program/battles.webp",
+      "size": 10012,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/the-program/logo.webp",
+      "size": 23774,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/the-program/network.webp",
+      "size": 18948,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/the-program/rankings.webp",
+      "size": 19132,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/the-program/welcome.webp",
+      "size": 19986,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/travel-tribe/icon.webp",
+      "size": 8202,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/travel-tribe/screen-1.webp",
+      "size": 60100,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/travel-tribe/screen-2.webp",
+      "size": 57172,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/travel-tribe/screen-3.webp",
+      "size": 57090,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/travel-tribe/screen-4.webp",
+      "size": 34122,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zemekina/icon.webp",
+      "size": 5490,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zemekina/screen-2.webp",
+      "size": 21896,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zemekina/screen-4.webp",
+      "size": 7338,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zgulit/icon.webp",
+      "size": 5436,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zgulit/screen-1.webp",
+      "size": 48170,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zgulit/screen-2.webp",
+      "size": 32148,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zgulit/screen-3.webp",
+      "size": 42610,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/zgulit/screen-4.webp",
+      "size": 57620,
+      "kind": "image"
+    },
+    {
+      "path": "assets/videos/awra-delivery.mp4",
+      "size": 5501806,
+      "kind": "video"
+    },
+    {
+      "path": "assets/videos/Habit-share.mp4",
+      "size": 844511,
+      "kind": "video"
+    },
+    {
+      "path": "assets/videos/kine-tbeb.mp4",
+      "size": 2056201,
+      "kind": "video"
+    },
+    {
+      "path": "assets/videos/nf-store-desktop.mp4",
+      "size": 796650,
+      "kind": "video"
+    },
+    {
+      "path": "assets/videos/nf-store-phone.mp4",
+      "size": 3085150,
+      "kind": "video"
+    },
+    {
+      "path": "assets/videos/zgulit-demo.mp4",
+      "size": 2133323,
+      "kind": "video"
+    }
+  ]
+}

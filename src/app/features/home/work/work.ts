@@ -4,12 +4,13 @@ import { Project } from '../../../core/models/project.interface';
 import { projectVideos } from '../../../core/models/project.helpers';
 import { ProjectModalComponent } from '../../../shared/components/project-modal/project-modal';
 import { ProjectLinksComponent } from '../../../shared/components/project-links/project-links';
+import { ProjectMediaComponent } from '../../../shared/components/project-media/project-media';
 import { RevealDirective } from '../../../shared/directives/reveal';
 
 @Component({
   selector: 'app-work',
   standalone: true,
-  imports: [ProjectModalComponent, ProjectLinksComponent, RevealDirective],
+  imports: [ProjectModalComponent, ProjectLinksComponent, ProjectMediaComponent, RevealDirective],
   templateUrl: './work.html',
   styleUrl: './work.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,11 +36,6 @@ export class WorkComponent {
     this.selected.set(null);
     this.trigger?.focus();
     this.trigger = null;
-  }
-
-  /** The card tile has room for two phone screens; the dialog shows them all. */
-  cardShots(project: Project): string[] {
-    return (project.screenshots ?? []).slice(0, 2);
   }
 
   /** Label for the button that opens the dialog. */

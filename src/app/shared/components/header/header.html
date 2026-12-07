@@ -2,6 +2,11 @@
   <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Fasica Zewdie, home">Fasica Zewdie</a>
 
+    <a class="status" [href]="sectionHref('contact')">
+      <span class="status__dot" aria-hidden="true"></span>
+      Open to senior roles and relocation
+    </a>
+
     <button
       type="button"
       class="menu-toggle"
@@ -17,7 +22,7 @@
         @for (link of links; track link.id) {
           <li>
             <a
-              [href]="'#' + link.id"
+              [href]="sectionHref(link.id)"
               [attr.aria-current]="active() === link.id ? 'true' : null"
               (click)="closeMenu()"
               >{{ link.label }}</a
@@ -32,6 +37,18 @@
             (click)="closeMenu()"
             >CV</a
           >
+        </li>
+        <li>
+          <button
+            type="button"
+            class="theme-toggle"
+            [attr.aria-label]="
+              themeService.isDark() ? 'Switch to light theme' : 'Switch to dark theme'
+            "
+            (click)="toggleTheme()"
+          >
+            {{ themeService.isDark() ? 'Light' : 'Dark' }}
+          </button>
         </li>
       </ul>
     </nav>

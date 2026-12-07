@@ -1,0 +1,110 @@
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <header class="explorer__head">
+      <div>
+        <p class="eyebrow">Work</p>
+        <h2 class="section-title" id="projects-title">Apps I've built and shipped</h2>
+      </div>
+      <p class="explorer__intro">
+        Pick a project to see it here. Open it for the full story, or go straight to the store.
+      </p>
+    </header>
+
+    <div class="explorer">
+      <ul class="explorer__list" aria-label="Projects" (keydown)="onKeydown($event)">
+        @for (project of projects(); track project.id; let i = $index) {
+          @if (i === firstOtherIndex()) {
+            <li class="explorer__divider"><h3>Also built</h3></li>
+          }
+          <li>
+            <button
+              type="button"
+              class="tab"
+              [attr.data-id]="project.id"
+              [attr.aria-current]="selectedId() === project.id ? 'true' : null"
+              (click)="select(project.id)"
+            >
+              <span class="tab__num" aria-hidden="true">{{ pad(i + 1) }}</span>
+              @if (project.icon; as icon) {
+                <img class="tab__icon" [src]="icon" alt="" width="32" height="32" loading="lazy" />
+              } @else {
+                <span class="tab__icon tab__icon--letter" aria-hidden="true">{{
+                  project.title.charAt(0)
+                }}</span>
+              }
+              <span class="tab__title">{{ shortTitle(project) }}</span>
+              @if (project.metric; as metric) {
+                <span class="tab__metric">{{ metric.value }}</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="explorer__stage">
+        @for (project of projects(); track project.id; let i = $index) {
+          <article
+            class="panel"
+            [id]="'panel-' + project.id"
+            [hidden]="selectedId() !== project.id"
+          >
+            <p class="panel__count" aria-hidden="true">
+              {{ pad(i + 1) }} / {{ pad(projects().length) }}
+            </p>
+
+            @if (hasMedia(project)) {
+              <app-project-media class="panel__media" [project]="project" />
+            }
+
+            <div class="panel__heading">
+              @if (project.icon; as icon) {
+                <img
+                  class="panel__icon"
+                  [src]="icon"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                />
+              }
+              <h3 class="panel__title">{{ project.title }}</h3>
+            </div>
+
+            @if (project.metric; as metric) {
+              <p class="panel__metric">
+                <strong>{{ metric.value }}</strong> <span>{{ metric.label }}</span>
+              </p>
+            }
+
+            <p class="panel__desc">{{ project.description }}</p>
+
+            <ul class="stack" aria-label="Technologies used">
+              @for (tech of project.techStack; track tech) {
+                <li>{{ tech }}</li>
+              }
+            </ul>
+
+            <div class="panel__actions">
+              @if (hasDetails(project)) {
+                <button
+                  type="button"
+                  class="btn"
+                  [attr.aria-label]="detailsLabel(project) + ': ' + project.title"
+                  (click)="openDialog(project, $event)"
+                >
+                  {{ detailsLabel(project) }}
+                </button>
+              }
+              <app-project-links [project]="project" />
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (dialogProject(); as project) {
+  <app-project-modal [project]="project" (closed)="closeDialog()" />
+}

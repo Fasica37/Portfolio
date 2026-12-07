@@ -30,15 +30,43 @@ describe('ExperienceComponent', () => {
     await TestBed.configureTestingModule({ imports: [ExperienceComponent] }).compileComponents();
     const fixture = TestBed.createComponent(ExperienceComponent);
     await fixture.whenStable();
-    const proof = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('.job__proof a')!;
+    const proofs = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.job__proof a'),
+    );
+    const certificate = proofs.find(
+      (a) => a.getAttribute('href') === 'assets/images/awra-certificate.webp',
+    );
 
-    expect(proof.getAttribute('href')).toBe('assets/images/awra-certificate.webp');
-    expect(proof.getAttribute('rel')).toContain('noopener');
+    expect(certificate).toBeTruthy();
+    for (const a of proofs) expect(a.getAttribute('rel')).toContain('noopener');
+  });
+
+  it('links the Upwork profile as proof of the freelance role', async () => {
+    await TestBed.configureTestingModule({ imports: [ExperienceComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(ExperienceComponent);
+    await fixture.whenStable();
+    const hrefs = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.job__proof a'),
+    ).map((a) => a.getAttribute('href'));
+
+    expect(hrefs).toContain('https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168');
   });
 
   it('has at least one highlight for every job', () => {
     for (const job of EXPERIENCE) {
       expect(job.highlights.length, job.company).toBeGreaterThan(0);
     }
+  });
+
+  it('shows a logo for each company and letters when there is none', async () => {
+    await TestBed.configureTestingModule({ imports: [ExperienceComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(ExperienceComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelectorAll('img.job__logo').length).toBe(
+      EXPERIENCE.filter((j) => j.logo).length,
+    );
+    expect(el.querySelector('.job__logo--letters')!.textContent!.trim()).toBe('BS');
   });
 });

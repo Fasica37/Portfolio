@@ -1,30 +1,43 @@
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
+  createWebRequestFromNodeRequest,
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { readAdminConfig, loadLocalEnvFile } from './api/env';
+import { createApi } from './api/router';
+import { createStore } from './api/store';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
-
 app.disable('x-powered-by');
+
+/**
+ * The private-documents API (see src/api). On Vercel the same router runs as a function
+ * (api/[...path].ts); this mount is for local development and for a plain Node host.
+ */
+loadLocalEnvFile();
+const api = createApi({ store: createStore(), admin: readAdminConfig() });
+
+app.use('/api', (req, res, next) => {
+  req.url = req.originalUrl; // the router expects the full /api/... path
+  api(createWebRequestFromNodeRequest(req))
+    .then((response) => writeResponseToNodeResponse(response, res))
+    .catch(next);
+});
+
+/** The admin and private-link pages are never indexed or cached. */
+app.use(['/admin', '/access'], (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 
 /**
  * Baseline security headers. A Content-Security-Policy is deliberately not set here:

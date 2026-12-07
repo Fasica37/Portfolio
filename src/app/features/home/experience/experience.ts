@@ -9,9 +9,11 @@ import { Experience } from '../../../core/models/experience.interface';
   template: `
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap split">
-        <header class="split__side">
-          <p class="eyebrow">Experience</p>
-          <h2 class="section-title" id="experience-title">Where I've worked</h2>
+        <header class="split__side split__side--row">
+          <div>
+            <p class="eyebrow">Experience</p>
+            <h2 class="section-title" id="experience-title">Where I've worked</h2>
+          </div>
           <p class="side-note">
             From intern to lead engineer, plus freelance and contract work for international
             clients.
@@ -21,13 +23,29 @@ import { Experience } from '../../../core/models/experience.interface';
         <ol class="jobs">
           @for (job of jobs; track job.company + job.period) {
             <li class="job">
-              <p class="job__period">
-                @if (isCurrent(job)) {
-                  <span class="job__now" aria-hidden="true"></span>
-                  <span class="sr-only">Current role. </span>
+              <div class="job__side">
+                @if (job.logo; as logo) {
+                  <img
+                    class="job__logo"
+                    [src]="logo"
+                    alt=""
+                    width="84"
+                    height="84"
+                    loading="lazy"
+                  />
+                } @else {
+                  <span class="job__logo job__logo--letters" aria-hidden="true">{{
+                    initials(job)
+                  }}</span>
                 }
-                {{ job.period }}
-              </p>
+                <p class="job__period">
+                  @if (isCurrent(job)) {
+                    <span class="job__now" aria-hidden="true"></span>
+                    <span class="sr-only">Current role. </span>
+                  }
+                  {{ job.period }}
+                </p>
+              </div>
 
               <div class="job__main">
                 <h3 class="job__role">{{ job.role }}</h3>
@@ -62,8 +80,7 @@ import { Experience } from '../../../core/models/experience.interface';
   styles: [
     `
       .side-note {
-        margin-top: var(--s-2);
-        max-width: 16rem;
+        max-width: 24rem;
         font-size: 0.95rem;
         color: var(--ink-2);
       }
@@ -72,18 +89,41 @@ import { Experience } from '../../../core/models/experience.interface';
       }
       .job {
         display: grid;
-        gap: var(--s-1) var(--s-4);
-        padding-block: var(--s-3) var(--s-4);
+        gap: 0.75rem var(--s-3);
+        padding-block: 1.25rem;
         border-bottom: 1px solid var(--rule);
+      }
+      /* Phones: logo and dates share one row above the text */
+      .job__side {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+      .job__logo {
+        flex-shrink: 0;
+        width: 3.5rem;
+        height: 3.5rem;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+      }
+      .job__logo--letters {
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        color: var(--accent);
+        background: var(--paper-2);
       }
       .job__period {
         display: flex;
         align-items: center;
-        align-self: start;
         gap: 0.5rem;
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         color: var(--ink-2);
+        white-space: nowrap;
       }
       .job__now {
         width: 0.5rem;
@@ -93,12 +133,12 @@ import { Experience } from '../../../core/models/experience.interface';
         flex-shrink: 0;
       }
       .job__role {
-        font-size: var(--fs-xl);
+        font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
         line-height: 1.2;
         text-wrap: balance;
       }
       .job__company {
-        margin: 0.35rem 0 var(--s-2);
+        margin: 0.2rem 0 0.75rem;
         color: var(--ink-2);
       }
       .job__company strong {
@@ -108,8 +148,8 @@ import { Experience } from '../../../core/models/experience.interface';
       .job__points {
         display: flex;
         flex-direction: column;
-        gap: 0.6rem;
-        max-width: 40rem;
+        gap: 0.45rem;
+        max-width: 56rem;
       }
       .job__points li {
         position: relative;
@@ -123,15 +163,33 @@ import { Experience } from '../../../core/models/experience.interface';
         font-weight: 600;
       }
       .job__proof {
-        margin-top: var(--s-2);
+        margin-top: var(--s-1);
         font-size: 0.95rem;
       }
+      /* Desktop: the logo sits right under the dates, in the column that used to be empty */
       @media (min-width: 48rem) {
         .job {
-          grid-template-columns: 10.5rem minmax(0, 1fr);
+          grid-template-columns: 10rem minmax(0, 1fr);
+        }
+        /* Dates stay at the top; the logo is centred in the space that remains */
+        .job__side {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 0.75rem;
+        }
+        .job__logo {
+          order: 2;
+          margin-block: auto;
+          width: 5.5rem;
+          height: 5.5rem;
+          border-radius: 14px;
+        }
+        .job__logo--letters {
+          font-size: 1.6rem;
         }
         .job__period {
-          padding-top: 0.55rem;
+          padding-top: 0.2rem;
         }
       }
     `,
@@ -139,6 +197,17 @@ import { Experience } from '../../../core/models/experience.interface';
 })
 export class ExperienceComponent {
   readonly jobs = EXPERIENCE;
+
+  /** Two letters for the placeholder tile when a company has no logo. */
+  initials(job: Experience): string {
+    return job.company
+      .split(/[\s-]+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase();
+  }
 
   isCurrent(job: Experience): boolean {
     return job.period.includes('Present');

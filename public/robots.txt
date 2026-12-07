@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /access/
+Disallow: /api/
 
 Sitemap: https://fasica-zewdie-portfolio.vercel.app/sitemap.xml

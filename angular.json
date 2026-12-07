@@ -29,6 +29,7 @@
             "styles": ["src/styles.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
+            "externalDependencies": ["@vercel/blob"],
             "security": {
               "allowedHosts": ["fasica-zewdie-portfolio.vercel.app", "*.vercel.app", "fasicazewdie.com", "www.fasicazewdie.com", "localhost"]
             },

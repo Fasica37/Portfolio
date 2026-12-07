@@ -4,6 +4,7 @@ import {
   EDUCATION,
   LANGUAGES,
   SKILL_GROUPS,
+  SPECIALTIES,
   VOLUNTEERING,
 } from '../../../core/data/profile.data';
 
@@ -17,6 +18,7 @@ import {
         <header class="head">
           <p class="eyebrow">Skills &amp; education</p>
           <h2 class="section-title" id="skills-title">What I work with, and where I learned it</h2>
+          <p class="legend">In bold: what I specialize in.</p>
         </header>
 
         <div class="skills">
@@ -25,7 +27,7 @@ import {
               <h3>{{ group.title }}</h3>
               <ul>
                 @for (skill of group.skills; track skill) {
-                  <li>{{ skill }}</li>
+                  <li [class.core]="isCore(skill)">{{ skill }}</li>
                 }
               </ul>
             </section>
@@ -35,21 +37,38 @@ import {
         <div class="cols">
           <div>
             <h3 class="cols__title">Education</h3>
-            <p class="degree">{{ education.degree }}</p>
-            <p class="muted">{{ education.school }}</p>
-            <p class="meta">Graduated {{ education.graduated }} · CGPA {{ education.cgpa }}</p>
+            <div class="edu">
+              <img
+                class="logo logo--lg"
+                [src]="education.logo"
+                alt=""
+                width="64"
+                height="64"
+                loading="lazy"
+              />
+              <div>
+                <p class="degree">{{ education.degree }}</p>
+                <p class="muted">{{ education.school }}</p>
+                <p class="meta">Graduated {{ education.graduated }} · CGPA {{ education.cgpa }}</p>
+              </div>
+            </div>
 
             <h3 class="cols__title">Recognition</h3>
             <ul class="points">
               @for (item of achievements; track item.text) {
-                <li>
-                  @if (item.url) {
-                    <a class="link" [href]="item.url" target="_blank" rel="noopener noreferrer">{{
-                      item.text
-                    }}</a>
-                  } @else {
-                    {{ item.text }}
+                <li [class.has-logos]="item.logos">
+                  @for (logo of item.logos ?? []; track logo) {
+                    <img class="logo" [src]="logo" alt="" width="36" height="36" loading="lazy" />
                   }
+                  <span>
+                    @if (item.url) {
+                      <a class="link" [href]="item.url" target="_blank" rel="noopener noreferrer">{{
+                        item.text
+                      }}</a>
+                    } @else {
+                      {{ item.text }}
+                    }
+                  </span>
                 </li>
               }
             </ul>
@@ -60,7 +79,8 @@ import {
             <ul class="langs" aria-label="Languages">
               @for (language of languages; track language.name) {
                 <li>
-                  <strong>{{ language.name }}</strong> <span class="muted">{{ language.level }}</span>
+                  <strong>{{ language.name }}</strong>
+                  <span class="muted">{{ language.level }}</span>
                 </li>
               }
             </ul>
@@ -75,14 +95,22 @@ import {
   styles: [
     `
       .head {
-        margin-bottom: var(--s-4);
+        margin-bottom: var(--s-3);
         max-width: 30rem;
+      }
+      .legend {
+        margin-top: var(--s-1);
+        font-size: 0.95rem;
+        color: var(--ink-2);
+      }
+      .core {
+        font-weight: 600;
       }
       .skills {
         display: grid;
         gap: var(--s-3) var(--s-4);
         grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-        margin-bottom: var(--s-5);
+        margin-bottom: var(--s-4);
       }
       .skills__group {
         padding-top: var(--s-2);
@@ -96,6 +124,14 @@ import {
         display: flex;
         flex-direction: column;
         gap: 0.3rem;
+      }
+      /* Narrow screens: two short columns instead of one long list */
+      @media (max-width: 47.99rem) {
+        .skills__group ul {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.3rem 1rem;
+        }
       }
       .cols {
         display: grid;
@@ -132,6 +168,42 @@ import {
         position: relative;
         padding-left: 1.3rem;
       }
+      .points a {
+        display: inline-block;
+        padding-block: 0.2rem;
+      }
+      .points li.has-logos {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-left: 0;
+      }
+      .points li.has-logos::before {
+        content: none;
+      }
+      .points li.has-logos .logo + span {
+        margin-left: 0.25rem;
+      }
+      .logo {
+        flex-shrink: 0;
+        width: 2.25rem;
+        height: 2.25rem;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 2px;
+      }
+      .logo--lg {
+        width: 4rem;
+        height: 4rem;
+        border-radius: 12px;
+      }
+      .edu {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
       .points li::before {
         content: '–';
         position: absolute;
@@ -150,7 +222,7 @@ import {
       @media (min-width: 48rem) {
         .cols {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--s-5);
+          gap: var(--s-4);
         }
       }
     `,
@@ -162,4 +234,8 @@ export class SkillsEducationComponent {
   readonly achievements = ACHIEVEMENTS;
   readonly languages = LANGUAGES;
   readonly volunteering = VOLUNTEERING;
+
+  isCore(skill: string): boolean {
+    return SPECIALTIES.includes(skill);
+  }
 }

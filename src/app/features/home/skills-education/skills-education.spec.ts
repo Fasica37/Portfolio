@@ -18,4 +18,33 @@ describe('SkillsEducationComponent', () => {
     expect(el.textContent).toContain('Best Capstone Project Award');
     expect(el.querySelector('.points a')!.getAttribute('rel')).toContain('noopener');
   });
+
+  it('puts the specialities in bold and nothing else', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    await fixture.whenStable();
+    const core = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('li.core')).map(
+      (li) => li.textContent!.trim(),
+    );
+
+    expect(core).toEqual(expect.arrayContaining(['Flutter', 'Dart', 'C#', '.NET Core']));
+    expect(core).not.toContain('Git');
+  });
+
+  it('shows the university logo and the logos behind each recognition', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('.edu img.logo')).toBeTruthy();
+    expect(el.querySelectorAll('.points img.logo').length).toBeGreaterThanOrEqual(2);
+    for (const img of Array.from(el.querySelectorAll('img.logo'))) {
+      expect(img.getAttribute('alt')).toBe('');
+    }
+  });
 });

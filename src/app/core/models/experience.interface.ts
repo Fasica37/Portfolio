@@ -1,6 +1,8 @@
 export interface Experience {
   role: string;
   company: string;
+  /** Square company logo (WebP). Without one, the first letters of the name are shown. */
+  logo?: string;
   /** Employment type, e.g. "Full-time", "Part-time", "Freelance". */
   type: string;
   period: string;

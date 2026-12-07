@@ -6,7 +6,11 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
 import { PROFILE } from '../../../core/data/profile.data';
+import { ThemeService } from '../../../core/services/theme.service';
 
 interface NavLink {
   id: string;
@@ -22,6 +26,7 @@ interface NavLink {
 })
 export class HeaderComponent {
   readonly profile = PROFILE;
+  protected readonly themeService = inject(ThemeService);
 
   readonly links: readonly NavLink[] = [
     { id: 'about', label: 'About' },
@@ -30,6 +35,11 @@ export class HeaderComponent {
     { id: 'skills', label: 'Skills' },
     { id: 'contact', label: 'Contact' },
   ];
+
+  private readonly router = inject(Router);
+
+  /** On the home page the section links are plain "#about"; elsewhere (e.g. /admin) they go back home first. */
+  readonly onHome = signal(this.isHome(this.router.url));
 
   /** Whether the mobile menu is open. */
   readonly menuOpen = signal(false);
@@ -40,7 +50,16 @@ export class HeaderComponent {
   constructor() {
     const destroyRef = inject(DestroyRef);
 
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(destroyRef),
+      )
+      .subscribe((event) => this.onHome.set(this.isHome(event.urlAfterRedirects)));
+
     afterNextRender(() => {
+      this.themeService.sync();
+
       if (typeof IntersectionObserver === 'undefined') return;
 
       // A thin band just above the vertical middle of the screen decides the active section.
@@ -63,11 +82,24 @@ export class HeaderComponent {
     });
   }
 
+  private isHome(url: string): boolean {
+    return url.split(/[?#]/)[0] === '/' || url === '';
+  }
+
+  /** Link target for a section: `#about` on the home page, `/#about` from anywhere else. */
+  sectionHref(id: string): string {
+    return `${this.onHome() ? '' : '/'}#${id}`;
+  }
+
   toggleMenu() {
     this.menuOpen.update((open) => !open);
   }
 
   closeMenu() {
     this.menuOpen.set(false);
+  }
+
+  toggleTheme() {
+    this.themeService.toggle();
   }
 }

@@ -11,37 +11,7 @@
     <ol class="work__list">
       @for (project of featured(); track project.id) {
         <li class="work" appReveal>
-          <div
-            class="work__media"
-            [class.work__media--cover]="project.fit === 'cover'"
-            [style.--tile]="project.tint"
-          >
-            @if (project.screenshots?.length) {
-              <div
-                class="work__shots"
-                [class.work__shots--collage]="project.screensLayout === 'desktop-phone'"
-              >
-                @for (shot of cardShots(project); track shot; let i = $index) {
-                  <img
-                    [src]="shot"
-                    [alt]="project.title + ' app screen ' + (i + 1)"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                }
-              </div>
-            } @else {
-              <img
-                class="work__logo"
-                [src]="project.thumbnailUrl"
-                alt=""
-                width="240"
-                height="240"
-                loading="lazy"
-                decoding="async"
-              />
-            }
-          </div>
+          <app-project-media [project]="project" />
 
           <div class="work__body">
             <div class="work__heading">

@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { EMAILJS } from '../../../core/config/emailjs';
 import { PROFILE } from '../../../core/data/profile.data';
 
 type ContactField = 'name' | 'email' | 'message';
@@ -16,12 +17,6 @@ export class ContactComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly profile = PROFILE;
-
-  // EmailJS configuration. These values are public by design (EmailJS runs in the browser),
-  // so restrict allowed origins and set a rate limit in the EmailJS dashboard.
-  private readonly SERVICE_ID = 'service_npx03s9';
-  private readonly TEMPLATE_ID = 'template_d75a2uf';
-  private readonly PUBLIC_KEY = 'UfNGtywor37a9d0Xg';
 
   readonly contactForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
@@ -77,10 +72,10 @@ export class ContactComponent {
       // Loaded on demand so visitors who never send a message never download it.
       const { default: emailjs } = await import('@emailjs/browser');
       await emailjs.send(
-        this.SERVICE_ID,
-        this.TEMPLATE_ID,
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
         { from_name: name, from_email: email, message },
-        this.PUBLIC_KEY,
+        EMAILJS.publicKey,
       );
       this.showSuccess();
     } catch (error: unknown) {

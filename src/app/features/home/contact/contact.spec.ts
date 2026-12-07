@@ -24,7 +24,11 @@ describe('ContactComponent', () => {
 
   it('rejects an invalid email address', async () => {
     const { cmp } = await setup();
-    cmp.contactForm.patchValue({ name: 'Ada', email: 'not-an-email', message: 'Hello there, friend' });
+    cmp.contactForm.patchValue({
+      name: 'Ada',
+      email: 'not-an-email',
+      message: 'Hello there, friend',
+    });
     cmp.contactForm.markAllAsTouched();
 
     expect(cmp.errorMessage('email')).toContain('valid email');
