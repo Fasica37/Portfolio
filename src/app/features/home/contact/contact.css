@@ -11,7 +11,7 @@
 }
 
 .contact__lead {
-  max-width: 34rem;
+  text-wrap: pretty;
   margin-bottom: var(--s-3);
   font-size: var(--fs-lg);
 }

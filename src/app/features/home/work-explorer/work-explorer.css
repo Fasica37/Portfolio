@@ -175,8 +175,31 @@
 }
 
 .panel__desc {
-  max-width: 38rem;
+  max-width: 100ch;
+  text-wrap: pretty;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* The longer story under the summary: uses the width of the stage instead of a short column */
+.panel__story {
+  max-width: 100ch;
+  text-wrap: pretty;
   color: var(--ink-2);
+}
+
+.panel__story p {
+  white-space: pre-line;
+}
+
+.panel__label {
+  margin-bottom: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .stack {
@@ -208,7 +231,7 @@
 /* Wide screens: list on the left, stage on the right */
 @media (min-width: 56rem) {
   .explorer {
-    grid-template-columns: 17.5rem minmax(0, 1fr);
+    grid-template-columns: 19.5rem minmax(0, 1fr);
     gap: var(--s-4);
     align-items: start;
   }

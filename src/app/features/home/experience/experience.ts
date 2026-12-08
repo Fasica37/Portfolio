@@ -153,9 +153,10 @@ import { Experience } from '../../../core/models/experience.interface';
         display: flex;
         flex-direction: column;
         gap: 0.45rem;
-        max-width: 56rem;
+        max-width: 115ch;
       }
       .job__points li {
+        text-wrap: pretty;
         position: relative;
         padding-left: 1.3rem;
       }

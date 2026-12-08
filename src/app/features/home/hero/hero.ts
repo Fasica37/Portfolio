@@ -89,7 +89,8 @@ import { PROFILE } from '../../../core/data/profile.data';
         animation: hero-in 0.6s ease-out both;
       }
       .hero__lead {
-        max-width: 38rem;
+        max-width: 80ch;
+        text-wrap: pretty;
         font-size: var(--fs-lg);
         line-height: 1.6;
         color: var(--ink-2);

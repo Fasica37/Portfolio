@@ -63,7 +63,6 @@ import { PROFILE } from '../../../core/data/profile.data';
         align-items: start;
       }
       .about__lead {
-        max-width: 40rem;
         margin-bottom: var(--s-2);
         font-family: var(--font-display);
         font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.65rem);
@@ -71,7 +70,7 @@ import { PROFILE } from '../../../core/data/profile.data';
         text-wrap: pretty;
       }
       .about__more {
-        max-width: 40rem;
+        text-wrap: pretty;
         color: var(--ink-2);
       }
       .facts {

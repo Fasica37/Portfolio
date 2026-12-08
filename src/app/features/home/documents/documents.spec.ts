@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ApiClient } from '../../../core/services/api-client';
+import { DocumentsAvailability } from '../../../core/services/documents-availability';
 import { DocumentsComponent } from './documents';
 
 describe('DocumentsComponent', () => {
@@ -68,5 +69,15 @@ describe('DocumentsComponent', () => {
       expect.objectContaining({ name: 'Sam', email: 'sam@corp.com', documentIds: ['abc123'] }),
     );
     expect(el.textContent).toContain('Request sent.');
+  });
+
+  it('tells the rest of the page whether the request form is there', async () => {
+    await setup({ documents: [{ id: 'a', title: 'T', description: '' }] });
+    expect(TestBed.inject(DocumentsAvailability).available()).toBe(true);
+  });
+
+  it('reports no request form when nothing is listed', async () => {
+    await setup({ documents: [] });
+    expect(TestBed.inject(DocumentsAvailability).available()).toBe(false);
   });
 });

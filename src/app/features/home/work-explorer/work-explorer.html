@@ -32,7 +32,7 @@
                   project.title.charAt(0)
                 }}</span>
               }
-              <span class="tab__title">{{ shortTitle(project) }}</span>
+              <span class="tab__title">{{ project.title }}</span>
               @if (project.metric; as metric) {
                 <span class="tab__metric">{{ metric.value }}</span>
               }
@@ -78,6 +78,15 @@
             }
 
             <p class="panel__desc">{{ project.description }}</p>
+
+            @for (part of story(project); track $index) {
+              <div class="panel__story">
+                @if (part.label) {
+                  <h4 class="panel__label">{{ part.label }}</h4>
+                }
+                <p>{{ part.text }}</p>
+              </div>
+            }
 
             <ul class="stack" aria-label="Technologies used">
               @for (tech of project.techStack; track tech) {

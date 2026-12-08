@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { DocumentsAvailability } from '../../../core/services/documents-availability';
 import { SkillsEducationComponent } from './skills-education';
 import { SKILL_GROUPS } from '../../../core/data/profile.data';
 
@@ -48,7 +49,7 @@ describe('SkillsEducationComponent', () => {
     }
   });
 
-  it('links the capstone letter, the training certificate and the volunteering letter', async () => {
+  it('links the capstone letter, the training certificate, the English letter and the volunteering letter', async () => {
     await TestBed.configureTestingModule({
       imports: [SkillsEducationComponent],
     }).compileComponents();
@@ -63,6 +64,7 @@ describe('SkillsEducationComponent', () => {
     expect(hrefs).toEqual([
       'assets/images/proof/aastu-capstone-recommendation-letter.webp',
       'assets/images/proof/orange-digital-center-angular-training-certificate.webp',
+      'assets/images/proof/aastu-english-medium-of-instruction-letter.pdf',
       'assets/images/proof/don-bosco-volunteer-letter.webp',
     ]);
   });
@@ -85,13 +87,50 @@ describe('SkillsEducationComponent', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(SkillsEducationComponent);
     await fixture.whenStable();
-    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('.edu a')!;
+    const el = fixture.nativeElement as HTMLElement;
+    const link = el.querySelector<HTMLAnchorElement>('.edu a')!;
 
-    expect(link.getAttribute('href')).toBe('#documents');
     expect(link.textContent).toContain('request a copy');
     expect(link.getAttribute('target')).toBeNull();
-    expect((fixture.nativeElement as HTMLElement).innerHTML).not.toContain(
-      'degree-certificate.webp',
+    expect(el.innerHTML).not.toContain('degree-certificate.webp');
+  });
+
+  it('links the university registrar letter next to English, as a file that opens in a new tab', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    await fixture.whenStable();
+    const rows = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.langs li'));
+    const english = rows.find((li) => li.textContent!.includes('English'))!;
+    const amharic = rows.find((li) => li.textContent!.includes('Amharic'))!;
+    const link = english.querySelector('a')!;
+
+    expect(link.getAttribute('href')).toBe(
+      'assets/images/proof/aastu-english-medium-of-instruction-letter.pdf',
     );
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+    expect(amharic.querySelector('a')).toBeNull();
+  });
+
+  it('points the request links at the contact form until the request form exists, then at the request form', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    const availability = TestBed.inject(DocumentsAvailability);
+    const el = fixture.nativeElement as HTMLElement;
+    const hrefs = () =>
+      Array.from(el.querySelectorAll<HTMLAnchorElement>('.edu a')).map((a) =>
+        a.getAttribute('href'),
+      );
+
+    await fixture.whenStable();
+    expect(hrefs()).toEqual(['#contact']);
+
+    availability.available.set(true);
+    fixture.detectChanges();
+    expect(hrefs()).toEqual(['#documents']);
   });
 });

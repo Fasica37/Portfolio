@@ -10,7 +10,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'zgulit',
     title: 'ZGulit',
     description:
-      'Lead Flutter developer for an Ethiopian e-commerce marketplace that scaled to 50,000+ downloads.',
+      'Lead Flutter developer for an Ethiopian e-commerce marketplace that scaled to 50,000+ downloads across Google Play and the App Store.',
     longDescription:
       'ZGulit is an Ethiopian e-commerce marketplace that has scaled to 50,000+ downloads across Google Play and the App Store. As Lead Mobile & Backend Engineer at Ethio Clicks, I led the Flutter front end and the integration with the backend APIs.\n\nKey Highlights:\n- Scaled to 50,000+ downloads on Google Play and the App Store.\n- Paginated product feeds and image caching for smooth browsing.\n- Optimized API payloads so the app stays fast on low-bandwidth connections.',
     thumbnailUrl: 'assets/images/projects/zgulit/screen-1.webp',
@@ -160,7 +160,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'awra-delivery-driver',
     title: 'Awra Delivery Driver',
     description:
-      'Flutter driver app for a motorbike logistics and ride-hailing platform, with live GPS tracking.',
+      'Flutter driver app for a motorbike logistics and ride-hailing platform, with live GPS location tracking and trip management, built ahead of the Google Play launch.',
     longDescription:
       "Awra Delivery Driver is the driver application for Awra Delivery's motorbike logistics and ride-hailing platform. I built it in Flutter during my full-time role at Awra Delivery, implementing live driver GPS location tracking and trip management ahead of the Google Play Store launch.",
     thumbnailUrl: 'assets/images/projects/awra-delivery/home.webp',
@@ -313,7 +313,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'zemekina',
     title: 'Zemekina',
     description:
-      '1,000+ Downloads. Flutter marketplace for buying and selling cars, built at Ethio Clicks.',
+      '1,000+ Downloads. Flutter marketplace for buying and selling cars in Ethiopia, built at Ethio Clicks and published on Google Play.',
     longDescription:
       'My Role:\nI built the Flutter app at Ethio Clicks and published it to Google Play.\n\nAbout the app:\nZemekina is an online platform for buying and selling cars in Ethiopia. Buyers browse listings, compare cars side by side and save favourites, and sellers register their cars through a guided form. The aim is to help buyers decide from data and help listed cars sell faster.',
     thumbnailUrl: 'assets/images/projects/zemekina/screen-2.webp',
@@ -334,6 +334,8 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'moogter',
     title: 'Moogter',
+    longDescription:
+      'My Role:\nI engineered the app in Flutter during my part-time role at BETE-SEMAY Creative Media and shipped it to the Google Play Store.\n\nAbout the app:\nMoogter is a social debate app. I built the core debate feeds, live comment threads and user engagement features, and integrated in-app payment and donation workflows to support creator monetization.',
     description:
       'Social debate app with live debate feeds and comment threads, plus in-app payments and donations for creator monetization.',
     techStack: ['Flutter'],
@@ -342,6 +344,8 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'z-market',
     title: 'Z-Market',
+    longDescription:
+      'My Role:\nI built the app in Flutter and Firebase during my part-time role at Zeraf Tech.\n\nAbout the app:\nZ-Market is a multi-vendor e-commerce mobile application for the UK market. It supports vendor catalog management and commission-based sales.',
     description:
       'Multi-vendor e-commerce app for the UK market with vendor catalog management and commission-based sales.',
     techStack: ['Flutter', 'Firebase'],

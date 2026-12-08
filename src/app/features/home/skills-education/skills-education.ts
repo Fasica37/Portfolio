@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DocumentsAvailability } from '../../../core/services/documents-availability';
 import {
   ACHIEVEMENTS,
   EDUCATION,
@@ -51,9 +52,7 @@ import {
                 <p class="muted">{{ education.school }}</p>
                 <p class="meta">Graduated {{ education.graduated }} · CGPA {{ education.cgpa }}</p>
                 <p class="proof">
-                  <a class="link-arrow" [href]="education.request.href">{{
-                    education.request.label
-                  }}</a>
+                  <a class="link-arrow" [href]="documents.href()">{{ education.requestLabel }}</a>
                 </p>
               </div>
             </div>
@@ -89,6 +88,19 @@ import {
                 <li>
                   <strong>{{ language.name }}</strong>
                   <span class="muted">{{ language.level }}</span>
+                  @if (language.proof; as proof) {
+                    <a
+                      class="link-arrow link-arrow--ext proof-inline"
+                      [href]="proof.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >{{ proof.label }}</a
+                    >
+                  } @else if (language.requestLabel) {
+                    <a class="link-arrow proof-inline" [href]="documents.href()">{{
+                      language.requestLabel
+                    }}</a>
+                  }
                 </li>
               }
             </ul>
@@ -185,7 +197,7 @@ import {
         display: flex;
         flex-direction: column;
         gap: 0.6rem;
-        max-width: 34rem;
+        text-wrap: pretty;
       }
       .points li {
         position: relative;
@@ -268,6 +280,7 @@ export class SkillsEducationComponent {
   readonly skillGroups = SKILL_GROUPS;
   readonly education = EDUCATION;
   readonly achievements = ACHIEVEMENTS;
+  protected readonly documents = inject(DocumentsAvailability);
   readonly languages = LANGUAGES;
   readonly volunteering = VOLUNTEERING;
 

@@ -76,12 +76,40 @@ describe('WorkExplorerComponent', () => {
     expect(buttonFor('Moogter')).toBeNull();
   });
 
-  it('uses short titles in the list and the full title on the stage', async () => {
-    const { tabs, el } = await setup();
+  it('shows the full project title in the list, not a shortened one', async () => {
+    const { tabs } = await setup();
     const kine = tabs().find((t) => t.textContent!.includes('Kine Tbeb'))!;
 
-    expect(kine.querySelector('.tab__title')!.textContent).toBe('Kine Tbeb');
-    expect(el.textContent).toContain('Kine Tbeb (Art for Children)');
+    expect(kine.querySelector('.tab__title')!.textContent!.trim()).toBe(
+      'Kine Tbeb (Art for Children)',
+    );
+  });
+
+  it('tells the story on the stage: the role and the app, not only a one-line summary', async () => {
+    const { el } = await setup();
+    const panel = Array.from(el.querySelectorAll<HTMLElement>('.panel')).find((p) =>
+      p.querySelector('.panel__title')!.textContent!.includes('Kine Tbeb'),
+    )!;
+    const labels = Array.from(panel.querySelectorAll('.panel__label')).map((l) =>
+      l.textContent!.trim(),
+    );
+
+    expect(labels).toEqual(['My Role', 'About the app']);
+    expect(panel.querySelector('.panel__story p')!.textContent).toContain(
+      'designed, developed and published',
+    );
+  });
+
+  it('gives the compact projects their story too, without a pointless details button', async () => {
+    const { el } = await setup();
+    const moogter = Array.from(el.querySelectorAll<HTMLElement>('.panel')).find((p) =>
+      p.querySelector('.panel__title')!.textContent!.includes('Moogter'),
+    )!;
+
+    expect(moogter.querySelector('.panel__story')!.textContent).toContain(
+      'BETE-SEMAY Creative Media',
+    );
+    expect(moogter.querySelector('.btn')).toBeNull();
   });
 
   it('opens the detail dialog from the stage', async () => {

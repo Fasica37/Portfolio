@@ -72,10 +72,7 @@ export const EDUCATION = {
   cgpa: '3.67 / 4.00',
   logo: 'assets/images/companies/aastu.webp',
   /** The certificate is not published (it shows a serial number and QR code). Visitors ask for it. */
-  request: {
-    label: 'Degree certificate (June 2022): request a copy',
-    href: '#documents',
-  },
+  requestLabel: 'Degree certificate (June 2022): request a copy',
 } as const;
 
 export interface Achievement {
@@ -108,11 +105,27 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   },
 ];
 
-export const LANGUAGES = [
+export interface Language {
+  name: string;
+  level: string;
+  /** A published letter or certificate. */
+  proof?: Proof;
+  /** Link text for a proof that is shared on request instead (not published). */
+  requestLabel?: string;
+}
+
+export const LANGUAGES: readonly Language[] = [
   { name: 'Amharic', level: 'Native' },
-  { name: 'English', level: 'Fluent' },
+  {
+    name: 'English',
+    level: 'Fluent',
+    proof: {
+      label: "University registrar's letter",
+      url: 'assets/images/proof/aastu-english-medium-of-instruction-letter.pdf',
+    },
+  },
   { name: 'Afaan Oromo', level: 'Conversational' },
-] as const;
+];
 
 export interface Volunteering {
   text: string;

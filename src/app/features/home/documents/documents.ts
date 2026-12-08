@@ -2,6 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, inject, signal } f
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EMAILJS } from '../../../core/config/emailjs';
 import { ApiClient } from '../../../core/services/api-client';
+import { DocumentsAvailability } from '../../../core/services/documents-availability';
 
 interface PublicDoc {
   id: string;
@@ -237,6 +238,7 @@ interface PublicDoc {
 export class DocumentsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
+  private readonly availability = inject(DocumentsAvailability);
 
   readonly documents = signal<PublicDoc[]>([]);
   readonly chosen = signal<Set<string>>(new Set());
@@ -259,6 +261,7 @@ export class DocumentsComponent {
       try {
         const result = await this.api.get<{ documents: PublicDoc[] }>('/public/documents');
         this.documents.set(result.documents);
+        this.availability.available.set(result.documents.length > 0);
       } catch {
         // No API or no documents yet: the section simply does not appear.
       }

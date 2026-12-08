@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project } from '../../../core/models/project.interface';
-import { projectVideos } from '../../../core/models/project.helpers';
+import { excerpt, hasMoreText, projectVideos } from '../../../core/models/project.helpers';
 import { ProjectModalComponent } from '../../../shared/components/project-modal/project-modal';
 import { ProjectLinksComponent } from '../../../shared/components/project-links/project-links';
 import { ProjectMediaComponent } from '../../../shared/components/project-media/project-media';
@@ -75,9 +75,9 @@ export class WorkExplorerComponent {
     this.select(tabs[next].dataset['id']!);
   }
 
-  /** Title for the list: without a trailing "(...)" so rows stay on one line. */
-  shortTitle(project: Project): string {
-    return project.title.replace(/\s*\([^)]*\)\s*$/, '');
+  /** The first paragraphs of the story (role, about), shown under the summary. */
+  story(project: Project) {
+    return excerpt(project);
   }
 
   pad(position: number): string {
@@ -88,12 +88,12 @@ export class WorkExplorerComponent {
     return !!(project.screenshots?.length || project.thumbnailUrl);
   }
 
-  /** Projects with nothing beyond what the stage already shows get no "details" button. */
+  /** Only offer the dialog when it adds something: a demo video, more screens, or more text. */
   hasDetails(project: Project): boolean {
     return !!(
-      project.longDescription ||
-      project.screenshots?.length ||
-      projectVideos(project).length
+      projectVideos(project).length ||
+      (project.screenshots?.length ?? 0) > 2 ||
+      hasMoreText(project)
     );
   }
 
