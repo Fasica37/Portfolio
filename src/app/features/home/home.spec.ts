@@ -37,7 +37,7 @@ describe('HomeComponent', () => {
     const { el } = await setup();
     const cv = el.querySelector<HTMLAnchorElement>('.hero__actions a[download]')!;
 
-    expect(cv.getAttribute('href')).toBe('assets/Fasica-Zewdie-CV.pdf');
+    expect(cv.getAttribute('href')).toBe('assets/documents/fasica-zewdie-cv.pdf');
     expect(el.querySelector('a[href^="mailto:"]')).toBeTruthy();
   });
 

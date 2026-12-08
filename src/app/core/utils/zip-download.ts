@@ -44,3 +44,16 @@ export async function downloadZip(
   const zipped = zipSync(files);
   saveBlob(new Blob([zipped as BlobPart], { type: 'application/zip' }), zipName);
 }
+
+export interface ZipFile {
+  name: string;
+  data: Uint8Array;
+}
+
+/** Saves files that are already in memory as one zip. */
+export async function zipAndSave(files: readonly ZipFile[], zipName: string): Promise<void> {
+  const { zipSync } = await import('fflate');
+  const entries: Record<string, [Uint8Array, { level: 0 }]> = {};
+  for (const file of files) entries[file.name] = [file.data, { level: 0 }];
+  saveBlob(new Blob([zipSync(entries) as BlobPart], { type: 'application/zip' }), zipName);
+}

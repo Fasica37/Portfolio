@@ -59,16 +59,20 @@ import { Experience } from '../../../core/models/experience.interface';
                   }
                 </ul>
 
-                @if (job.proof; as proof) {
-                  <p class="job__proof">
-                    <a
-                      class="link-arrow link-arrow--ext"
-                      [href]="proof.url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >{{ proof.label }}</a
-                    >
-                  </p>
+                @if (job.proofs?.length) {
+                  <ul class="job__proofs" aria-label="Evidence">
+                    @for (proof of job.proofs; track proof.url) {
+                      <li class="job__proof">
+                        <a
+                          class="link-arrow link-arrow--ext"
+                          [href]="proof.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          >{{ proof.label }}</a
+                        >
+                      </li>
+                    }
+                  </ul>
                 }
               </div>
             </li>
@@ -162,8 +166,13 @@ import { Experience } from '../../../core/models/experience.interface';
         color: var(--accent);
         font-weight: 600;
       }
-      .job__proof {
+      .job__proofs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.5rem;
         margin-top: var(--s-1);
+      }
+      .job__proof {
         font-size: 0.95rem;
       }
       /* Desktop: the logo sits right under the dates, in the column that used to be empty */

@@ -7,7 +7,7 @@ export const PROFILE = {
   location: 'Addis Ababa, Ethiopia',
   availability: 'Open to full-time senior roles and relocation',
   /** The CV PDF lives in src/assets. Replace the file to update the download. */
-  cvUrl: 'assets/Fasica-Zewdie-CV.pdf',
+  cvUrl: 'assets/documents/fasica-zewdie-cv.pdf',
   cvFileName: 'Fasica-Zewdie-CV.pdf',
   upworkUrl: 'https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168',
 } as const;
@@ -63,17 +63,25 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   },
 ];
 
+import { Proof } from '../models/proof.interface';
+
 export const EDUCATION = {
   degree: 'BSc in Software Engineering',
   school: 'Addis Ababa Science and Technology University',
   graduated: '2022',
   cgpa: '3.67 / 4.00',
   logo: 'assets/images/companies/aastu.webp',
+  /** The certificate is not published (it shows a serial number and QR code). Visitors ask for it. */
+  request: {
+    label: 'Degree certificate (June 2022): request a copy',
+    href: '#documents',
+  },
 } as const;
 
 export interface Achievement {
   text: string;
-  url?: string;
+  /** A letter or certificate that backs it up. */
+  proof?: Proof;
   /** Logos of the organisations behind it (WebP or SVG, square). */
   logos?: readonly string[];
 }
@@ -81,6 +89,10 @@ export interface Achievement {
 export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     text: 'Best Capstone Project Award: Synthetic Amharic Voice Engine using Tacotron 2 & TensorFlow',
+    proof: {
+      label: 'Recommendation letter from the department head',
+      url: 'assets/images/proof/aastu-capstone-recommendation-letter.webp',
+    },
     logos: ['assets/images/companies/aastu.webp'],
   },
   {
@@ -88,8 +100,11 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     logos: ['assets/images/companies/gdg.svg', 'assets/images/companies/ethio-telecom.webp'],
   },
   {
-    text: 'Angular Framework Certification (Orange)',
-    url: 'https://engageforchange.orange.com/en',
+    text: 'Angular front-end development training, Orange Digital Center Ethiopia (certificate of attendance)',
+    proof: {
+      label: 'Certificate',
+      url: 'assets/images/proof/orange-digital-center-angular-training-certificate.webp',
+    },
   },
 ];
 
@@ -99,5 +114,15 @@ export const LANGUAGES = [
   { name: 'Afaan Oromo', level: 'Conversational' },
 ] as const;
 
-export const VOLUNTEERING =
-  'Summer Course Instructor at Don Bosco School; Elderly Care Volunteer at Selam Bego Adragot.';
+export interface Volunteering {
+  text: string;
+  proof?: Proof;
+}
+
+export const VOLUNTEERING: readonly Volunteering[] = [
+  {
+    text: 'Volunteer assistant teacher for summer courses, Don Bosco School, Zway',
+    proof: { label: 'Letter', url: 'assets/images/proof/don-bosco-volunteer-letter.webp' },
+  },
+  { text: 'Elderly care volunteer, Selam Bego Adragot' },
+];

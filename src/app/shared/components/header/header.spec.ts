@@ -40,7 +40,7 @@ describe('HeaderComponent', () => {
       '#projects',
       '#skills',
       '#contact',
-      'assets/Fasica-Zewdie-CV.pdf',
+      'assets/documents/fasica-zewdie-cv.pdf',
     ]);
     expect(el.querySelector('a[download]')).toBeTruthy();
   });

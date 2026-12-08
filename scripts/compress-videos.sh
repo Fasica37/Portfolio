@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-encodes the demo videos in src/assets/videos to a small web size.
+# Re-encodes every demo video under src/assets/videos (one folder per project) to a small web size.
 # Needs ffmpeg:  brew install ffmpeg
 # Originals stay recoverable from git history. A file is only replaced if the result is smaller.
 set -euo pipefail
@@ -11,10 +11,10 @@ fi
 
 cd "$(dirname "$0")/../src/assets/videos"
 
-for f in *.mp4; do
+while IFS= read -r f; do
   tmp="$(mktemp -t demo).mp4"
   # Max 720px wide (never upscaled), H.264, quality 30, mono 64 kbps audio, starts playing before it finishes loading.
-  ffmpeg -y -loglevel error -i "$f" \
+  ffmpeg -nostdin -y -loglevel error -i "$f" \
     -vf "scale='min(720,iw)':-2" \
     -c:v libx264 -crf 30 -preset slow -pix_fmt yuv420p -movflags +faststart \
     -c:a aac -b:a 64k -ac 1 "$tmp"
@@ -27,4 +27,4 @@ for f in *.mp4; do
     rm "$tmp"
     echo "$f: already small, left as it is"
   fi
-done
+done < <(find . -name '*.mp4' | sort)

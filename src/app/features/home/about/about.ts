@@ -44,7 +44,7 @@ import { PROFILE } from '../../../core/data/profile.data';
             <div class="facts__row">
               <dt>On Upwork</dt>
               <dd>
-                Top Rated, with a 100% Job Success Rate across 12+ completed contracts.
+                Top Rated, with a 100% Job Success score across 12 jobs and 1,300+ hours.
                 <a class="link" [href]="profile.upworkUrl" target="_blank" rel="noopener noreferrer"
                   >See my profile<span class="sr-only"> (opens in a new tab)</span></a
                 >

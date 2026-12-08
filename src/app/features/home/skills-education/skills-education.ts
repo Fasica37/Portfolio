@@ -50,6 +50,11 @@ import {
                 <p class="degree">{{ education.degree }}</p>
                 <p class="muted">{{ education.school }}</p>
                 <p class="meta">Graduated {{ education.graduated }} · CGPA {{ education.cgpa }}</p>
+                <p class="proof">
+                  <a class="link-arrow" [href]="education.request.href">{{
+                    education.request.label
+                  }}</a>
+                </p>
               </div>
             </div>
 
@@ -61,12 +66,15 @@ import {
                     <img class="logo" [src]="logo" alt="" width="36" height="36" loading="lazy" />
                   }
                   <span>
-                    @if (item.url) {
-                      <a class="link" [href]="item.url" target="_blank" rel="noopener noreferrer">{{
-                        item.text
-                      }}</a>
-                    } @else {
-                      {{ item.text }}
+                    {{ item.text }}
+                    @if (item.proof; as proof) {
+                      <a
+                        class="link-arrow link-arrow--ext proof-inline"
+                        [href]="proof.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{{ proof.label }}</a
+                      >
                     }
                   </span>
                 </li>
@@ -86,7 +94,22 @@ import {
             </ul>
 
             <h3 class="cols__title">Volunteering</h3>
-            <p class="muted">{{ volunteering }}</p>
+            <ul class="points points--plain">
+              @for (item of volunteering; track item.text) {
+                <li>
+                  <span class="muted">{{ item.text }}</span>
+                  @if (item.proof; as proof) {
+                    <a
+                      class="link-arrow link-arrow--ext proof-inline"
+                      [href]="proof.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >{{ proof.label }}</a
+                    >
+                  }
+                </li>
+              }
+            </ul>
           </div>
         </div>
       </div>
@@ -203,6 +226,19 @@ import {
         display: flex;
         align-items: center;
         gap: 1rem;
+      }
+      .proof {
+        margin-top: 0.35rem;
+        font-size: 0.95rem;
+      }
+      .proof-inline {
+        display: inline-flex;
+        margin-left: 0.6rem;
+        font-size: 0.92rem;
+        white-space: nowrap;
+      }
+      .points--plain li {
+        padding-left: 1.3rem;
       }
       .points li::before {
         content: '–';

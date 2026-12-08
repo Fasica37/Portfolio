@@ -1,3 +1,5 @@
+import { Proof } from './proof.interface';
+
 export interface Experience {
   role: string;
   company: string;
@@ -7,6 +9,6 @@ export interface Experience {
   type: string;
   period: string;
   highlights: readonly string[];
-  /** Optional evidence for the role, such as a reference letter or certificate. */
-  proof?: { label: string; url: string };
+  /** Evidence for the role: reference letters, certificates, a profile screenshot. */
+  proofs?: readonly Proof[];
 }

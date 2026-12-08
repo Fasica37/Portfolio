@@ -47,4 +47,51 @@ describe('SkillsEducationComponent', () => {
       expect(img.getAttribute('alt')).toBe('');
     }
   });
+
+  it('links the capstone letter, the training certificate and the volunteering letter', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    await fixture.whenStable();
+    const hrefs = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>(
+        'a[href*="proof/"]',
+      ),
+    ).map((a) => a.getAttribute('href'));
+
+    expect(hrefs).toEqual([
+      'assets/images/proof/aastu-capstone-recommendation-letter.webp',
+      'assets/images/proof/orange-digital-center-angular-training-certificate.webp',
+      'assets/images/proof/don-bosco-volunteer-letter.webp',
+    ]);
+  });
+
+  it('describes the Orange course as training with a certificate of attendance, not a certification', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    await fixture.whenStable();
+    const text = (fixture.nativeElement as HTMLElement).textContent!;
+
+    expect(text).toContain('certificate of attendance');
+    expect(text).not.toContain('Angular Framework Certification');
+  });
+
+  it('does not publish the degree certificate: it offers a copy on request instead', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SkillsEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SkillsEducationComponent);
+    await fixture.whenStable();
+    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('.edu a')!;
+
+    expect(link.getAttribute('href')).toBe('#documents');
+    expect(link.textContent).toContain('request a copy');
+    expect(link.getAttribute('target')).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).innerHTML).not.toContain(
+      'degree-certificate.webp',
+    );
+  });
 });

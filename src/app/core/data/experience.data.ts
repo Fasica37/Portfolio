@@ -14,23 +14,35 @@ export const EXPERIENCE: readonly Experience[] = [
       'Built the Zemekina automotive marketplace app in Flutter and deployed it to Google Play.',
       'Taught junior developers and interns C# object-oriented programming, ASP.NET MVC architecture and relational database integration.',
     ],
+    proofs: [
+      {
+        label: 'Experience letter from Ethio Clicks, August 2022',
+        url: 'assets/images/proof/ethio-clicks-experience-letter.webp',
+      },
+    ],
   },
   {
     role: 'Top-Rated Full-Stack Developer (Flutter & .NET Core)',
     company: 'Upwork',
-    logo: 'assets/images/companies/upwork-green.webp',
+    logo: 'assets/images/companies/upwork.webp',
     type: 'Freelance',
     period: 'Aug 2022 – Present',
     highlights: [
-      'Achieved Top-Rated status and a 100% Job Success Rate across 12+ completed contracts for international clients.',
+      'Achieved Top-Rated status and a 100% Job Success score across 12 jobs and 1,300+ hours for international clients.',
       'Architected and published Travel Tribe on a .NET Core backend and Flutter front end: deep REST API integration, secure storage, persistent state management, Stripe payments, live chat and push notifications.',
       'Built and published Shalom Melbourne, owning API design, database modeling and dual-store deployment.',
       'Delivered cross-platform mobile apps to Google Play and the App Store, including Tasklandia (built with FlutterFlow) and four Flutter client apps for Build an App Factory.',
     ],
-    proof: {
-      label: 'My Upwork profile, with job history and client feedback',
-      url: 'https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168',
-    },
+    proofs: [
+      {
+        label: 'My Upwork profile, with job history and client feedback',
+        url: 'https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168',
+      },
+      {
+        label: 'Profile screenshot: Top Rated, 100% Job Success',
+        url: 'assets/images/proof/upwork-profile-screenshot.webp',
+      },
+    ],
   },
   {
     role: 'Mobile Application Developer',
@@ -40,6 +52,12 @@ export const EXPERIENCE: readonly Experience[] = [
     highlights: [
       'Engineered Moogter, a social debate app in Flutter: debate feeds, live comment threads and engagement features, shipped to Google Play.',
       'Integrated in-app payment and donation workflows to support creator monetization.',
+    ],
+    proofs: [
+      {
+        label: 'Employment letter from BETE-SEMAY Creative Media',
+        url: 'assets/images/proof/bete-semay-experience-letter.webp',
+      },
     ],
   },
   {
@@ -62,10 +80,12 @@ export const EXPERIENCE: readonly Experience[] = [
     highlights: [
       'Built the Awra Delivery Driver app in Flutter for motorbike logistics and ride-hailing, implementing live driver GPS tracking and trip management ahead of the Google Play launch.',
     ],
-    proof: {
-      label: 'Certificate of appreciation from Awra Delivery, February 2023',
-      url: 'assets/images/awra-certificate.webp',
-    },
+    proofs: [
+      {
+        label: 'Certificate of appreciation from Awra Delivery, February 2023',
+        url: 'assets/images/proof/awra-delivery-certificate-of-appreciation.webp',
+      },
+    ],
   },
   {
     role: 'Mobile Application Developer',

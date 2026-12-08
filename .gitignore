@@ -55,3 +55,7 @@ Thumbs.db
 .data/
 /design/company-originals/
 /design/screens-before-cleanup/
+
+# Personal documents (passport, certificates, letters). Never part of the site or the repository:
+# upload them through /admin instead, where they are stored privately.
+/private-documents/

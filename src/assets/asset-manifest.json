@@ -1,13 +1,13 @@
 {
   "files": [
     {
-      "path": "assets/Fasica-Zewdie-CV.pdf",
+      "path": "assets/documents/fasica-zewdie-cv.pdf",
       "size": 149201,
       "kind": "document"
     },
     {
-      "path": "assets/images/awra-certificate.webp",
-      "size": 89638,
+      "path": "assets/images/brand/og-image.jpg",
+      "size": 139793,
       "kind": "image"
     },
     {
@@ -41,7 +41,7 @@
       "kind": "image"
     },
     {
-      "path": "assets/images/companies/upwork-green.webp",
+      "path": "assets/images/companies/upwork.webp",
       "size": 3226,
       "kind": "image"
     },
@@ -51,17 +51,12 @@
       "kind": "image"
     },
     {
-      "path": "assets/images/og-image.jpg",
-      "size": 139793,
-      "kind": "image"
-    },
-    {
-      "path": "assets/images/profile.jpeg",
+      "path": "assets/images/profile/portrait.jpg",
       "size": 141496,
       "kind": "image"
     },
     {
-      "path": "assets/images/profile.webp",
+      "path": "assets/images/profile/portrait.webp",
       "size": 18702,
       "kind": "image"
     },
@@ -106,17 +101,17 @@
       "kind": "image"
     },
     {
+      "path": "assets/images/projects/awra-delivery/home.webp",
+      "size": 20706,
+      "kind": "image"
+    },
+    {
       "path": "assets/images/projects/awra-delivery/icon.webp",
       "size": 4900,
       "kind": "image"
     },
     {
-      "path": "assets/images/projects/awra-home.webp",
-      "size": 20706,
-      "kind": "image"
-    },
-    {
-      "path": "assets/images/projects/awra-map.webp",
+      "path": "assets/images/projects/awra-delivery/map.webp",
       "size": 44386,
       "kind": "image"
     },
@@ -136,18 +131,18 @@
       "kind": "image"
     },
     {
-      "path": "assets/images/projects/co-habit/icon.webp",
-      "size": 2266,
-      "kind": "image"
-    },
-    {
-      "path": "assets/images/projects/cohabit-groups.webp",
+      "path": "assets/images/projects/co-habit/groups.webp",
       "size": 9298,
       "kind": "image"
     },
     {
-      "path": "assets/images/projects/cohabit-habits.webp",
+      "path": "assets/images/projects/co-habit/habits.webp",
       "size": 13224,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/projects/co-habit/icon.webp",
+      "size": 2266,
       "kind": "image"
     },
     {
@@ -296,7 +291,7 @@
       "kind": "image"
     },
     {
-      "path": "assets/images/projects/the-program/logo.webp",
+      "path": "assets/images/projects/the-program/icon.webp",
       "size": 23774,
       "kind": "image"
     },
@@ -381,32 +376,72 @@
       "kind": "image"
     },
     {
-      "path": "assets/videos/awra-delivery.mp4",
+      "path": "assets/images/proof/aastu-capstone-recommendation-letter.webp",
+      "size": 147046,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/awra-delivery-certificate-of-appreciation.webp",
+      "size": 89638,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/bete-semay-experience-letter.webp",
+      "size": 165420,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/don-bosco-volunteer-letter.webp",
+      "size": 128590,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/ethio-clicks-experience-letter.webp",
+      "size": 178534,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/kine-tbeb-certificate.webp",
+      "size": 188530,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/orange-digital-center-angular-training-certificate.webp",
+      "size": 76962,
+      "kind": "image"
+    },
+    {
+      "path": "assets/images/proof/upwork-profile-screenshot.webp",
+      "size": 69956,
+      "kind": "image"
+    },
+    {
+      "path": "assets/videos/awra-delivery/demo.mp4",
       "size": 5501806,
       "kind": "video"
     },
     {
-      "path": "assets/videos/Habit-share.mp4",
+      "path": "assets/videos/co-habit/demo.mp4",
       "size": 844511,
       "kind": "video"
     },
     {
-      "path": "assets/videos/kine-tbeb.mp4",
+      "path": "assets/videos/kine-tbeb/demo.mp4",
       "size": 2056201,
       "kind": "video"
     },
     {
-      "path": "assets/videos/nf-store-desktop.mp4",
+      "path": "assets/videos/nf-store/desktop.mp4",
       "size": 796650,
       "kind": "video"
     },
     {
-      "path": "assets/videos/nf-store-phone.mp4",
+      "path": "assets/videos/nf-store/phone.mp4",
       "size": 3085150,
       "kind": "video"
     },
     {
-      "path": "assets/videos/zgulit-demo.mp4",
+      "path": "assets/videos/zgulit/demo.mp4",
       "size": 2133323,
       "kind": "video"
     }

@@ -30,7 +30,7 @@ export const PROJECTS: readonly Project[] = [
       'assets/images/projects/zgulit/screen-3.webp',
       'assets/images/projects/zgulit/screen-4.webp',
     ],
-    videoUrl: 'assets/videos/zgulit-demo.mp4',
+    videoUrl: 'assets/videos/zgulit/demo.mp4',
   },
   {
     id: 'travel-tribe',
@@ -100,6 +100,10 @@ export const PROJECTS: readonly Project[] = [
     thumbnailUrl: 'assets/images/projects/kine-tbeb/screen-1.webp',
     techStack: ['Flutter', 'REST API', 'Provider', 'SQLite'],
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.oriyares.kine_tbeb_lehtsanat',
+    proof: {
+      label: 'Certificate from the church Sunday school (Amharic)',
+      url: 'assets/images/proof/kine-tbeb-certificate.webp',
+    },
     isFeatured: true,
     tint: '#efe3cf',
     metric: {
@@ -113,7 +117,7 @@ export const PROJECTS: readonly Project[] = [
       'assets/images/projects/kine-tbeb/screen-3.webp',
       'assets/images/projects/kine-tbeb/screen-4.webp',
     ],
-    videoUrl: 'assets/videos/kine-tbeb.mp4',
+    videoUrl: 'assets/videos/kine-tbeb/demo.mp4',
   },
   {
     id: 'nf-store',
@@ -141,12 +145,12 @@ export const PROJECTS: readonly Project[] = [
     videos: [
       {
         label: 'Desktop',
-        url: 'assets/videos/nf-store-desktop.mp4',
+        url: 'assets/videos/nf-store/desktop.mp4',
         poster: 'assets/images/projects/nf-store/desktop-shop.webp',
       },
       {
         label: 'Phone',
-        url: 'assets/videos/nf-store-phone.mp4',
+        url: 'assets/videos/nf-store/phone.mp4',
         poster: 'assets/images/projects/nf-store/phone-shop.webp',
       },
     ],
@@ -159,9 +163,9 @@ export const PROJECTS: readonly Project[] = [
       'Flutter driver app for a motorbike logistics and ride-hailing platform, with live GPS tracking.',
     longDescription:
       "Awra Delivery Driver is the driver application for Awra Delivery's motorbike logistics and ride-hailing platform. I built it in Flutter during my full-time role at Awra Delivery, implementing live driver GPS location tracking and trip management ahead of the Google Play Store launch.",
-    thumbnailUrl: 'assets/images/projects/awra-home.webp',
+    thumbnailUrl: 'assets/images/projects/awra-delivery/home.webp',
     icon: 'assets/images/projects/awra-delivery/icon.webp',
-    videoUrl: 'assets/videos/awra-delivery.mp4',
+    videoUrl: 'assets/videos/awra-delivery/demo.mp4',
     techStack: [
       'Flutter',
       'REST API',
@@ -173,7 +177,10 @@ export const PROJECTS: readonly Project[] = [
       'Live tracking',
     ],
     isFeatured: true,
-    screenshots: ['assets/images/projects/awra-home.webp', 'assets/images/projects/awra-map.webp'],
+    screenshots: [
+      'assets/images/projects/awra-delivery/home.webp',
+      'assets/images/projects/awra-delivery/map.webp',
+    ],
     tint: '#fbe6d6',
   },
   {
@@ -187,7 +194,7 @@ export const PROJECTS: readonly Project[] = [
     isFeatured: true,
     longDescription:
       'My Role:\nI built the app as a client project for Build an App Factory and published it to Google Play and the App Store.\n\nAbout the app:\nThe Program is a members app for an elite TikTok agency. Creators track their standing on a live leaderboard, follow a battles calendar, browse the member directory and use the creator marketplace.',
-    icon: 'assets/images/projects/the-program/logo.webp',
+    icon: 'assets/images/projects/the-program/icon.webp',
     thumbnailUrl: 'assets/images/projects/the-program/welcome.webp',
     screenshots: [
       'assets/images/projects/the-program/welcome.webp',
@@ -292,13 +299,13 @@ export const PROJECTS: readonly Project[] = [
       'Habit tracker for friends and teams: shared groups, a weekly leaderboard and streak calendars.',
     longDescription:
       'About the app:\nCoHabit is a habit tracker built around social accountability. You create private groups with friends, family or colleagues and track progress together in real time, on shared group goals or on private habits of your own.\n\nWhat it does:\n- A weekly leaderboard that builds up to a Sunday finale and a weekly winner\n- Rolling seven-day calendars for a quick look at your streaks\n- Historical archives to look back over months or years',
-    thumbnailUrl: 'assets/images/projects/cohabit-groups.webp',
-    videoUrl: 'assets/videos/Habit-share.mp4',
+    thumbnailUrl: 'assets/images/projects/co-habit/groups.webp',
+    videoUrl: 'assets/videos/co-habit/demo.mp4',
     techStack: ['Flutter', 'Riverpod', 'Firebase', 'Supabase', 'Firebase Notification'],
     isFeatured: true,
     screenshots: [
-      'assets/images/projects/cohabit-groups.webp',
-      'assets/images/projects/cohabit-habits.webp',
+      'assets/images/projects/co-habit/groups.webp',
+      'assets/images/projects/co-habit/habits.webp',
     ],
     tint: '#e9e2f7',
   },

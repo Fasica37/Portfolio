@@ -45,6 +45,17 @@ import { Project } from '../../../core/models/project.interface';
             >
           </li>
         }
+        @if (project().proof; as proof) {
+          <li>
+            <a
+              class="link-arrow link-arrow--ext"
+              [href]="proof.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{{ proof.label }}</a
+            >
+          </li>
+        }
       </ul>
     }
   `,
@@ -64,6 +75,6 @@ export class ProjectLinksComponent {
 
   readonly hasLinks = computed(() => {
     const p = this.project();
-    return !!(p.playStoreUrl || p.appStoreUrl || p.webUrl);
+    return !!(p.playStoreUrl || p.appStoreUrl || p.webUrl || p.proof);
   });
 }

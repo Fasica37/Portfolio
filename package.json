@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "node scripts/build-manifest.mjs && ng build",
+    "build": "node scripts/check-assets.mjs && node scripts/build-manifest.mjs && ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:fasica-zewdie-portfolio": "node dist/fasica-zewdie-portfolio/server/server.mjs",
@@ -28,6 +28,7 @@
     "@vercel/blob": "^2.9.0",
     "express": "^5.1.0",
     "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

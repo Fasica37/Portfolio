@@ -1,3 +1,5 @@
+import { Proof } from './proof.interface';
+
 export interface ProjectVideo {
   /** Short name shown on the switch in the dialog, e.g. "Desktop" or "Phone". */
   label: string;
@@ -44,6 +46,8 @@ export interface Project {
   /** Live web version of the app. */
   webUrl?: string;
   githubUrl?: string;
+  /** A certificate or letter about this project. Shown as a link next to the store links. */
+  proof?: Proof;
   techStack: string[];
   /** Featured projects get a full case-study block; the rest are listed in the compact index. */
   isFeatured: boolean;

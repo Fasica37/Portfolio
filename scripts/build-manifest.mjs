@@ -16,7 +16,8 @@ const KINDS = {
 };
 
 const kindOf = (file) =>
-  Object.entries(KINDS).find(([, exts]) => exts.includes(extname(file).toLowerCase()))?.[0] ?? 'other';
+  Object.entries(KINDS).find(([, exts]) => exts.includes(extname(file).toLowerCase()))?.[0] ??
+  'other';
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true })

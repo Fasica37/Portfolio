@@ -1,0 +1,226 @@
+<section aria-labelledby="export-title">
+  <h2 class="section-h" id="export-title">Make a PDF or convert images</h2>
+  <p class="muted">
+    Choose files, put them in the order you want, and get one PDF, or convert each one to PDF, PNG,
+    JPG or WebP. Everything happens in your browser. Nothing is stored unless you press "Save to
+    library".
+  </p>
+
+  <div class="card">
+    <h3 class="card__title">1. Choose files</h3>
+    <div class="row">
+      <label class="btn filebtn">
+        Add files from this computer
+        <input
+          type="file"
+          multiple
+          accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.avif"
+          (change)="addLocalFiles($event)"
+        />
+      </label>
+      @if (available().length > 1) {
+        <button type="button" class="btn" (click)="addAllDocuments()">Add all my documents</button>
+      }
+    </div>
+    @if (available().length) {
+      <p class="muted small">Or add from your private library:</p>
+      <ul class="library">
+        @for (doc of available(); track doc.id) {
+          <li>
+            <span
+              >{{ doc.title }}
+              <span class="muted">· {{ kind(doc) }} · {{ formatBytes(doc.size) }}</span></span
+            >
+            <button type="button" class="btn btn--small" (click)="addDocument(doc)">Add</button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h3 class="card__title">2. Put them in order</h3>
+      @if (items().length) {
+        <button type="button" class="btn btn--small" (click)="clear()">Clear all</button>
+      }
+    </div>
+    @if (items().length === 0) {
+      <p class="muted">Nothing chosen yet.</p>
+    } @else {
+      <ol class="order">
+        @for (
+          item of items();
+          track item.key;
+          let i = $index;
+          let first = $first;
+          let last = $last
+        ) {
+          <li>
+            <span class="order__num" aria-hidden="true">{{ i + 1 }}</span>
+            <span class="order__name">
+              {{ item.name }}
+              <span class="muted"
+                >· {{ item.kind }} · {{ formatBytes(item.size)
+                }}{{ item.file ? ' · from this computer' : '' }}</span
+              >
+            </span>
+            <span class="order__actions">
+              <button
+                type="button"
+                class="btn btn--small"
+                [disabled]="first"
+                [attr.aria-label]="'Move ' + item.name + ' up'"
+                (click)="move(i, -1)"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                class="btn btn--small"
+                [disabled]="last"
+                [attr.aria-label]="'Move ' + item.name + ' down'"
+                (click)="move(i, 1)"
+              >
+                ↓
+              </button>
+              <button
+                type="button"
+                class="btn btn--small"
+                [attr.aria-label]="'Remove ' + item.name"
+                (click)="remove(i)"
+              >
+                Remove
+              </button>
+            </span>
+          </li>
+        }
+      </ol>
+    }
+  </div>
+
+  <div class="card">
+    <h3 class="card__title">3. Choose the result</h3>
+    <fieldset class="modes">
+      <legend class="sr-only">Result type</legend>
+      <label class="check">
+        <input type="radio" name="mode" [checked]="mode() === 'pdf'" (change)="mode.set('pdf')" />
+        One PDF, with the files in this order
+      </label>
+      <label class="check">
+        <input
+          type="radio"
+          name="mode"
+          [checked]="mode() === 'separate'"
+          (change)="mode.set('separate')"
+        />
+        Each file separately, converted to:
+        <select
+          aria-label="Convert each file to"
+          [disabled]="mode() !== 'separate'"
+          (change)="select(separateFormat, $event)"
+        >
+          <option value="pdf" [selected]="separateFormat() === 'pdf'">PDF</option>
+          @for (f of imageFormats; track f.id) {
+            <option [value]="f.id" [selected]="separateFormat() === f.id">{{ f.label }}</option>
+          }
+        </select>
+      </label>
+    </fieldset>
+
+    @if (mode() === 'pdf' || separateFormat() === 'pdf') {
+      <div class="grid">
+        <div class="field">
+          <label for="ex-size">Page size</label>
+          <select id="ex-size" (change)="select(pageSize, $event)">
+            <option value="a4" [selected]="pageSize() === 'a4'">A4</option>
+            <option value="letter" [selected]="pageSize() === 'letter'">US Letter</option>
+            <option value="image" [selected]="pageSize() === 'image'">Same as each picture</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ex-orient">Orientation</label>
+          <select
+            id="ex-orient"
+            [disabled]="pageSize() === 'image'"
+            (change)="select(orientation, $event)"
+          >
+            <option value="auto" [selected]="orientation() === 'auto'">Automatic</option>
+            <option value="portrait" [selected]="orientation() === 'portrait'">Portrait</option>
+            <option value="landscape" [selected]="orientation() === 'landscape'">Landscape</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ex-margin">Margins</label>
+          <select id="ex-margin" (change)="select(margin, $event)">
+            <option value="none" [selected]="margin() === 'none'">None</option>
+            <option value="small" [selected]="margin() === 'small'">Small</option>
+            <option value="normal" [selected]="margin() === 'normal'">Normal</option>
+          </select>
+        </div>
+      </div>
+    }
+
+    @if (mode() === 'pdf' || separateFormat() !== 'png') {
+      <div class="field">
+        <label for="ex-quality">Picture quality</label>
+        <select id="ex-quality" (change)="select(quality, $event)">
+          @for (q of qualities; track q.id) {
+            <option [value]="q.id" [selected]="quality() === q.id">{{ q.label }}</option>
+          }
+        </select>
+        <p class="muted small">"Small file" keeps the result under the 4 MB limit for saving.</p>
+      </div>
+    }
+
+    <div class="field">
+      <label for="ex-name">File name</label>
+      <input
+        id="ex-name"
+        type="text"
+        [value]="filename()"
+        (input)="setFilename($event)"
+        maxlength="80"
+      />
+    </div>
+
+    @if (onlyImagesCanBeConverted()) {
+      <p class="alert">
+        A PDF cannot be turned into an image here, so PDFs in your list will be skipped.
+      </p>
+    }
+
+    <div class="row">
+      <button
+        type="button"
+        class="btn btn--primary"
+        [disabled]="busy() || !items().length"
+        (click)="download()"
+      >
+        {{ busy() ? 'Working…' : 'Download' }}
+      </button>
+      @if (mode() === 'pdf') {
+        <button
+          type="button"
+          class="btn"
+          [disabled]="busy() || !items().length"
+          (click)="saveToLibrary()"
+        >
+          Save to library
+        </button>
+      }
+    </div>
+
+    <div aria-live="polite">
+      @if (progress()) {
+        <p class="muted" role="status">{{ progress() }}</p>
+      }
+      @if (error()) {
+        <p class="alert alert--error" role="alert">{{ error() }}</p>
+      }
+      @if (message()) {
+        <p class="alert">{{ message() }}</p>
+      }
+    </div>
+  </div>
+</section>

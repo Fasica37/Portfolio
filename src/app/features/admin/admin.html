@@ -85,6 +85,7 @@
               { id: 'requests', label: 'Requests' },
               { id: 'links', label: 'Links' },
               { id: 'documents', label: 'Documents' },
+              { id: 'export', label: 'Make a file' },
               { id: 'assets', label: 'Site assets' },
               { id: 'activity', label: 'Activity' },
             ];
@@ -168,8 +169,9 @@
                       <p class="docs">
                         Asked for:
                         @for (id of r.documentIds; track id; let last = $last) {
-                          <strong>{{ titles().get(id) ?? '(deleted)' }}</strong
-                          >{{ last ? '' : ', ' }}
+                          <strong>{{ titles().get(id) ?? '(deleted)' }}</strong>{{
+                            last ? '' : ', '
+                          }}
                         }
                       </p>
                       @if (r.message) {
@@ -403,6 +405,10 @@
                 </form>
               </div>
             </section>
+          }
+
+          @case ('export') {
+            <app-export-tool [documents]="documents()" (saved)="refresh()" />
           }
 
           @case ('assets') {

@@ -43,7 +43,7 @@ import { PROFILE } from '../../../core/data/profile.data';
 
         <figure class="portrait">
           <img
-            src="assets/images/profile.webp"
+            src="assets/images/profile/portrait.webp"
             alt="Portrait of Fasica Zewdie"
             width="480"
             height="507"

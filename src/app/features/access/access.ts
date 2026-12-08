@@ -4,7 +4,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { PROFILE } from '../../core/data/profile.data';
 import { ApiClient } from '../../core/services/api-client';
-import { formatBytes } from '../../core/utils/zip-download';
+import { kindOf, swapExtension } from '../../core/utils/file-kinds';
+import { formatBytes, saveBlob } from '../../core/utils/zip-download';
 
 interface SharedDoc {
   id: string;
@@ -33,8 +34,7 @@ interface SharedDoc {
             <p class="lead">
               It may have expired, or it was withdrawn. If you still need the documents, ask for a
               new link at
-              <a class="link" [href]="'mailto:' + profile.email">{{ profile.email }}</a
-              >.
+              <a class="link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>.
             </p>
           }
           @case ('ready') {
@@ -64,12 +64,25 @@ interface SharedDoc {
                       [attr.download]="doc.filename"
                       >Download</a
                     >
+                    @if (isImage(doc)) {
+                      <button
+                        type="button"
+                        class="btn"
+                        [disabled]="busyId() === doc.id"
+                        (click)="downloadPdf(doc)"
+                      >
+                        {{ busyId() === doc.id ? 'Making PDF…' : 'Download as PDF' }}
+                      </button>
+                    }
                   </div>
                 </li>
               } @empty {
                 <li class="muted">The documents on this link are no longer available.</li>
               }
             </ul>
+            @if (error()) {
+              <p class="error" role="alert">{{ error() }}</p>
+            }
           }
         }
       </div>
@@ -112,6 +125,11 @@ interface SharedDoc {
         font-family: var(--font-display);
         font-size: var(--fs-lg);
       }
+      .error {
+        margin-top: var(--s-2);
+        font-weight: 500;
+        color: var(--error);
+      }
       .doc__actions {
         display: flex;
         gap: 0.5rem;
@@ -127,6 +145,8 @@ export class AccessComponent {
   readonly name = signal('');
   readonly expiresAt = signal('');
   readonly documents = signal<SharedDoc[]>([]);
+  readonly busyId = signal('');
+  readonly error = signal('');
   readonly profile = PROFILE;
   protected readonly formatBytes = formatBytes;
 
@@ -156,5 +176,32 @@ export class AccessComponent {
 
   canPreview(doc: SharedDoc): boolean {
     return /\.(pdf|png|jpe?g|webp)$/i.test(doc.filename);
+  }
+
+  isImage(doc: SharedDoc): boolean {
+    return kindOf(doc.filename) === 'image';
+  }
+
+  /** Some people ask for a PDF rather than a picture, so a scan can be downloaded as one. */
+  async downloadPdf(doc: SharedDoc): Promise<void> {
+    this.busyId.set(doc.id);
+    this.error.set('');
+    try {
+      const response = await fetch(this.url(doc, false));
+      if (!response.ok) throw new Error('The file could not be loaded.');
+      const { buildPdf, DEFAULT_PDF_OPTIONS } = await import('../../core/utils/pdf-builder');
+      const bytes = await buildPdf([{ name: doc.filename, blob: await response.blob() }], {
+        ...DEFAULT_PDF_OPTIONS,
+        title: doc.title,
+      });
+      saveBlob(
+        new Blob([bytes as BlobPart], { type: 'application/pdf' }),
+        swapExtension(doc.filename, 'pdf'),
+      );
+    } catch (error) {
+      this.error.set(error instanceof Error ? error.message : 'Could not make the PDF.');
+    } finally {
+      this.busyId.set('');
+    }
   }
 }
