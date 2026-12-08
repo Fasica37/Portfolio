@@ -123,12 +123,28 @@ Rules (checked by `npm run check:assets`, which also runs before every `npm run 
 
 ## Making a PDF from several documents
 
-`/admin`, tab **Make a file**: choose documents (from your private library or from your computer),
-put them in order with the arrows, then download **one PDF**, or convert **each file** to PDF, PNG,
-JPG or WebP (several files come as one zip). Page size, orientation, margins and picture quality are
-adjustable. **Save to library** stores the PDF as a new private document (4 MB limit). It all runs in
-your browser; nothing is uploaded unless you save. Visitors with a private link also get a
-"Download as PDF" button on scans.
+`/admin`, tab **Make a file**. Every file you have is shown as a picture, private and public together
+(a label says which): your private library, plus the CV, letters and certificates on the site, company
+logos and project images. Filter by group or search by name, click pictures to add them (the number
+on a picture is its page order), reorder with the arrows, then download **one PDF**, or convert **each
+file** to PDF, PNG, JPG or WebP (several files come as one zip). Page size, orientation, margins and
+quality are adjustable. **Save to library** stores the PDF as a new private document (4 MB limit).
+It all runs in your browser; nothing is uploaded unless you save. Visitors with a private link also
+get a "Download as PDF" button on scans.
+
+### Getting your private documents into the library without uploading one by one
+
+Put them in `private-documents/` (see its README), then:
+
+1. In Vercel open Storage, your Blob store, the **.env.local** tab, and copy only the
+   `BLOB_READ_WRITE_TOKEN=...` line into a file named `.env.local` in this folder (git-ignored).
+   Treat it like a password: it can read and write your private storage.
+2. `npm run documents:import -- --dry-run` shows what would be added.
+3. `npm run documents:import` uploads it (it asks first). Everything is stored privately and unlisted.
+   Passport, ID and birth certificate are skipped unless you add `--include-identity`; the `originals/`
+   folder and anything over 4 MB are skipped with a reason; running it twice adds nothing twice.
+
+Without a token in `.env.local` the command writes to a local test store (`.data/`) and nothing goes online.
 
 ## Adding a project
 

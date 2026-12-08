@@ -65,6 +65,30 @@ export interface LogEntry {
 
 export const newId = (): string => randomToken(9);
 
+/** Builds the record for a new document (the file itself is saved separately under `filePath`). */
+export function makeDocumentMeta(input: {
+  title: string;
+  description: string;
+  filename: string;
+  contentType: string;
+  size: number;
+  requestable: boolean;
+  nowMs: number;
+}): DocumentMeta {
+  const id = newId();
+  return {
+    id,
+    title: input.title,
+    description: input.description,
+    filename: input.filename,
+    contentType: input.contentType,
+    size: input.size,
+    filePath: `files/${id}/${input.filename.replace(/ /g, '_')}`,
+    requestable: input.requestable,
+    createdAt: new Date(input.nowMs).toISOString(),
+  };
+}
+
 export class Repo {
   constructor(
     private readonly store: Store,

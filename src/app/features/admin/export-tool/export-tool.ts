@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { ApiClient } from '../../../core/services/api-client';
 import {
-  FileKind,
   IMAGE_FORMATS,
   ImageFormat,
   kindOf,
@@ -22,15 +21,19 @@ import {
 import { QUALITY, Quality } from '../../../core/utils/image-convert';
 import { Margin, Orientation, PageSize } from '../../../core/utils/pdf-builder';
 import { formatBytes, saveBlob, zipAndSave } from '../../../core/utils/zip-download';
-import { Doc } from '../admin.models';
+import { AssetFile, Doc } from '../admin.models';
+import {
+  buildCatalog,
+  CatalogItem,
+  friendlyTitle,
+  GROUPS,
+  Group,
+  matches,
+  SOURCE_LABELS,
+} from './catalog';
 
-interface Item {
-  key: string;
-  name: string;
-  size: number;
-  kind: FileKind;
-  /** Set for files from the private library; the others come from this computer. */
-  docId?: string;
+/** A catalog entry that is on the list, plus the file itself when it came from this computer. */
+interface Item extends CatalogItem {
   file?: File;
 }
 
@@ -55,10 +58,14 @@ export class ExportToolComponent {
   private readonly api = inject(ApiClient);
 
   readonly documents = input.required<readonly Doc[]>();
+  /** The files published on the site (from the asset manifest). */
+  readonly siteFiles = input<readonly AssetFile[]>([]);
   /** Tells the admin page a new document was saved, so it can reload its lists. */
   readonly saved = output<string>();
 
   readonly items = signal<Item[]>([]);
+  readonly group = signal<Group>('documents');
+  readonly query = signal('');
   readonly mode = signal<Mode>('pdf');
   readonly separateFormat = signal<SeparateFormat>('pdf');
   readonly pageSize = signal<PageSize>('a4');
@@ -78,40 +85,59 @@ export class ExportToolComponent {
     label: value.label,
   }));
   protected readonly formatBytes = formatBytes;
+  protected readonly groups = GROUPS;
+  protected readonly sourceLabels = SOURCE_LABELS;
 
-  /** Library documents that can go into a PDF and are not already chosen. */
-  readonly available = computed(() => {
-    const chosen = new Set(this.items().map((i) => i.docId));
-    return this.documents().filter((d) => kindOf(d.filename) !== 'other' && !chosen.has(d.id));
+  /** Everything that could go into a PDF: private library plus the files on the site. */
+  readonly catalog = computed(() => buildCatalog(this.documents(), this.siteFiles()));
+
+  /** What the grid shows for the chosen group and search. */
+  readonly visible = computed(() =>
+    this.catalog().filter((item) => matches(item, this.group(), this.query())),
+  );
+
+  /** How many items each group would show, for the numbers on the filter buttons. */
+  readonly counts = computed(() => {
+    const out = {} as Record<Group, number>;
+    for (const g of GROUPS)
+      out[g.id] = this.catalog().filter((item) => matches(item, g.id, '')).length;
+    return out;
   });
+
+  /** Position (1, 2, 3 ...) of an item in the list, or 0 when it is not chosen. */
+  readonly positions = computed(() => new Map(this.items().map((item, i) => [item.key, i + 1])));
 
   readonly hasPdfInput = computed(() => this.items().some((i) => i.kind === 'pdf'));
   readonly onlyImagesCanBeConverted = computed(
     () => this.mode() === 'separate' && this.separateFormat() !== 'pdf' && this.hasPdfInput(),
   );
 
-  kind(doc: Doc): FileKind {
-    return kindOf(doc.filename);
-  }
-
   /* ----- choosing and ordering ----- */
 
-  addDocument(doc: Doc): void {
-    this.items.update((list) => [
-      ...list,
-      {
-        key: `doc-${doc.id}`,
-        name: doc.filename,
-        size: doc.size,
-        kind: kindOf(doc.filename),
-        docId: doc.id,
-      },
-    ]);
+  setGroup(group: Group): void {
+    this.group.set(group);
+  }
+
+  setQuery(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
+  }
+
+  /** Clicking a picture adds it to the end of the list; clicking it again takes it off. */
+  toggle(item: CatalogItem): void {
+    this.items.update((list) => {
+      const at = list.findIndex((i) => i.key === item.key);
+      return at >= 0 ? removeItem(list, at) : [...list, item];
+    });
     this.reset();
   }
 
-  addAllDocuments(): void {
-    for (const doc of this.available()) this.addDocument(doc);
+  addAllVisible(): void {
+    const chosen = new Set(this.items().map((i) => i.key));
+    this.items.update((list) => [
+      ...list,
+      ...this.visible().filter((item) => !chosen.has(item.key)),
+    ]);
+    this.reset();
   }
 
   addLocalFiles(event: Event): void {
@@ -121,10 +147,12 @@ export class ExportToolComponent {
     this.items.update((list) => [
       ...list,
       ...accepted.map((file, i) => ({
-        key: `local-${Date.now()}-${list.length + i}`,
-        name: file.name,
+        key: `local:${Date.now()}-${list.length + i}`,
+        title: friendlyTitle(file.name),
+        fileName: file.name,
         size: file.size,
-        kind: kindOf(file.name),
+        kind: kindOf(file.name) as 'image' | 'pdf',
+        source: 'local' as const,
         file,
       })),
     ]);
@@ -166,10 +194,8 @@ export class ExportToolComponent {
 
   private async blobFor(item: Item): Promise<Blob> {
     if (item.file) return item.file;
-    const response = await fetch(`/api/admin/documents/${item.docId}/file`, {
-      credentials: 'same-origin',
-    });
-    if (!response.ok) throw new Error(`Could not load "${item.name}" (${response.status}).`);
+    const response = await fetch(item.url!, { credentials: 'same-origin' });
+    if (!response.ok) throw new Error(`Could not load "${item.title}" (${response.status}).`);
     return response.blob();
   }
 
@@ -192,7 +218,7 @@ export class ExportToolComponent {
     const out: { name: string; blob: Blob }[] = [];
     for (const [index, item] of items.entries()) {
       this.progress.set(`Reading ${index + 1} of ${items.length}…`);
-      out.push({ name: item.name, blob: await this.blobFor(item) });
+      out.push({ name: item.fileName, blob: await this.blobFor(item) });
     }
     return out;
   }
@@ -255,18 +281,18 @@ export class ExportToolComponent {
       this.progress.set(`Converting ${index + 1} of ${items.length}…`);
       const blob = await this.blobFor(item);
       if (format === 'pdf') {
-        const bytes = await buildPdf([{ name: item.name, blob }], this.pdfOptions());
+        const bytes = await buildPdf([{ name: item.fileName, blob }], this.pdfOptions());
         results.push({
-          name: swapExtension(item.name, 'pdf'),
+          name: swapExtension(item.fileName, 'pdf'),
           blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }),
         });
       } else if (item.kind === 'image') {
         results.push({
-          name: swapExtension(item.name, format),
+          name: swapExtension(item.fileName, format),
           blob: await convertImage(blob, format, this.quality()),
         });
       } else {
-        skipped.push(item.name);
+        skipped.push(item.title);
       }
     }
     if (!results.length)

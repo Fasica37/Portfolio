@@ -10,6 +10,7 @@
     "serve:ssr:fasica-zewdie-portfolio": "node dist/fasica-zewdie-portfolio/server/server.mjs",
     "check:assets": "node scripts/check-assets.mjs && node scripts/build-manifest.mjs --check",
     "admin:setup": "node scripts/admin-setup.mjs",
+    "documents:import": "node scripts/import-documents.mjs",
     "build:manifest": "node scripts/build-manifest.mjs",
     "compress:videos": "bash scripts/compress-videos.sh"
   },

@@ -11,7 +11,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { ApiClient, ApiError } from '../../core/services/api-client';
 import { downloadZip, formatBytes, ZipEntry } from '../../core/utils/zip-download';
-import { Doc } from './admin.models';
+import { AssetFile, Doc } from './admin.models';
 import { ExportToolComponent } from './export-tool/export-tool';
 
 interface RequestItem {
@@ -42,12 +42,6 @@ interface LogItem {
   event: 'view' | 'download';
   documentTitle?: string;
 }
-interface AssetFile {
-  path: string;
-  size: number;
-  kind: 'image' | 'video' | 'document' | 'other';
-}
-
 type Tab = 'requests' | 'links' | 'documents' | 'export' | 'assets' | 'activity';
 type Phase = 'loading' | 'unconfigured' | 'login' | 'ready';
 

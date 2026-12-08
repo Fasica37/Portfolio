@@ -10,3 +10,10 @@ export interface Doc {
   requestable: boolean;
   createdAt: string;
 }
+
+/** One file of the website itself, from src/assets/asset-manifest.json. */
+export interface AssetFile {
+  path: string;
+  size: number;
+  kind: 'image' | 'video' | 'document' | 'other';
+}

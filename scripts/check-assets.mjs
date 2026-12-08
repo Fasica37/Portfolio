@@ -35,6 +35,8 @@ const referenced = new Map(); // path (without leading "assets/") -> first file 
 for (const file of sourceFiles) {
   for (const match of readFileSync(file, 'utf8').matchAll(REF)) {
     const path = match[0].replace(/^assets\//, '');
+    // Tests use made-up paths to exercise the code; they only count when the file really exists.
+    if (file.endsWith('.spec.ts') && !existsSync(join(ASSET_ROOT, path))) continue;
     if (!referenced.has(path)) referenced.set(path, file);
   }
 }

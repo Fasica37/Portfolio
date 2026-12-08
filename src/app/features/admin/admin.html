@@ -408,7 +408,7 @@
           }
 
           @case ('export') {
-            <app-export-tool [documents]="documents()" (saved)="refresh()" />
+            <app-export-tool [documents]="documents()" [siteFiles]="assets()" (saved)="refresh()" />
           }
 
           @case ('assets') {

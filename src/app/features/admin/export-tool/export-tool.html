@@ -7,10 +7,89 @@
   </p>
 
   <div class="card">
-    <h3 class="card__title">1. Choose files</h3>
-    <div class="row">
-      <label class="btn filebtn">
-        Add files from this computer
+    <h3 class="card__title">1. Pick the files</h3>
+    <p class="muted small">
+      Click a picture to add it to your list. Click it again to take it off. The number shows its
+      place in the PDF.
+    </p>
+
+    <div class="filters" role="group" aria-label="Which files to show">
+      @for (g of groups; track g.id) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="group() === g.id"
+          (click)="setGroup(g.id)"
+        >
+          {{ g.label }} <span class="chip__count">{{ counts()[g.id] }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="row row--start">
+      <input
+        type="search"
+        class="search"
+        placeholder="Search by name…"
+        aria-label="Search files"
+        [value]="query()"
+        (input)="setQuery($event)"
+      />
+      @if (visible().length > 1) {
+        <button type="button" class="btn btn--small" (click)="addAllVisible()">
+          Add all {{ visible().length }} shown
+        </button>
+      }
+    </div>
+
+    @if (visible().length === 0) {
+      <p class="muted">
+        @if (group() === 'private' || group() === 'documents') {
+          Nothing here yet. Your private documents appear once they are in the library (Documents
+          tab, or
+          <code>npm run documents:import</code>). Files published on the site are under
+          "Everything".
+        } @else {
+          No files match.
+        }
+      </p>
+    } @else {
+      <ul class="grid-files">
+        @for (item of visible(); track item.key) {
+          <li>
+            <button
+              type="button"
+              class="tile"
+              [class.is-picked]="positions().has(item.key)"
+              [attr.aria-pressed]="positions().has(item.key)"
+              [attr.aria-label]="item.title + ', ' + sourceLabels[item.source]"
+              (click)="toggle(item)"
+            >
+              <span class="tile__thumb">
+                @if (item.kind === 'image') {
+                  <img [src]="item.url" alt="" loading="lazy" decoding="async" />
+                } @else {
+                  <span class="tile__pdf" aria-hidden="true">PDF</span>
+                }
+                @if (positions().get(item.key); as position) {
+                  <span class="tile__order" aria-hidden="true">{{ position }}</span>
+                }
+              </span>
+              <span class="tile__title">{{ item.title }}</span>
+              <span class="tile__meta">
+                <span class="tag tag--{{ item.source }}">{{ sourceLabels[item.source] }}</span>
+                {{ formatBytes(item.size) }}
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    <p class="muted small">
+      Something that is not on the list?
+      <label class="linklike">
+        Add a file from this computer
         <input
           type="file"
           multiple
@@ -18,24 +97,7 @@
           (change)="addLocalFiles($event)"
         />
       </label>
-      @if (available().length > 1) {
-        <button type="button" class="btn" (click)="addAllDocuments()">Add all my documents</button>
-      }
-    </div>
-    @if (available().length) {
-      <p class="muted small">Or add from your private library:</p>
-      <ul class="library">
-        @for (doc of available(); track doc.id) {
-          <li>
-            <span
-              >{{ doc.title }}
-              <span class="muted">· {{ kind(doc) }} · {{ formatBytes(doc.size) }}</span></span
-            >
-            <button type="button" class="btn btn--small" (click)="addDocument(doc)">Add</button>
-          </li>
-        }
-      </ul>
-    }
+    </p>
   </div>
 
   <div class="card">
@@ -59,10 +121,10 @@
           <li>
             <span class="order__num" aria-hidden="true">{{ i + 1 }}</span>
             <span class="order__name">
-              {{ item.name }}
+              {{ item.title }}
               <span class="muted"
-                >· {{ item.kind }} · {{ formatBytes(item.size)
-                }}{{ item.file ? ' · from this computer' : '' }}</span
+                >· {{ item.kind }} · {{ sourceLabels[item.source] }} ·
+                {{ formatBytes(item.size) }}</span
               >
             </span>
             <span class="order__actions">
@@ -70,7 +132,7 @@
                 type="button"
                 class="btn btn--small"
                 [disabled]="first"
-                [attr.aria-label]="'Move ' + item.name + ' up'"
+                [attr.aria-label]="'Move ' + item.title + ' up'"
                 (click)="move(i, -1)"
               >
                 ↑
@@ -79,7 +141,7 @@
                 type="button"
                 class="btn btn--small"
                 [disabled]="last"
-                [attr.aria-label]="'Move ' + item.name + ' down'"
+                [attr.aria-label]="'Move ' + item.title + ' down'"
                 (click)="move(i, 1)"
               >
                 ↓
@@ -87,7 +149,7 @@
               <button
                 type="button"
                 class="btn btn--small"
-                [attr.aria-label]="'Remove ' + item.name"
+                [attr.aria-label]="'Remove ' + item.title"
                 (click)="remove(i)"
               >
                 Remove

@@ -1,90 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fasica Zewdie | Senior Flutter & .NET Engineer</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-<head>
-  <meta charset="utf-8" />
-  <title>Fasica Zewdie | Senior Flutter & .NET Engineer</title>
-  <base href="/" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="Senior Flutter &amp; .NET engineer with 5+ years shipping cross-platform mobile apps and REST APIs, including apps with 50,000+ downloads. Upwork Top Rated."
+    />
+    <meta
+      name="keywords"
+      content="Fasica Zewdie, Flutter Developer, .NET Developer, ASP.NET Core, Dart, C#, FlutterFlow, Mobile App Development, Senior Software Engineer, Addis Ababa"
+    />
+    <meta name="author" content="Fasica Zewdie" />
+    <meta name="theme-color" content="#f6f2e9" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://fasica-zewdie-portfolio.vercel.app/" />
 
-  <!-- SEO Meta Tags -->
-  <meta name="description"
-    content="Senior Flutter &amp; .NET engineer with 5+ years shipping cross-platform mobile apps and REST APIs, including apps with 50,000+ downloads. Upwork Top Rated.">
-  <meta name="keywords"
-    content="Fasica Zewdie, Flutter Developer, .NET Developer, ASP.NET Core, Dart, C#, FlutterFlow, Mobile App Development, Senior Software Engineer, Addis Ababa">
-  <meta name="author" content="Fasica Zewdie">
-  <meta name="theme-color" content="#f6f2e9">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://fasica-zewdie-portfolio.vercel.app/">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fasica Zewdie" />
+    <meta property="og:url" content="https://fasica-zewdie-portfolio.vercel.app/" />
+    <meta property="og:title" content="Fasica Zewdie | Senior Flutter & .NET Engineer" />
+    <meta
+      property="og:description"
+      content="Flutter and .NET engineer shipping production mobile apps and REST APIs. 50,000+ downloads. Upwork Top Rated. Open to relocation."
+    />
+    <meta
+      property="og:image"
+      content="https://fasica-zewdie-portfolio.vercel.app/assets/images/brand/og-image.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Fasica Zewdie: I build Flutter apps and the .NET APIs behind them."
+    />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fasica Zewdie">
-  <meta property="og:url" content="https://fasica-zewdie-portfolio.vercel.app/">
-  <meta property="og:title" content="Fasica Zewdie | Senior Flutter & .NET Engineer">
-  <meta property="og:description"
-    content="Flutter and .NET engineer shipping production mobile apps and REST APIs. 50,000+ downloads. Upwork Top Rated. Open to relocation.">
-  <meta property="og:image" content="https://fasica-zewdie-portfolio.vercel.app/assets/images/brand/og-image.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fasica Zewdie: I build Flutter apps and the .NET APIs behind them.">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://fasica-zewdie-portfolio.vercel.app/" />
+    <meta property="twitter:title" content="Fasica Zewdie | Senior Flutter & .NET Engineer" />
+    <meta
+      property="twitter:description"
+      content="Flutter and .NET engineer shipping production mobile apps and REST APIs. 50,000+ downloads. Upwork Top Rated. Open to relocation."
+    />
+    <meta
+      property="twitter:image"
+      content="https://fasica-zewdie-portfolio.vercel.app/assets/images/brand/og-image.jpg"
+    />
+    <meta
+      property="twitter:image:alt"
+      content="Fasica Zewdie: I build Flutter apps and the .NET APIs behind them."
+    />
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://fasica-zewdie-portfolio.vercel.app/">
-  <meta property="twitter:title" content="Fasica Zewdie | Senior Flutter & .NET Engineer">
-  <meta property="twitter:description"
-    content="Flutter and .NET engineer shipping production mobile apps and REST APIs. 50,000+ downloads. Upwork Top Rated. Open to relocation.">
-  <meta property="twitter:image" content="https://fasica-zewdie-portfolio.vercel.app/assets/images/brand/og-image.jpg">
-  <meta property="twitter:image:alt" content="Fasica Zewdie: I build Flutter apps and the .NET APIs behind them.">
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <link rel="icon" href="favicon.ico" sizes="48x48" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Apply the saved (or system) colour theme before the first paint, so the page never flashes light. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          if (dark)
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14130f');
+        } catch (e) {}
+      })();
+    </script>
 
-  <!-- Apply the saved (or system) colour theme before the first paint, so the page never flashes light. -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14130f');
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- Fonts: Young Serif (headings), Instrument Sans (text), IBM Plex Mono (dates and stacks).
+    <!-- Fonts: Young Serif (headings), Instrument Sans (text), IBM Plex Mono (dates and stacks).
        Noto Serif Ethiopic is subset to the three letters of the "ሰላም" greeting. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@500&text=%E1%88%B0%E1%88%8B%E1%88%9D&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Young+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@500&text=%E1%88%B0%E1%88%8B%E1%88%9D&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Structured data: helps search engines connect this site to the profiles below -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Fasica Zewdie",
-      "url": "https://fasica-zewdie-portfolio.vercel.app/",
-      "image": "https://fasica-zewdie-portfolio.vercel.app/assets/images/profile/portrait.jpg",
-      "jobTitle": "Senior Flutter & .NET Engineer",
-      "knowsAbout": ["Flutter", "Dart", "FlutterFlow", "C#", ".NET Core", "ASP.NET Core", "REST APIs", "Mobile App Development"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Addis Ababa", "addressCountry": "ET" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Addis Ababa Science and Technology University" },
-      "sameAs": [
-        "https://www.linkedin.com/in/fasicaz/",
-        "https://github.com/Fasica37",
-        "https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168"
-      ]
-    }
-  </script>
-</head>
+    <!-- Structured data: helps search engines connect this site to the profiles below -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fasica Zewdie",
+        "url": "https://fasica-zewdie-portfolio.vercel.app/",
+        "image": "https://fasica-zewdie-portfolio.vercel.app/assets/images/profile/portrait.jpg",
+        "jobTitle": "Senior Flutter & .NET Engineer",
+        "knowsAbout": [
+          "Flutter",
+          "Dart",
+          "FlutterFlow",
+          "C#",
+          ".NET Core",
+          "ASP.NET Core",
+          "REST APIs",
+          "Mobile App Development"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Addis Ababa",
+          "addressCountry": "ET"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Addis Ababa Science and Technology University"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/fasicaz/",
+          "https://github.com/Fasica37",
+          "https://www.upwork.com/freelancers/~01a0d5c26fa1e7b168"
+        ]
+      }
+    </script>
+  </head>
 
-<body>
-  <app-root></app-root>
-</body>
-
+  <body>
+    <app-root></app-root>
+  </body>
 </html>

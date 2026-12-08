@@ -1,5 +1,6 @@
 import { randomToken, safeEqual, verifyPassword } from './crypto';
 import { AdminConfig } from './env';
+import { extensionOf, FILE_TYPES, MAX_UPLOAD_BYTES, safeFilename } from './file-types';
 import {
   buildAuthUrl,
   claimsAreValid,
@@ -9,7 +10,7 @@ import {
   readClaims,
 } from './google';
 import { hit, reset } from './limits';
-import { DocumentMeta, newId, Repo } from './repo';
+import { DocumentMeta, makeDocumentMeta, Repo } from './repo';
 import {
   clearedCookie,
   clearedOauthCookie,
@@ -56,21 +57,7 @@ interface Route {
   handler: Handler;
 }
 
-const MAX_UPLOAD_BYTES = 4 * 1000 * 1000; // Vercel functions accept bodies up to 4.5 MB
 const MAX_JSON_BYTES = 20 * 1000;
-
-/** Only these file types can be uploaded, and the type is decided by the extension, not by the client. */
-const FILE_TYPES: Record<string, { contentType: string; inline: boolean }> = {
-  pdf: { contentType: 'application/pdf', inline: true },
-  png: { contentType: 'image/png', inline: true },
-  jpg: { contentType: 'image/jpeg', inline: true },
-  jpeg: { contentType: 'image/jpeg', inline: true },
-  webp: { contentType: 'image/webp', inline: true },
-  docx: {
-    contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    inline: false,
-  },
-};
 
 const ID = '([A-Za-z0-9_-]{6,60})';
 
@@ -135,15 +122,6 @@ function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get('origin');
   if (!origin) return false;
   return origin === publicOrigin(request);
-}
-
-function safeFilename(name: string): string {
-  const cleaned = name
-    .replace(/[^A-Za-z0-9._ -]+/g, '_')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(-100);
-  return cleaned || 'document';
 }
 
 function contentDisposition(kind: 'inline' | 'attachment', filename: string): string {
@@ -419,22 +397,19 @@ export function createApi(deps: ApiDeps): (request: Request) => Promise<Response
     if (file.size > MAX_UPLOAD_BYTES) return fail(413, 'That file is too large (limit: 4 MB).');
 
     const filename = safeFilename(file.name);
-    const ext = filename.split('.').pop()?.toLowerCase() ?? '';
+    const ext = extensionOf(filename);
     const type = FILE_TYPES[ext];
     if (!type) return fail(400, 'Only PDF, PNG, JPG, WebP and DOCX files can be uploaded.');
 
-    const id = newId();
-    const meta: DocumentMeta = {
-      id,
+    const meta = makeDocumentMeta({
       title: str(form.get('title'), 120) || filename.replace(/\.[^.]+$/, ''),
       description: str(form.get('description'), 300),
       filename,
       contentType: type.contentType,
       size: file.size,
-      filePath: `files/${id}/${filename.replace(/ /g, '_')}`,
       requestable: form.get('requestable') === 'true',
-      createdAt: new Date(now()).toISOString(),
-    };
+      nowMs: now(),
+    });
     await repo.saveDocument(meta, new Uint8Array(await file.arrayBuffer()));
     return json(
       {
