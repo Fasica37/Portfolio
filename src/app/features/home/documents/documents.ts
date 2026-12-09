@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EMAILJS } from '../../../core/config/emailjs';
 import { ApiClient } from '../../../core/services/api-client';
 import { DocumentsAvailability } from '../../../core/services/documents-availability';
+import { SiteMode } from '../../../core/services/site-mode';
 
 interface PublicDoc {
   id: string;
@@ -21,7 +22,7 @@ interface PublicDoc {
   imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (documents().length) {
+    @if (documents().length && !mode.contactFree()) {
       <section class="section" id="documents" aria-labelledby="documents-title">
         <div class="wrap split">
           <header class="split__side split__side--row">
@@ -239,6 +240,7 @@ export class DocumentsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
   private readonly availability = inject(DocumentsAvailability);
+  protected readonly mode = inject(SiteMode);
 
   readonly documents = signal<PublicDoc[]>([]);
   readonly chosen = signal<Set<string>>(new Set());

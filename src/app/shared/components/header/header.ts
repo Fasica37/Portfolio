@@ -4,12 +4,14 @@ import {
   Component,
   DestroyRef,
   inject,
+  computed,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { PROFILE } from '../../../core/data/profile.data';
+import { CONTACT_FREE_PATH, SiteMode } from '../../../core/services/site-mode';
 import { ThemeService } from '../../../core/services/theme.service';
 
 interface NavLink {
@@ -27,6 +29,7 @@ interface NavLink {
 export class HeaderComponent {
   readonly profile = PROFILE;
   protected readonly themeService = inject(ThemeService);
+  protected readonly mode = inject(SiteMode);
 
   readonly links: readonly NavLink[] = [
     { id: 'about', label: 'About' },
@@ -35,6 +38,11 @@ export class HeaderComponent {
     { id: 'skills', label: 'Skills' },
     { id: 'contact', label: 'Contact' },
   ];
+
+  /** The contact-free page has no Contact section, so no Contact link. */
+  protected readonly visibleLinks = computed(() =>
+    this.mode.contactFree() ? this.links.filter((link) => link.id !== 'contact') : this.links,
+  );
 
   private readonly router = inject(Router);
 
@@ -83,7 +91,8 @@ export class HeaderComponent {
   }
 
   private isHome(url: string): boolean {
-    return url.split(/[?#]/)[0] === '/' || url === '';
+    const path = SiteMode.pathOf(url);
+    return path === '/' || path === CONTACT_FREE_PATH;
   }
 
   /** Link target for a section: `#about` on the home page, `/#about` from anywhere else. */

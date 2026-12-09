@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PROFILE } from '../../../core/data/profile.data';
+import { SiteMode } from '../../../core/services/site-mode';
 
 @Component({
   selector: 'app-footer',
@@ -15,31 +16,35 @@ import { PROFILE } from '../../../core/data/profile.data';
         </div>
 
         <nav class="cols" aria-label="Footer">
+          @if (!mode.contactFree()) {
+            <ul>
+              <li><a class="link" [href]="'mailto:' + profile.email">Email</a></li>
+              <li>
+                <a class="link" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">CV</a>
+              </li>
+            </ul>
+          }
           <ul>
-            <li><a class="link" [href]="'mailto:' + profile.email">Email</a></li>
-            <li>
-              <a class="link" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">CV</a>
-            </li>
-          </ul>
-          <ul>
-            <li>
-              <a
-                class="link"
-                href="https://www.linkedin.com/in/fasicaz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-            </li>
-            <li>
-              <a
-                class="link"
-                href="https://github.com/Fasica37"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-            </li>
+            @if (!mode.contactFree()) {
+              <li>
+                <a
+                  class="link"
+                  href="https://www.linkedin.com/in/fasicaz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a
+                  class="link"
+                  href="https://github.com/Fasica37"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                >
+              </li>
+            }
             <li>
               <a
                 class="link"
@@ -95,5 +100,6 @@ import { PROFILE } from '../../../core/data/profile.data';
 })
 export class FooterComponent {
   readonly profile = PROFILE;
+  protected readonly mode = inject(SiteMode);
   readonly year = new Date().getFullYear();
 }

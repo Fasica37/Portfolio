@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EMAILJS } from '../../../core/config/emailjs';
 import { PROFILE } from '../../../core/data/profile.data';
+import { SiteMode } from '../../../core/services/site-mode';
 
 type ContactField = 'name' | 'email' | 'message';
 
@@ -17,6 +18,7 @@ export class ContactComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly profile = PROFILE;
+  protected readonly mode = inject(SiteMode);
 
   readonly contactForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],

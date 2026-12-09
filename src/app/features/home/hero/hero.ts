@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PROFILE } from '../../../core/data/profile.data';
+import { SiteMode } from '../../../core/services/site-mode';
 
 @Component({
   selector: 'app-hero',
@@ -26,18 +27,29 @@ import { PROFILE } from '../../../core/data/profile.data';
 
           <p class="hero__status">
             <span class="hero__dot" aria-hidden="true"></span>
-            {{ profile.availability }}
+            {{ mode.contactFree() ? 'Taking on select freelance projects' : profile.availability }}
           </p>
 
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">Get in touch</a>
-            <a class="link-arrow" href="#projects">See my work</a>
-            <a
-              class="link-arrow link-arrow--down"
-              [href]="profile.cvUrl"
-              [attr.download]="profile.cvFileName"
-              >Download CV</a
-            >
+            @if (mode.contactFree()) {
+              <a
+                class="btn btn--primary"
+                [href]="profile.upworkUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Message me on Upwork<span class="sr-only"> (opens in a new tab)</span></a
+              >
+              <a class="link-arrow" href="#projects">See my work</a>
+            } @else {
+              <a class="btn btn--primary" href="#contact">Get in touch</a>
+              <a class="link-arrow" href="#projects">See my work</a>
+              <a
+                class="link-arrow link-arrow--down"
+                [href]="profile.cvUrl"
+                [attr.download]="profile.cvFileName"
+                >Download CV</a
+              >
+            }
           </div>
         </div>
 
@@ -181,4 +193,5 @@ import { PROFILE } from '../../../core/data/profile.data';
 })
 export class HeroComponent {
   readonly profile = PROFILE;
+  protected readonly mode = inject(SiteMode);
 }

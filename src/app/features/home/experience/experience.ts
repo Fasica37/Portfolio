@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { EXPERIENCE } from '../../../core/data/experience.data';
 import { Experience } from '../../../core/models/experience.interface';
+import { SiteMode } from '../../../core/services/site-mode';
 
 @Component({
   selector: 'app-experience',
@@ -59,9 +60,9 @@ import { Experience } from '../../../core/models/experience.interface';
                   }
                 </ul>
 
-                @if (job.proofs?.length) {
+                @if (mode.proofs(job.proofs).length) {
                   <ul class="job__proofs" aria-label="Evidence">
-                    @for (proof of job.proofs; track proof.url) {
+                    @for (proof of mode.proofs(job.proofs); track proof.url) {
                       <li class="job__proof">
                         <a
                           class="link-arrow link-arrow--ext"
@@ -207,6 +208,7 @@ import { Experience } from '../../../core/models/experience.interface';
 })
 export class ExperienceComponent {
   readonly jobs = EXPERIENCE;
+  protected readonly mode = inject(SiteMode);
 
   /** Two letters for the placeholder tile when a company has no logo. */
   initials(job: Experience): string {

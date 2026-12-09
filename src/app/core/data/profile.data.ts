@@ -49,6 +49,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       'Entity Framework Core',
       'LINQ',
       'SQL Server',
+      'PostgreSQL',
       'Firebase',
       'Supabase',
     ],
@@ -122,6 +123,7 @@ export const LANGUAGES: readonly Language[] = [
     proof: {
       label: "University registrar's letter",
       url: 'assets/images/proof/aastu-english-medium-of-instruction-letter.pdf',
+      hasContactInfo: true,
     },
   },
   { name: 'Afaan Oromo', level: 'Conversational' },
@@ -135,7 +137,11 @@ export interface Volunteering {
 export const VOLUNTEERING: readonly Volunteering[] = [
   {
     text: 'Volunteer assistant teacher for summer courses, Don Bosco School, Zway',
-    proof: { label: 'Letter', url: 'assets/images/proof/don-bosco-volunteer-letter.webp' },
+    proof: {
+      label: 'Letter',
+      url: 'assets/images/proof/don-bosco-volunteer-letter.webp',
+      hasContactInfo: true,
+    },
   },
   { text: 'Elderly care volunteer, Selam Bego Adragot' },
 ];

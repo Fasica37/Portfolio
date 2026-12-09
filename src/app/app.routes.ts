@@ -4,6 +4,12 @@ import { NotFoundComponent } from './features/not-found/not-found';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
+  // The same page without any contact details, to link from Upwork (see SiteMode).
+  {
+    path: 'portfolio',
+    component: HomeComponent,
+    title: 'Fasica Zewdie | Senior Flutter & .NET Engineer',
+  },
   // Private area: loaded on demand, never prerendered, never indexed.
   {
     path: 'admin',

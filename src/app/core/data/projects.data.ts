@@ -10,9 +10,9 @@ export const PROJECTS: readonly Project[] = [
     id: 'zgulit',
     title: 'ZGulit',
     description:
-      'Lead Flutter developer for an Ethiopian e-commerce marketplace that scaled to 50,000+ downloads across Google Play and the App Store.',
+      'Ethiopian e-commerce marketplace built to stay fast on slow connections, now at 50,000+ downloads across Google Play and the App Store.',
     longDescription:
-      'ZGulit is an Ethiopian e-commerce marketplace that has scaled to 50,000+ downloads across Google Play and the App Store. As Lead Mobile & Backend Engineer at Ethio Clicks, I led the Flutter front end and the integration with the backend APIs.\n\nKey Highlights:\n- Scaled to 50,000+ downloads on Google Play and the App Store.\n- Paginated product feeds and image caching for smooth browsing.\n- Optimized API payloads so the app stays fast on low-bandwidth connections.',
+      'The problem:\nZGulit is an e-commerce marketplace for Ethiopian shoppers, and mobile connections in Ethiopia are often slow. A catalogue app that loads everything at full size feels broken on a connection like that, so the app had to be fast before it was anything else.\n\nThe decision that mattered:\nI treated speed as a question of how many bytes each screen needs. On a slow connection the wait is the download, not the app, so the biggest gains came from sending less and never sending the same thing twice, not from tuning widgets.\n- Product feeds load one page at a time, so the first screen appears without waiting for the whole catalogue.\n- The API returns only the fields each screen shows, which keeps every response small.\n- Images are resized and compressed, so each photo is much lighter than the original.\n- Images are cached on the phone, so scrolling back or reopening the app does not download them again.\n\nMy role:\nI was Lead Mobile & Backend Engineer at Ethio Clicks and led the Flutter front end and its integration with the backend APIs.\n\nThe result:\nZGulit has scaled to 50,000+ downloads across Google Play and the App Store.',
     thumbnailUrl: 'assets/images/projects/zgulit/screen-1.webp',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ethioclicks.zegulit',
     appStoreUrl: 'https://apps.apple.com/app/id6449540249',

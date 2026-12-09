@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DocumentsAvailability } from '../../../core/services/documents-availability';
+import { SiteMode } from '../../../core/services/site-mode';
 import {
   ACHIEVEMENTS,
   EDUCATION,
@@ -51,9 +52,11 @@ import {
                 <p class="degree">{{ education.degree }}</p>
                 <p class="muted">{{ education.school }}</p>
                 <p class="meta">Graduated {{ education.graduated }} · CGPA {{ education.cgpa }}</p>
-                <p class="proof">
-                  <a class="link-arrow" [href]="documents.href()">{{ education.requestLabel }}</a>
-                </p>
+                @if (!mode.contactFree()) {
+                  <p class="proof">
+                    <a class="link-arrow" [href]="documents.href()">{{ education.requestLabel }}</a>
+                  </p>
+                }
               </div>
             </div>
 
@@ -66,7 +69,7 @@ import {
                   }
                   <span>
                     {{ item.text }}
-                    @if (item.proof; as proof) {
+                    @if (mode.proof(item.proof); as proof) {
                       <a
                         class="link-arrow link-arrow--ext proof-inline"
                         [href]="proof.url"
@@ -88,7 +91,7 @@ import {
                 <li>
                   <strong>{{ language.name }}</strong>
                   <span class="muted">{{ language.level }}</span>
-                  @if (language.proof; as proof) {
+                  @if (mode.proof(language.proof); as proof) {
                     <a
                       class="link-arrow link-arrow--ext proof-inline"
                       [href]="proof.url"
@@ -96,7 +99,7 @@ import {
                       rel="noopener noreferrer"
                       >{{ proof.label }}</a
                     >
-                  } @else if (language.requestLabel) {
+                  } @else if (language.requestLabel && !mode.contactFree()) {
                     <a class="link-arrow proof-inline" [href]="documents.href()">{{
                       language.requestLabel
                     }}</a>
@@ -110,7 +113,7 @@ import {
               @for (item of volunteering; track item.text) {
                 <li>
                   <span class="muted">{{ item.text }}</span>
-                  @if (item.proof; as proof) {
+                  @if (mode.proof(item.proof); as proof) {
                     <a
                       class="link-arrow link-arrow--ext proof-inline"
                       [href]="proof.url"
@@ -281,6 +284,7 @@ export class SkillsEducationComponent {
   readonly education = EDUCATION;
   readonly achievements = ACHIEVEMENTS;
   protected readonly documents = inject(DocumentsAvailability);
+  protected readonly mode = inject(SiteMode);
   readonly languages = LANGUAGES;
   readonly volunteering = VOLUNTEERING;
 

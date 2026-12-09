@@ -232,6 +232,15 @@ links are filled from the site's data files, so edit those and re-run. It contai
 transcript summary, so it stays in the git-ignored folder. To keep a copy in your private library (download it from `/admin` any time), run
 `npm run documents:import`; after regenerating, run `npm run documents:import -- --replace`. The PDF needs Google Chrome (`CHROME_PATH` to override).
 
+## A contact-free version for Upwork
+
+Upwork does not allow contact details before a contract, so link `/portfolio` there instead of the home
+page. It is the same page and code, with the email, phone-bearing CV, LinkedIn, GitHub, contact form and
+the letters that print an organisation's phone or email hidden, and a "Message me on Upwork" button in
+their place. It is kept out of search results. Which mode shows is decided by `SiteMode`
+(`src/app/core/services/site-mode.ts`); mark a new letter with `hasContactInfo: true` in its `Proof` if it
+shows a phone number or email. Do not attach the CV PDF to Upwork proposals either.
+
 ## Social card and favicon
 
 - `src/assets/images/brand/og-image.jpg` (1200x630) is the preview shown when the link is shared. Its

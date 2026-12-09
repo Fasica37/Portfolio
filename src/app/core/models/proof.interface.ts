@@ -4,4 +4,6 @@ export interface Proof {
   label: string;
   /** A file under assets/images/proof/ or an external address. */
   url: string;
+  /** The document prints someone's phone number or email (an employer's letterhead, say). */
+  hasContactInfo?: boolean;
 }

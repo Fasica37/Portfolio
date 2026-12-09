@@ -1,11 +1,18 @@
 <header class="site-header" (keydown.escape)="closeMenu()">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/" aria-label="Fasica Zewdie, home">Fasica Zewdie</a>
+    <a
+      class="brand"
+      [href]="mode.contactFree() ? '/portfolio' : '/'"
+      aria-label="Fasica Zewdie, home"
+      >Fasica Zewdie</a
+    >
 
-    <a class="status" [href]="sectionHref('contact')">
-      <span class="status__dot" aria-hidden="true"></span>
-      Open to senior roles and relocation
-    </a>
+    @if (!mode.contactFree()) {
+      <a class="status" [href]="sectionHref('contact')">
+        <span class="status__dot" aria-hidden="true"></span>
+        Open to senior roles and relocation
+      </a>
+    }
 
     <button
       type="button"
@@ -19,7 +26,7 @@
 
     <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" aria-label="Main navigation">
       <ul>
-        @for (link of links; track link.id) {
+        @for (link of visibleLinks(); track link.id) {
           <li>
             <a
               [href]="sectionHref(link.id)"
@@ -29,15 +36,17 @@
             >
           </li>
         }
-        <li>
-          <a
-            class="link-arrow link-arrow--down site-nav__cv"
-            [href]="profile.cvUrl"
-            [attr.download]="profile.cvFileName"
-            (click)="closeMenu()"
-            >CV</a
-          >
-        </li>
+        @if (!mode.contactFree()) {
+          <li>
+            <a
+              class="link-arrow link-arrow--down site-nav__cv"
+              [href]="profile.cvUrl"
+              [attr.download]="profile.cvFileName"
+              (click)="closeMenu()"
+              >CV</a
+            >
+          </li>
+        }
         <li>
           <button
             type="button"

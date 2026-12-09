@@ -18,6 +18,7 @@ export const EXPERIENCE: readonly Experience[] = [
       {
         label: 'Experience letter from Ethio Clicks, August 2022',
         url: 'assets/images/proof/ethio-clicks-experience-letter.webp',
+        hasContactInfo: true,
       },
     ],
   },
@@ -57,6 +58,7 @@ export const EXPERIENCE: readonly Experience[] = [
       {
         label: 'Employment letter from BETE-SEMAY Creative Media',
         url: 'assets/images/proof/bete-semay-experience-letter.webp',
+        hasContactInfo: true,
       },
     ],
   },
@@ -84,6 +86,7 @@ export const EXPERIENCE: readonly Experience[] = [
       {
         label: 'Certificate of appreciation from Awra Delivery, February 2023',
         url: 'assets/images/proof/awra-delivery-certificate-of-appreciation.webp',
+        hasContactInfo: true,
       },
     ],
   },
