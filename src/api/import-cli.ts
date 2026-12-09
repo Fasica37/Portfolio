@@ -48,8 +48,9 @@ export async function main(argv: string[]): Promise<number> {
   );
 
   const repo = new Repo(store);
-  const { add, skip } = planImport(files, await repo.listDocuments(), {
+  const { add, skip, replaced } = planImport(files, await repo.listDocuments(), {
     includeIdentity: flag('--include-identity'),
+    replace: flag('--replace'),
   });
 
   console.log(
@@ -78,6 +79,7 @@ export async function main(argv: string[]): Promise<number> {
     }
   }
 
+  for (const id of replaced) await repo.deleteDocument(id); // the old copy, so there is only one
   await runImport(
     repo,
     add,

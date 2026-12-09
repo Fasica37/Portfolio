@@ -223,6 +223,15 @@ git-ignored); with no Blob token the data is kept in `.data/` (also git-ignored)
 `npm run build` also refreshes `src/assets/asset-manifest.json`, the file list behind the
 "Site assets" download. `npm run check:assets` fails if it is out of date.
 
+## A complete profile of you for AI assistants
+
+`npm run profile:build` writes `private-documents/ai-profile/fasica-zewdie-complete-profile.pdf` (plus a `.md`
+copy that pastes cleanly into chats). Give it to an AI for cover letters, bios or interview practice. The prose
+lives in `private-documents/ai-profile/profile-template.md`; skills, experience, projects, counts and store
+links are filled from the site's data files, so edit those and re-run. It contains your phone number and
+transcript summary, so it stays in the git-ignored folder. To keep a copy in your private library (download it from `/admin` any time), run
+`npm run documents:import`; after regenerating, run `npm run documents:import -- --replace`. The PDF needs Google Chrome (`CHROME_PATH` to override).
+
 ## Social card and favicon
 
 - `src/assets/images/brand/og-image.jpg` (1200x630) is the preview shown when the link is shared. Its

@@ -63,10 +63,11 @@ describe('planning an import', () => {
   it('does not add a file that is already in the library, nor two files with the same name', () => {
     const { add, skip } = planImport(
       [file('education/a.jpg'), file('work/a.jpg'), file('work/b.jpg')],
-      [{ filename: 'B.JPG' }],
+      [{ id: 'b', filename: 'B.JPG' }],
     );
     expect(add.map((a) => a.relativePath)).toEqual(['education/a.jpg']);
-    expect(skip.map((s) => s.reason)).toEqual(['already in the library', 'already in the library']);
+    expect(skip).toHaveLength(2);
+    expect(skip.every((s) => s.reason.startsWith('already in the library'))).toBe(true);
   });
 });
 
@@ -108,5 +109,16 @@ describe('running an import', () => {
     const files = [file('education/a.jpg')];
     await runImport(repo, planImport(files, []).add, async () => new Uint8Array([1]));
     expect(planImport(files, await repo.listDocuments()).add).toEqual([]);
+  });
+
+  it('names the AI profile properly and can replace an older copy', () => {
+    const files = [
+      { relativePath: 'ai-profile/fasica-zewdie-complete-profile.pdf', size: 500_000 },
+    ];
+    const existing = [{ id: 'old1', filename: 'fasica-zewdie-complete-profile.pdf' }];
+    expect(planImport(files, existing).skip[0].reason).toContain('--replace');
+    const plan = planImport(files, existing, { replace: true });
+    expect(plan.replaced).toEqual(['old1']);
+    expect(plan.add[0].title).toBe('Complete profile for AI (cover letters)');
   });
 });

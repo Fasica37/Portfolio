@@ -19,6 +19,15 @@ export interface PlannedImport extends LocalFile {
   filename: string;
 }
 
+/** Files that deserve a proper name and description instead of one made from the file name. */
+const KNOWN_DOCUMENTS: Record<string, { title: string; description: string }> = {
+  'fasica-zewdie-complete-profile.pdf': {
+    title: 'Complete profile for AI (cover letters)',
+    description:
+      'Everything about Fasica for an AI assistant: roles, projects, evidence, quotes and accuracy notes. Private.',
+  },
+};
+
 export interface SkippedImport {
   relativePath: string;
   reason: string;
@@ -46,11 +55,13 @@ function descriptionFromFolder(relativePath: string): string {
 
 export function planImport(
   files: readonly LocalFile[],
-  existing: readonly Pick<DocumentMeta, 'filename'>[],
-  options: { includeIdentity?: boolean } = {},
-): { add: PlannedImport[]; skip: SkippedImport[] } {
+  existing: readonly Pick<DocumentMeta, 'id' | 'filename'>[],
+  options: { includeIdentity?: boolean; replace?: boolean } = {},
+): { add: PlannedImport[]; skip: SkippedImport[]; replaced: string[] } {
   const add: PlannedImport[] = [];
   const skip: SkippedImport[] = [];
+  const replaced: string[] = [];
+  const planned = new Set<string>();
   const known = new Set(existing.map((d) => d.filename.toLowerCase()));
 
   for (const file of [...files].sort((a, b) => a.relativePath.localeCompare(b.relativePath))) {
@@ -78,19 +89,28 @@ export function planImport(
       continue;
     }
     const filename = safeFilename(name);
-    if (known.has(filename.toLowerCase())) {
+    if (planned.has(filename.toLowerCase())) {
       reject('already in the library');
       continue;
     }
-    known.add(filename.toLowerCase());
+    if (known.has(filename.toLowerCase())) {
+      if (!options.replace) {
+        reject('already in the library (add --replace to upload the new version over it)');
+        continue;
+      }
+      for (const old of existing)
+        if (old.filename.toLowerCase() === filename.toLowerCase()) replaced.push(old.id);
+    }
+    planned.add(filename.toLowerCase());
+    const named = KNOWN_DOCUMENTS[filename.toLowerCase()];
     add.push({
       ...file,
       filename,
-      title: titleFromFilename(name),
-      description: descriptionFromFolder(file.relativePath),
+      title: named?.title ?? titleFromFilename(name),
+      description: named?.description ?? descriptionFromFolder(file.relativePath),
     });
   }
-  return { add, skip };
+  return { add, skip, replaced };
 }
 
 /** Stores each planned file. `read` gives the bytes of a file by its relative path. */

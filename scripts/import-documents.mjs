@@ -5,6 +5,7 @@
  *   npm run documents:import                 shows what it would add, asks, then uploads
  *   npm run documents:import -- --dry-run    only shows the plan
  *   npm run documents:import -- --yes        no question
+ *   npm run documents:import -- --replace   upload a new version of a file that is already there
  *   npm run documents:import -- --include-identity   also passport, ID, birth certificate
  *   npm run documents:import -- --dir some-folder
  *
